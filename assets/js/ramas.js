@@ -173,7 +173,10 @@ export function iniciarRamas() {
   function mostrarTip(punto, c) {
     const r = grafo.getBoundingClientRect(), vb = partes.G.vb.split(' ').map(Number), k = r.width / vb[2];
     tip.textContent = `${Math.floor(c.a)} · ${c.t}`;
-    tip.style.left = `${punto.getAttribute('cx') * k}px`;
+    // Siempre dentro del gráfico: en móvil, centrado; en escritorio, sobre el punto pero sin salirse.
+    const ancho = tip.offsetWidth, x = punto.getAttribute('cx') * k, margen = 6;
+    const izq = vertical ? (r.width - ancho) / 2 : Math.min(Math.max(x - ancho / 2, margen), r.width - ancho - margen);
+    tip.style.left = `${izq}px`;
     tip.style.top = `${punto.getAttribute('cy') * k}px`;
     tip.style.opacity = 1;
   }
