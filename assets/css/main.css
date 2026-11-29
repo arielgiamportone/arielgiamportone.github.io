@@ -450,7 +450,7 @@ a.tarjeta { color: inherit; text-decoration: none; }
 .heroe__acciones { margin: 1.1rem 0 .4rem; }
 
 /* ------------------------------------------------- portada: ramas, fondo y cintas */
-:root { --c-main: #334155; --c-academia: #d97706; --banner-op: .14; --logo-filtro: grayscale(1); --logo-op: .7; --logo-filtro-hover: none; }
+:root { --c-main: #334155; --c-academia: #d97706; --banner-op: .22; --logo-filtro: grayscale(1); --logo-op: .7; --logo-filtro-hover: none; }
 @media (prefers-color-scheme: dark) {
   :root[data-tema="auto"] { --c-main: #cbd5e1; --c-academia: #fbbf24; --banner-op: .1; --logo-filtro: grayscale(1) brightness(0) invert(1); --logo-op: .6; --logo-filtro-hover: grayscale(1) brightness(0) invert(1); }
 }
