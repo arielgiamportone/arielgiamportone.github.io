@@ -16,8 +16,8 @@
 etapas:
   - id: datos
     anios: "2023 – hoy"
-    es: { titulo: "Datos e IA, en España", texto: "Producto de datos e IA en Intervalor Data, I+D aplicada en Mainly Labs y divulgación de la IA en la ingeniería pesquera, sin dejar la docencia en la UTN." }
-    en: { titulo: "Data and AI, in Spain", texto: "Data and AI products at Intervalor Data, applied R&D at Mainly Labs and outreach on AI for fisheries engineering, while still teaching at UTN." }
+    es: { titulo: "Datos, Desarrollo e IA", texto: "Producto de datos e IA en Intervalor Data, I+D aplicada en Mainly Labs y divulgación de la IA en la ingeniería pesquera, sin dejar la docencia en la UTN." }
+    en: { titulo: "Data, Development and AI", texto: "Data and AI products at Intervalor Data, applied R&D at Mainly Labs and outreach on AI for fisheries engineering, while still teaching at UTN." }
     experiencias: [intervalor_estrategia, mainly_labs, intervalor_auditoria, pesqueros_en_ia, utn_docencia_actual]
   - id: gestion
     anios: "2019 – 2023"
