@@ -1,0 +1,93 @@
+{{ define "main" }}
+{{- /* Página dedicada a una experiencia (generada por content/trayectoria/_content*.gotmpl). */ -}}
+{{ $id := .Params.exp }}
+{{ $en := eq site.Language.Lang "en" }}
+{{ $e := index (where (partial "datos.html" "experiencia") "id" $id) 0 }}
+{{ $f := index site.Data.trayectoria.fichas $id | default dict }}
+{{ $proyectos := partial "datos.html" "proyectos" }}
+{{ $pub := partial "datos.html" "publicaciones" }}
+{{ $medios := partial "datos.html" "medios" }}
+{{ $raiz := site.GetPage "/trayectoria" }}
+
+<section class="bloque exp-pagina"><div class="contenedor contenedor--estrecho">
+  <p class="exp-pagina__volver"><a href="{{ $raiz.RelPermalink }}">← {{ i18n "tray_volver" }}</a></p>
+  <header class="exp-pagina__cab">
+    {{ with $f.logo }}<img class="exp-tarjeta__logo exp-pagina__logo" src="/logos/{{ . }}" alt="" width="64" height="64">
+    {{ else }}<span class="exp-tarjeta__logo exp-tarjeta__logo--inicial exp-pagina__logo" aria-hidden="true">{{ substr $e.empresa 0 1 }}</span>{{ end }}
+    <div>
+      <h1 class="exp-pagina__rol">{{ $e.rol }}</h1>
+      <p class="exp-pagina__org">{{ $e.empresa }}</p>
+      <p class="tenue">{{ partial "fechas.html" $e.fechas }} · {{ partial "duracion.html" $e }}{{ with $e.ubicacion }} · {{ . }}{{ end }}</p>
+      <p class="exp-pagina__lentes">{{ range $e.perfiles }}{{ $p := index (where (partial "datos.html" "perfiles") "slug" .) 0 }}<a class="chip-perfil" style="--acento: {{ $p.color }}" href="{{ partial "url-perfil.html" . }}"><i class="punto punto--{{ . }}"></i>{{ $p.titulo_corto }}</a>{{ end }}</p>
+    </div>
+  </header>
+
+  {{ with $f.cifras }}
+  <ul class="exp-cifras exp-cifras--grande">{{ range . }}<li><strong>{{ .valor }}</strong><span>{{ cond $en .en .es }}</span></li>{{ end }}</ul>
+  {{ end }}
+
+  {{ with $e.descripcion }}<h2>{{ i18n "tray_contexto" }}</h2><p class="exp-pagina__texto">{{ . }}</p>{{ end }}
+
+  {{ with $e.logros }}
+  <h2>{{ i18n "tray_que_hice" }}</h2>
+  <ul class="logros exp-pagina__logros">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+  {{ end }}
+
+  {{ with $f.galeria }}
+  <h2>{{ i18n "tray_galeria" }}</h2>
+  <div class="exp-galeria">{{ range . }}<figure><img src="{{ .src }}" alt="{{ cond $en .en .es }}" loading="lazy"><figcaption>{{ cond $en .en .es }}</figcaption></figure>{{ end }}</div>
+  {{ end }}
+
+  {{ $recs := where ($f.recomendaciones | default slice) "autorizada" true }}
+  {{ with $recs }}
+  <h2>{{ i18n "tray_recomendaciones" }}</h2>
+  {{ range . }}<blockquote class="exp-cita"><p>{{ .texto }}</p><footer>— {{ .nombre }}{{ with .cargo }}, {{ . }}{{ end }}</footer></blockquote>{{ end }}
+  {{ end }}
+</div></section>
+
+{{ with $f.proyectos }}
+<section class="bloque"><div class="contenedor">
+  <h2>{{ i18n "tray_proyectos" }}</h2>
+  <div class="rejilla">{{ range . }}{{ $pid := . }}{{ range where $proyectos "id" $pid }}{{ partial "proyecto-card.html" . }}{{ end }}{{ end }}</div>
+</div></section>
+{{ end }}
+
+<section class="bloque"><div class="contenedor contenedor--estrecho">
+  {{ with $f.publicaciones }}
+  <h2>{{ i18n "tray_publicaciones" }}</h2>
+  <ol class="publicaciones">
+    {{ range . }}{{ $pid := . }}
+      {{ range $sec, $items := $pub }}{{ if reflect.IsSlice $items }}{{ range $items }}{{ if and (reflect.IsMap .) (eq .id $pid) }}
+      <li>{{ with .autores }}<span class="pub__autores">{{ replace . "Giamportone, A.L." "<strong>Giamportone, A.L.</strong>" | safeHTML }}</span>{{ end }} {{ with .año }}<span class="tenue">({{ . }})</span>{{ end }}
+        <span class="pub__titulo">{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .titulo }}{{ with .url }}</a>{{ end }}</span>{{ with .titulo_traducido }} <span class="tenue">[{{ . }}]</span>{{ end }}
+        {{ with .revista }}<em>{{ . }}</em>{{ end }}</li>
+      {{ end }}{{ end }}{{ end }}{{ end }}
+    {{ end }}
+  </ol>
+  {{ end }}
+
+  {{ with $f.medios }}
+  <h2>{{ i18n "tray_medios" }}</h2>
+  <ol class="publicaciones medios">
+    {{ range . }}{{ $mid := . }}{{ range where $medios "id" $mid }}
+      <li><span class="etiqueta">{{ i18n (printf "medio_%s" .tipo) }}</span> <strong>{{ index (split .medio " (") 0 }}</strong> <span class="tenue">· {{ .fecha }}</span><br>
+        <span class="pub__titulo"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .titulo }}</a></span>{{ with .titulo_traducido }} <span class="tenue">[{{ . }}]</span>{{ end }}</li>
+    {{ end }}{{ end }}
+  </ol>
+  {{ end }}
+
+  {{ with $e.keywords }}
+  <h2>{{ i18n "tray_competencias" }}</h2>
+  <ul class="chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+  {{ end }}
+
+  {{- /* anterior / siguiente entre las experiencias con página, en el orden de las etapas */ -}}
+  {{ $orden := slice }}
+  {{ range site.Data.trayectoria.etapas }}{{ range .experiencias }}{{ if (index site.Data.trayectoria.fichas . | default dict).pagina }}{{ $orden = $orden | append . }}{{ end }}{{ end }}{{ end }}
+  {{ $i := 0 }}{{ range $k, $v := $orden }}{{ if eq $v $id }}{{ $i = $k }}{{ end }}{{ end }}
+  <nav class="exp-nav">
+    {{ if gt $i 0 }}{{ with site.GetPage (printf "/trayectoria/%s" (replace (index $orden (sub $i 1)) "_" "-")) }}<a href="{{ .RelPermalink }}">← {{ i18n "tray_anterior" }}<br><span>{{ .Title }}</span></a>{{ end }}{{ else }}<span></span>{{ end }}
+    {{ if lt $i (sub (len $orden) 1) }}{{ with site.GetPage (printf "/trayectoria/%s" (replace (index $orden (add $i 1)) "_" "-")) }}<a class="exp-nav__sig" href="{{ .RelPermalink }}">{{ i18n "tray_siguiente" }} →<br><span>{{ .Title }}</span></a>{{ end }}{{ end }}
+  </nav>
+</div></section>
+{{ end }}

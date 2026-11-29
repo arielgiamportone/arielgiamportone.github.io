@@ -1,0 +1,25 @@
+{{- /* Tarjeta de una experiencia en la página de Trayectoria. Uso: partial "exp-tarjeta.html" (dict "e" $exp) */ -}}
+{{- $e := .e -}}
+{{- $en := eq site.Language.Lang "en" -}}
+{{- $f := index site.Data.trayectoria.fichas $e.id | default dict -}}
+{{- $url := "" -}}
+{{- if $f.pagina }}{{ with site.GetPage (printf "/trayectoria/%s" (replace $e.id "_" "-")) }}{{ $url = .RelPermalink }}{{ end }}{{ end -}}
+{{- $resumen := "" -}}
+{{- with $f.resumen }}{{ $resumen = cond $en .en .es }}{{ else }}{{ $resumen = $e.descripcion | default "" | truncate 170 }}{{ end -}}
+<article class="tarjeta exp-tarjeta{{ if $url }} tarjeta--con-ficha{{ end }}" data-perfiles="{{ delimit ($e.perfiles | default slice) " " }}">
+  <div class="exp-tarjeta__cab">
+    {{ with $f.logo }}<img class="exp-tarjeta__logo" src="/logos/{{ . }}" alt="" loading="lazy" width="44" height="44">
+    {{ else }}<span class="exp-tarjeta__logo exp-tarjeta__logo--inicial" aria-hidden="true">{{ substr $e.empresa 0 1 }}</span>{{ end }}
+    <p class="exp-tarjeta__fechas">{{ partial "fechas.html" $e.fechas }}<br><span class="tenue">{{ partial "duracion.html" $e }}</span></p>
+  </div>
+  <h3 class="tarjeta__titulo">{{ if $url }}<a class="tarjeta__enlace" href="{{ $url }}">{{ $e.rol }}</a>{{ else }}{{ $e.rol }}{{ end }}</h3>
+  <p class="tarjeta__org">{{ $e.empresa }}</p>
+  {{ with $resumen }}<p class="tarjeta__texto">{{ . }}</p>{{ end }}
+  {{ with $f.cifras }}
+  <ul class="exp-cifras">{{ range first 3 . }}<li><strong>{{ .valor }}</strong><span>{{ cond $en .en .es }}</span></li>{{ end }}</ul>
+  {{ end }}
+  <p class="tarjeta__enlaces">
+    {{ with $url }}<a href="{{ . }}">{{ i18n "tray_leer_mas" }} →</a>{{ end }}
+    <span class="exp-tarjeta__lentes" aria-hidden="true">{{ range $e.perfiles }}<i class="punto punto--{{ . }}"></i>{{ end }}</span>
+  </p>
+</article>

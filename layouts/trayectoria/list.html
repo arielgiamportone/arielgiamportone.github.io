@@ -1,14 +1,35 @@
 {{ define "main" }}
 {{ $f := partial "datos.html" "formacion" }}
-
+{{ $exp := partial "datos.html" "experiencia" }}
+{{ $en := eq site.Language.Lang "en" }}
 <section class="bloque"><div class="contenedor">
   <h1>{{ .Title }}</h1>
-  <p class="tenue">{{ .Description }} <a href="#descargas">⬇ {{ i18n "descargas" }}</a></p>
+  <p class="tenue">{{ i18n "tray_intro" }} <a href="#descargas">⬇ {{ i18n "descargas" }}</a></p>
+  <ul class="tray-cifras">
+    <li><strong>{{ sub now.Year 2007 }}</strong><span>{{ i18n "tray_anios" }}</span></li>
+    <li><strong>{{ len $exp }}</strong><span>{{ i18n "tray_experiencias" }}</span></li>
+    <li><strong>{{ len site.Data.trayectoria.etapas }}</strong><span>{{ i18n "tray_etapas" }}</span></li>
+    <li><strong>2</strong><span>{{ i18n "tray_paises" }}</span></li>
+  </ul>
   {{ partial "lentes.html" . }}
-  <ol class="linea" data-filtrable>
-    {{ range partial "datos.html" "experiencia" }}{{ partial "exp-item.html" (dict "e" . "detalle" true) }}{{ end }}
-  </ol>
+  <nav class="tray-indice" aria-label="{{ i18n "tray_etapas" }}">
+    {{ range site.Data.trayectoria.etapas }}<a href="#etapa-{{ .id }}"><span>{{ .anios }}</span>{{ (cond $en .en .es).titulo }}</a>{{ end }}
+  </nav>
 </div></section>
+
+{{ range site.Data.trayectoria.etapas }}
+{{ $t := cond $en .en .es }}
+<section class="bloque etapa" id="etapa-{{ .id }}"><div class="contenedor">
+  <header class="etapa__cab">
+    <p class="etapa__anios">{{ .anios }}</p>
+    <h2 class="etapa__titulo">{{ $t.titulo }}</h2>
+    <p class="etapa__texto">{{ $t.texto }}</p>
+  </header>
+  <div class="rejilla rejilla--exp" data-filtrable>
+    {{ range .experiencias }}{{ $id := . }}{{ range where $exp "id" $id }}{{ partial "exp-tarjeta.html" (dict "e" .) }}{{ end }}{{ end }}
+  </div>
+</div></section>
+{{ end }}
 
 <section class="bloque"><div class="contenedor">
   <h2>{{ i18n "formacion" }}</h2>

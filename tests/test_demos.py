@@ -186,3 +186,25 @@ def test_portadas_de_proyecto():
             assert (RAIZ / "assets/portadas" / v["archivo"]).is_file(), pid
             assert v["alt"]["es"] and v["alt"]["en"], pid
 
+
+
+def test_trayectoria_etapas_y_fichas():
+    # Cada experiencia está en una sola etapa y las referencias de data/trayectoria.yaml existen.
+    import yaml
+    t = yaml.safe_load((RAIZ / "data/trayectoria.yaml").read_text(encoding="utf-8"))
+    exp = {e["id"] for e in yaml.safe_load((RAIZ / "data/es/experiencia.yaml").read_text(encoding="utf-8"))}
+    en_etapas = [i for et in t["etapas"] for i in et["experiencias"]]
+    assert len(en_etapas) == len(set(en_etapas)), "experiencia repetida en dos etapas"
+    assert set(en_etapas) == exp, f"sin etapa: {exp - set(en_etapas)}; sobran: {set(en_etapas) - exp}"
+    proy = {p["id"] for p in yaml.safe_load((RAIZ / "data/es/proyectos.yaml").read_text(encoding="utf-8"))}
+    medios = {m["id"] for m in yaml.safe_load((RAIZ / "data/es/medios.yaml").read_text(encoding="utf-8"))}
+    for eid, f in t["fichas"].items():
+        assert eid in exp, eid
+        assert set(f.get("proyectos", [])) <= proy, (eid, set(f.get("proyectos", [])) - proy)
+        assert set(f.get("medios", [])) <= medios, (eid, set(f.get("medios", [])) - medios)
+        if f.get("logo"):
+            assert (RAIZ / "static/logos" / f["logo"]).is_file(), f["logo"]
+        for c in f.get("cifras", []):
+            assert c.get("valor") and c.get("es") and c.get("en"), (eid, c)
+        for r in f.get("recomendaciones", []):
+            assert r.get("autorizada") is True, f"recomendación sin permiso en {eid}"

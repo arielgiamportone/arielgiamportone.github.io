@@ -1,0 +1,135 @@
+# Página de Trayectoria: etapas, tarjetas y páginas dedicadas (layouts/trayectoria/).
+# Los datos de cada experiencia (rol, empresa, fechas, logros) vienen de data/<lang>/experiencia.yaml;
+# aquí solo va la presentación. Cada experiencia está en una sola etapa (lo comprueba tests/test_demos.py).
+#
+# fichas.<id>:
+#   logo        archivo de static/logos/ (si falta, se muestra la inicial)
+#   pagina      true → tiene página dedicada /trayectoria/<id>/ («Leer más»)
+#   resumen     una o dos líneas para la tarjeta (si falta, la descripción recortada)
+#   cifras      hasta 3 datos destacados {valor, es, en} (no usar la clave «n»: YAML la lee como booleano)
+#   proyectos   ids de data/<lang>/proyectos.yaml relacionados
+#   publicaciones ids de publicaciones relacionadas (artículos e informes con id)
+#   medios      ids de data/<lang>/medios.yaml relacionados
+#   galeria     fotos (cuando las haya): {src, es, en}
+#   recomendaciones  solo con permiso expreso: {autorizada: true, nombre, cargo, texto}
+
+etapas:
+  - id: datos
+    anios: "2023 – hoy"
+    es: { titulo: "Datos e IA, en España", texto: "Producto de datos e IA en Intervalor Data, I+D aplicada en Mainly Labs y divulgación de la IA en la ingeniería pesquera, sin dejar la docencia en la UTN." }
+    en: { titulo: "Data and AI, in Spain", texto: "Data and AI products at Intervalor Data, applied R&D at Mainly Labs and outreach on AI for fisheries engineering, while still teaching at UTN." }
+    experiencias: [intervalor_estrategia, mainly_labs, intervalor_auditoria, pesqueros_en_ia, utn_docencia_actual]
+  - id: gestion
+    anios: "2019 – 2023"
+    es: { titulo: "Gestión, docencia y vinculación", texto: "De la ciencia a la gestión: transferencia tecnológica, política provincial de ciencia y tecnología, docencia universitaria, un grupo de I+D propio y consultoría." }
+    en: { titulo: "Management, teaching and technology transfer", texto: "From science to management: technology transfer, provincial science and technology policy, university teaching, my own R&D group and consulting." }
+    experiencias: [gobierno_tdf, cadic_vinculacion_jefe, quimica_aplicada, utn_docencia_puertos, celentano_iot, aic_logistica, colegio_ingenieros, aiipyc]
+  - id: ciencia
+    anios: "2012 – 2019"
+    es: { titulo: "Ciencia aplicada", texto: "Siete años de I+D en el CONICET: cultivo de centolla, sistemas de recirculación, equipos oceanográficos y los primeros desarrollos de software y robótica." }
+    en: { titulo: "Applied science", texto: "Seven years of R&D at CONICET: southern king crab culture, recirculating systems, oceanographic equipment and my first software and robotics projects." }
+    experiencias: [cadic_investigacion, cadic_consejo_directivo, utopia_soluciones, trampas_centolla_cluster, diagnostico_pesca_artesanal_cfi]
+  - id: mar
+    anios: "2006 – 2011"
+    es: { titulo: "Formación en el mar", texto: "Estudiante de Ingeniería Pesquera en Ushuaia: pasantías en los laboratorios del CADIC y campañas oceanográficas y antárticas." }
+    en: { titulo: "Learning at sea", texto: "Fisheries engineering student in Ushuaia: internships in CADIC labs and oceanographic and Antarctic cruises." }
+    experiencias: [campanas_cientificas, cadic_pasantias]
+
+fichas:
+  intervalor_estrategia:
+    logo: intervalor.webp
+    pagina: true
+    resumen:
+      es: "Diseño y pongo en producción productos de datos e IA: un SaaS de inmovilizado, un dashboard para AENA, la migración de sistemas heredados y plataformas RAG."
+      en: "I design and ship data and AI products: a fixed-asset SaaS, a dashboard for AENA, legacy system migrations and RAG platforms."
+    cifras:
+      - { valor: "544", es: "tests en una migración al céntimo", en: "tests in a to-the-cent migration" }
+      - { valor: "99,95 %", es: "disponibilidad del dashboard de AENA", en: "SLA of the AENA dashboard" }
+      - { valor: "−70 %", es: "de tiempo al clasificar evidencias", en: "time to classify field evidence" }
+    proyectos: [casos_estudio_intervalor, asset_identity_gs1, catastro_enrichment_es, paradox_db_py, periodic_report_kit]
+  mainly_labs:
+    logo: mainly.svg
+    resumen:
+      es: "I+D aplicada en seguridad de baterías, agricultura inteligente e IoT: ensayos instrumentados, prototipos y memorias técnicas para convocatorias."
+      en: "Applied R&D in battery safety, smart agriculture and IoT: instrumented tests, prototypes and technical proposals for funding calls."
+    cifras:
+      - { valor: "150 h", es: "de I+D certificadas", en: "of certified R&D" }
+  intervalor_auditoria:
+    logo: intervalor.webp
+    cifras:
+      - { valor: "2", es: "turnos de campo coordinados", en: "field shifts coordinated" }
+  pesqueros_en_ia:
+    logo: pesqueros.webp
+    resumen:
+      es: "Comunidad que acerca la IA y la ciencia de datos a la ingeniería pesquera, con cursos y material abierto."
+      en: "A community bringing AI and data science to fisheries engineering, with courses and open material."
+    cifras:
+      - { valor: "70", es: "alumnos en la primera cohorte", en: "students in the first cohort" }
+      - { valor: "170", es: "páginas de manual abierto", en: "pages of open manual" }
+    proyectos: [pesqueros_en_ia_cursos]
+    medios: [pescare_conipe_2025, radiouniversidad_curso_ia_2026]
+  utn_docencia_actual:
+    logo: utn.webp
+    cifras:
+      - { valor: "3", es: "becarios de I+D dirigidos", en: "R&D fellows supervised" }
+  gobierno_tdf:
+    resumen:
+      es: "Director provincial de Vinculación en Ciencia y Tecnología: financiación de I+D, transferencia y planificación de la política de CTI."
+      en: "Provincial Director of Science and Technology Liaison: R&D funding, technology transfer and STI policy planning."
+    cifras:
+      - { valor: "2", es: "planes estratégicos de CTI", en: "STI strategic plans" }
+    medios: [contratapa_colegio_ingenieros_2021, gobtdf_cit_2021]
+  cadic_vinculacion_jefe:
+    logo: cadic.webp
+    resumen:
+      es: "Al frente de la oficina de transferencia tecnológica de un centro del CONICET: servicios de alta tecnología y acuerdos con empresas."
+      en: "Head of the technology-transfer office of a CONICET centre: high-tech services and agreements with companies."
+    cifras:
+      - { valor: "+30", es: "servicios de alta tecnología", en: "high-tech services" }
+      - { valor: "5", es: "servicios nuevos creados", en: "new services created" }
+  quimica_aplicada:
+    logo: utn.webp
+    cifras:
+      - { valor: "261", es: "observaciones experimentales", en: "experimental observations" }
+      - { valor: "11", es: "personas formadas", en: "people trained" }
+    proyectos: [pid_liofilizados]
+  utn_docencia_puertos:
+    logo: utn.webp
+    cifras:
+      - { valor: "12", es: "cursos dictados", en: "courses taught" }
+      - { valor: "5", es: "asignaturas", en: "subjects" }
+    proyectos: [utn_antartida_argentina]
+  celentano_iot:
+    cifras:
+      - { valor: "13", es: "puntos de medición", en: "measurement points" }
+      - { valor: "20", es: "certificados de calibración", en: "calibration certificates" }
+  cadic_investigacion:
+    logo: cadic.webp
+    pagina: true
+    resumen:
+      es: "Ingeniero de I+D en el Centro Austral de Investigaciones Científicas: cultivo de centolla, sistemas de recirculación, campañas y equipos oceanográficos."
+      en: "R&D engineer at the Austral Centre for Scientific Research: king crab culture, recirculating systems, cruises and oceanographic equipment."
+    cifras:
+      - { valor: "+80 %", es: "capacidad del acuario y RAS", en: "aquarium and RAS capacity" }
+      - { valor: "+10", es: "campañas de muestreo", en: "sampling cruises" }
+      - { valor: "+30", es: "equipos oceanográficos", en: "oceanographic devices" }
+    proyectos: [kippa_rov, vito_gnu_linux, cvar_centolla_ras, cvar_centolla_limitaciones, cvar_sinergias]
+    publicaciones: [aquaculture_2018, aquacult_int_2026, centolla_beagle_2016, recurso_centolla_2014]
+    medios: [cadic_profesional_apoyo_2016, elmensajero_vito_2014, latdf_reconocimiento_2014]
+  cadic_consejo_directivo:
+    logo: cadic.webp
+  trampas_centolla_cluster:
+    cifras:
+      - { valor: "120", es: "trampas construidas", en: "traps built" }
+  diagnostico_pesca_artesanal_cfi:
+    logo: cfi.svg
+    cifras:
+      - { valor: "325", es: "páginas de informe", en: "report pages" }
+  cadic_pasantias:
+    logo: cadic.webp
+    cifras:
+      - { valor: "430 h", es: "de pasantía", en: "of internship" }
+  campanas_cientificas:
+    logo: cadic.webp
+    cifras:
+      - { valor: "2", es: "campañas: antártica y oceanográfica", en: "cruises: Antarctic and oceanographic" }

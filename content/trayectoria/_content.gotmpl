@@ -1,0 +1,9 @@
+{{- /* Una página por experiencia con «pagina: true» en data/trayectoria.yaml: /trayectoria/<id>/ */ -}}
+{{- $exp := index site.Data.es "experiencia" -}}
+{{- range $id, $f := site.Data.trayectoria.fichas -}}
+  {{- if $f.pagina -}}
+    {{- with index (where $exp "id" $id) 0 -}}
+      {{- $.AddPage (dict "path" (replace $id "_" "-") "title" .rol "kind" "page" "params" (dict "exp" $id)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

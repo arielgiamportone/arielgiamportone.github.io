@@ -1,0 +1,16 @@
+{{- /* Duración de una experiencia a partir de inicio/fin ("AAAA" o "AAAA-MM"). Devuelve "2 años 4 meses". */ -}}
+{{- $e := . -}}
+{{- $en := eq site.Language.Lang "en" -}}
+{{- $ini := string $e.inicio -}}
+{{- if eq (len $ini) 4 }}{{ $ini = printf "%s-01" $ini }}{{ end -}}
+{{- $fin := now.Format "2006-01" -}}
+{{- if and $e.fin (not $e.actual) }}{{ $fin = string $e.fin }}{{ if eq (len $fin) 4 }}{{ $fin = printf "%s-12" $fin }}{{ end }}{{ end -}}
+{{- $p0 := split $ini "-" -}}{{- $p1 := split $fin "-" -}}
+{{- $m0 := add (mul (int (index $p0 0)) 12) (int (strings.TrimLeft "0" (index $p0 1))) -}}
+{{- $m1 := add (mul (int (index $p1 0)) 12) (int (strings.TrimLeft "0" (index $p1 1))) -}}
+{{- $n := add (sub $m1 $m0) 1 -}}
+{{- $a := div $n 12 -}}{{- $m := mod $n 12 -}}
+{{- $partes := slice -}}
+{{- if gt $a 0 }}{{ $partes = $partes | append (printf "%d %s" $a (cond (eq $a 1) (cond $en "yr" "año") (cond $en "yrs" "años"))) }}{{ end -}}
+{{- if gt $m 0 }}{{ $partes = $partes | append (printf "%d %s" $m (cond (eq $m 1) (cond $en "mo" "mes") (cond $en "mos" "meses"))) }}{{ end -}}
+{{- return (delimit $partes " ") -}}
