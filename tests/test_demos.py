@@ -198,8 +198,11 @@ def test_trayectoria_etapas_y_fichas():
     assert set(en_etapas) == exp, f"sin etapa: {exp - set(en_etapas)}; sobran: {set(en_etapas) - exp}"
     proy = {p["id"] for p in yaml.safe_load((RAIZ / "data/es/proyectos.yaml").read_text(encoding="utf-8"))}
     medios = {m["id"] for m in yaml.safe_load((RAIZ / "data/es/medios.yaml").read_text(encoding="utf-8"))}
+    pub = yaml.safe_load((RAIZ / "data/es/publicaciones.yaml").read_text(encoding="utf-8"))
+    pub_ids = {i.get("id") for v in pub.values() if isinstance(v, list) for i in v if isinstance(i, dict)}
     for eid, f in t["fichas"].items():
         assert eid in exp, eid
+        assert set(f.get("publicaciones", [])) <= pub_ids, (eid, set(f.get("publicaciones", [])) - pub_ids)
         assert set(f.get("proyectos", [])) <= proy, (eid, set(f.get("proyectos", [])) - proy)
         assert set(f.get("medios", [])) <= medios, (eid, set(f.get("medios", [])) - medios)
         if f.get("logo"):

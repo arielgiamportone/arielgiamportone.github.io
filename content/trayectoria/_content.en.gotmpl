@@ -1,10 +1,5 @@
-{{- /* English pages of the experiences with «pagina: true»: /en/experience/<id>/ */ -}}
-{{- $exp := index site.Data.en "experiencia" -}}
-{{- range $id, $f := site.Data.trayectoria.fichas -}}
-  {{- if $f.pagina -}}
-    {{- with index (where $exp "id" $id) 0 -}}
-      {{- $slug := replace $id "_" "-" -}}
-      {{- $.AddPage (dict "path" $slug "title" .rol "kind" "page" "url" (printf "/en/experience/%s/" $slug) "params" (dict "exp" $id)) -}}
-    {{- end -}}
-  {{- end -}}
+{{- /* One page per experience: /en/experience/<id>/ */ -}}
+{{- range index site.Data.en "experiencia" -}}
+  {{- $slug := replace .id "_" "-" -}}
+  {{- $.AddPage (dict "path" $slug "title" .rol "kind" "page" "url" (printf "/en/experience/%s/" $slug) "params" (dict "exp" .id)) -}}
 {{- end -}}

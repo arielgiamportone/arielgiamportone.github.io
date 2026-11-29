@@ -81,9 +81,9 @@
   <ul class="chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
   {{ end }}
 
-  {{- /* anterior / siguiente entre las experiencias con página, en el orden de las etapas */ -}}
+  {{- /* anterior / siguiente, en el orden de las etapas */ -}}
   {{ $orden := slice }}
-  {{ range site.Data.trayectoria.etapas }}{{ range .experiencias }}{{ if (index site.Data.trayectoria.fichas . | default dict).pagina }}{{ $orden = $orden | append . }}{{ end }}{{ end }}{{ end }}
+  {{ range site.Data.trayectoria.etapas }}{{ range .experiencias }}{{ $orden = $orden | append . }}{{ end }}{{ end }}
   {{ $i := 0 }}{{ range $k, $v := $orden }}{{ if eq $v $id }}{{ $i = $k }}{{ end }}{{ end }}
   <nav class="exp-nav">
     {{ if gt $i 0 }}{{ with site.GetPage (printf "/trayectoria/%s" (replace (index $orden (sub $i 1)) "_" "-")) }}<a href="{{ .RelPermalink }}">← {{ i18n "tray_anterior" }}<br><span>{{ .Title }}</span></a>{{ end }}{{ else }}<span></span>{{ end }}

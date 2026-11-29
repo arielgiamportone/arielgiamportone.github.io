@@ -614,3 +614,19 @@ a.tarjeta { color: inherit; text-decoration: none; }
 .exp-nav a span { font-weight: 400; color: var(--texto-2); }
 .exp-nav__sig { text-align: right; margin-left: auto; }
 @media (max-width: 560px) { .exp-pagina__cab { flex-direction: column; gap: .75rem; } }
+
+/* Trayectoria: parte inferior compacta */
+.rejilla--formacion { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin-bottom: 1.5rem; }
+.formacion { padding: 1rem 1.1rem; }
+.formacion .tarjeta__titulo { font-size: 1rem; }
+.formacion__fechas { margin: 0 0 .3rem; font-size: .78rem; font-weight: 700; letter-spacing: .04em; color: var(--acento); }
+.formacion__nivel { margin: 0; font-size: .8rem; color: var(--texto-2); }
+.tray-plegables { display: grid; gap: .75rem; margin: 0 0 1.5rem; }
+.plegable { border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); padding: .2rem 1.1rem; }
+.plegable > summary { cursor: pointer; padding: .8rem 0; font-weight: 700; font-size: 1.1rem; list-style: none; display: flex; gap: .4rem; align-items: baseline; }
+.plegable > summary::-webkit-details-marker { display: none; }
+.plegable > summary::before { content: "▸"; color: var(--acento); transition: transform .2s; display: inline-block; }
+.plegable[open] > summary::before { transform: rotate(90deg); }
+.plegable[open] { padding-bottom: 1rem; }
+.idiomas-chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; }
+.idiomas-chips li { border: 1px solid var(--borde); border-radius: 999px; padding: .35rem .9rem; background: var(--superficie); font-size: .9rem; }

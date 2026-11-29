@@ -1,10 +1,10 @@
-# Página de Trayectoria: etapas, tarjetas y páginas dedicadas (layouts/trayectoria/).
+# Página de Trayectoria: etapas, tarjetas y una página dedicada por experiencia, /trayectoria/<id>/
+# (layouts/trayectoria/, generadas por content/trayectoria/_content*.gotmpl).
 # Los datos de cada experiencia (rol, empresa, fechas, logros) vienen de data/<lang>/experiencia.yaml;
 # aquí solo va la presentación. Cada experiencia está en una sola etapa (lo comprueba tests/test_demos.py).
 #
 # fichas.<id>:
 #   logo        archivo de static/logos/ (si falta, se muestra la inicial)
-#   pagina      true → tiene página dedicada /trayectoria/<id>/ («Leer más»)
 #   resumen     una o dos líneas para la tarjeta (si falta, la descripción recortada)
 #   cifras      hasta 3 datos destacados {valor, es, en} (no usar la clave «n»: YAML la lee como booleano)
 #   proyectos   ids de data/<lang>/proyectos.yaml relacionados
@@ -38,7 +38,6 @@ etapas:
 fichas:
   intervalor_estrategia:
     logo: intervalor.webp
-    pagina: true
     resumen:
       es: "Diseño y pongo en producción productos de datos e IA: un SaaS de inmovilizado, un dashboard para AENA, la migración de sistemas heredados y plataformas RAG."
       en: "I design and ship data and AI products: a fixed-asset SaaS, a dashboard for AENA, legacy system migrations and RAG platforms."
@@ -67,8 +66,10 @@ fichas:
       - { valor: "70", es: "alumnos en la primera cohorte", en: "students in the first cohort" }
       - { valor: "170", es: "páginas de manual abierto", en: "pages of open manual" }
     proyectos: [pesqueros_en_ia_cursos]
-    medios: [pescare_conipe_2025, radiouniversidad_curso_ia_2026]
+    medios: [pescare_conipe_2025, utnfrch_conipe_2025, radiouniversidad_curso_ia_2026]
   utn_docencia_actual:
+    proyectos: [pid_liofilizados, serie_dt_algp_2026]
+    medios: [radiouniversidad_plan2050_2026, provincia23_acuicultura_2026, argenports_pesantar_2026, eldiariotdf_cadena_2026]
     logo: utn.webp
     cifras:
       - { valor: "3", es: "becarios de I+D dirigidos", en: "R&D fellows supervised" }
@@ -88,6 +89,7 @@ fichas:
       - { valor: "+30", es: "servicios de alta tecnología", en: "high-tech services" }
       - { valor: "5", es: "servicios nuevos creados", en: "new services created" }
   quimica_aplicada:
+    publicaciones: [poster_qa3ds_2023, poster_liofilizado_2023, presentacion_pidpp_2023]
     logo: utn.webp
     cifras:
       - { valor: "261", es: "observaciones experimentales", en: "experimental observations" }
@@ -105,7 +107,6 @@ fichas:
       - { valor: "20", es: "certificados de calibración", en: "calibration certificates" }
   cadic_investigacion:
     logo: cadic.webp
-    pagina: true
     resumen:
       es: "Ingeniero de I+D en el Centro Austral de Investigaciones Científicas: cultivo de centolla, sistemas de recirculación, campañas y equipos oceanográficos."
       en: "R&D engineer at the Austral Centre for Scientific Research: king crab culture, recirculating systems, cruises and oceanographic equipment."
@@ -119,13 +120,16 @@ fichas:
   cadic_consejo_directivo:
     logo: cadic.webp
   trampas_centolla_cluster:
+    publicaciones: [centolla_beagle_2016]
     cifras:
       - { valor: "120", es: "trampas construidas", en: "traps built" }
   diagnostico_pesca_artesanal_cfi:
+    publicaciones: [pesca_artesanal_rio_grande]
     logo: cfi.svg
     cifras:
       - { valor: "325", es: "páginas de informe", en: "report pages" }
   cadic_pasantias:
+    publicaciones: [fauna_bentonica_2009, colacmar_2011_densidad_energetica]
     logo: cadic.webp
     cifras:
       - { valor: "430 h", es: "de pasantía", en: "of internship" }
@@ -133,3 +137,7 @@ fichas:
     logo: cadic.webp
     cifras:
       - { valor: "2", es: "campañas: antártica y oceanográfica", en: "cruises: Antarctic and oceanographic" }
+  aiipyc:
+    proyectos: [utn_antartida_argentina]
+  colegio_ingenieros:
+    medios: [contratapa_colegio_ingenieros_2021]
