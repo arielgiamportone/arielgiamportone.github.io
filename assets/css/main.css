@@ -478,6 +478,11 @@ a.tarjeta { color: inherit; text-decoration: none; }
 @keyframes relato-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .ramas { position: relative; margin-top: 1rem; }
 .ramas__svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* Móvil: ventana que sigue el dibujo durante la animación y luego se despliega (ramas.js) */
+.ramas__grafo--camara { overflow: hidden; border-radius: 10px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 28px), transparent 100%); }
+.ramas__grafo--soltando { transition: height .9s cubic-bezier(.2, .7, .2, 1); -webkit-mask-image: none; mask-image: none; }
+.ramas__grafo--soltando .ramas__svg { transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .ramas__grafo--soltando, .ramas__grafo--soltando .ramas__svg { transition: none; } }
 .ramas__eje line { stroke: var(--borde); }
 .ramas__eje text { font: 12px var(--mono); fill: var(--texto-2); }
 .ramas__linea { fill: none; stroke-width: 3.5; stroke-linecap: round; transition: opacity .3s; }

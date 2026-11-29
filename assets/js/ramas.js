@@ -69,6 +69,8 @@ export function iniciarRamas() {
   function dibujar() {
     const G = geometria(vertical);
     grafo.textContent = '';
+    grafo.classList.remove('ramas__grafo--camara', 'ramas__grafo--soltando');
+    grafo.style.height = '';
     const svg = el('svg', { viewBox: G.vb, class: 'ramas__svg', 'aria-hidden': 'true' }, grafo);
     const defs = el('defs', {}, svg);
     const cortina = el('rect', { x: 0, y: 0, width: 0, height: 0 }, el('clipPath', { id: 'ramas-revelar' }, defs));
@@ -187,6 +189,36 @@ export function iniciarRamas() {
     consola.classList.remove('anim-in'); void consola.offsetWidth; consola.classList.add('anim-in');
   }
 
+  // ------------------------------------------------------------ cámara (móvil)
+  // En vertical el gráfico es más alto que la pantalla: durante la animación se ve en una ventana
+  // que acompaña al frente del dibujo; al terminar, la ventana se despliega hasta el tamaño completo.
+  function medidaCamara() {
+    const svg = grafo.querySelector('svg'), vb = partes.G.vb.split(' ').map(Number);
+    const k = svg.getBoundingClientRect().width / vb[2], alto = vb[3] * k;
+    const ventana = Math.round(Math.min(window.innerHeight * 0.62, alto));
+    return { svg, k, alto, ventana, util: vertical && alto > ventana + 40 };
+  }
+  function moverCamara(frente) {
+    const m = medidaCamara();
+    if (!m.util) return;
+    grafo.classList.add('ramas__grafo--camara');
+    grafo.style.height = `${m.ventana}px`;
+    const y = Math.min(Math.max(frente * m.k - m.ventana * 0.6, 0), m.alto - m.ventana);
+    m.svg.style.transform = `translateY(${-y}px)`;
+  }
+  function soltarCamara() {
+    if (!grafo.classList.contains('ramas__grafo--camara')) return;
+    const m = medidaCamara();
+    grafo.classList.add('ramas__grafo--soltando');
+    grafo.style.height = `${m.alto}px`;
+    m.svg.style.transform = 'translateY(0)';
+    setTimeout(() => {
+      grafo.classList.remove('ramas__grafo--camara', 'ramas__grafo--soltando');
+      grafo.style.height = '';
+      m.svg.style.transform = '';
+    }, 950);
+  }
+
   // ------------------------------------------------------------ estados
   function estadoFinal() {
     const { cortina, commits, etiquetas, head, rotulos, G } = partes;
@@ -197,6 +229,7 @@ export function iniciarRamas() {
     rotulos.forEach(({ g }) => g.classList.remove('oculto'));
     head.classList.remove('oculto');
     escribir('HEAD → main', datos.txt.final);
+    soltarCamara();
     if (repetir) { repetir.hidden = false; repetir.dataset.modo = ''; repetir.textContent = datos.txt.repetir; }
     if (pista) pista.hidden = false;
     banda?.classList.add('banda--mueve');
@@ -238,7 +271,7 @@ export function iniciarRamas() {
         const k = Math.min(1, (t - t0) / DUR);
         const a = k < 1 ? anioDe(uEn(t - t0)) : HEAD, frente = G.t(a);
         if (!vertical) { cortina.setAttribute('width', k < 1 ? frente : vb[2]); cortina.setAttribute('height', vb[3]); }
-        else { cortina.setAttribute('width', vb[2]); cortina.setAttribute('height', k < 1 ? frente : vb[3]); }
+        else { cortina.setAttribute('width', vb[2]); cortina.setAttribute('height', k < 1 ? frente : vb[3]); if (k < 1) moverCamara(frente); }
         commits.forEach(({ c, punto }, i) => {
           if (punto.classList.contains('oculto') && c.a <= a) {
             punto.classList.remove('oculto');
