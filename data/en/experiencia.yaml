@@ -168,6 +168,7 @@
   perfiles:
   - economia-azul
 - id: aiipyc
+  tipo: membresia
   empresa: AIIPyC — International Association of Port and Coastal Professionals
   rol: Member (by invitation)
   fechas: 01/2020 – Presente
@@ -254,6 +255,52 @@
   perfiles:
   - ia
   - sector-publico
+- id: temporadas_noruega
+  tipo: temporada
+  empresa: Stangholmen Fyr (Risør Kroa AS), Risør Hotel and Rådhusgata Spiseri & Mer
+  rol: Kitchen and service (summer season)
+  fechas: '2024'
+  inicio: '2024'
+  fin: '2024'
+  actual: false
+  ubicacion: Risør, Norway
+  descripcion: A summer season on Norway's south coast, at three hospitality venues in Risør.
+  logros:
+  - 'Stangholmen Fyr: cold kitchen and desserts'
+  - 'Risør Hotel: breakfast kitchen and service'
+  - 'Rådhusgata Spiseri & Mer: prep cook and kitchen assistant'
+  keywords:
+  - Kitchen
+  - Food Service
+  - Hospitality
+  - Norway
+  - English
+- id: temporadas_suiza
+  tipo: temporada
+  empresa: Hotel Wengernalp (Jungfrau) and Berghaus Rothorn Kulm — Brienz Rothorn Bahn
+  rol: Porter and all-rounder (winter and summer seasons)
+  fechas: 2022 – 10/2023
+  inicio: '2022'
+  fin: 2023-10
+  actual: false
+  ubicacion: Wengen and Brienz, canton of Bern, Switzerland
+  descripcion: Two seasons at mountain hotels and restaurants in the Bernese Oberland, with technical work, logistics and
+    service for international guests.
+  logros:
+  - 'Hotel Wengernalp (Jungfrau), winter: repair and maintenance of snow machines and tractors; receiving, sorting and stowing
+    goods; guest reception and service'
+  - 'Berghaus Rothorn Kulm (2,266 m), summer: all-rounder in food service, back office and cold kitchen at a busy self-service
+    mountain restaurant, serving international visitors'
+  - Work reference from Rothorn rating my commitment and work ethic as outstanding («aussergewöhnliche Leistungsbereitschaft
+    und vorbildliche Arbeitsmoral»)
+  keywords:
+  - Maintenance
+  - Machinery
+  - Logistics
+  - Hospitality
+  - Customer Service
+  - Switzerland
+  - German
 - id: utn_docencia_puertos
   empresa: National Technological University (UTN) - Tierra del Fuego
   rol: Assistant Professor of Fishing Ports and Fishing Vessels I (paid position)
@@ -316,6 +363,25 @@
     cargo: Ayudante alumno ad honorem
     anios: 2008-2011
     institucion: UTN FRRG, Extensión Áulica Ushuaia
+- id: temporadas_italia
+  tipo: temporada
+  empresa: Calipso bar and Villaggio Bahja (Vacanze Italiane)
+  rol: Electrical work, maintenance and cleaning (summer season)
+  fechas: '2022'
+  inicio: '2022'
+  fin: '2022'
+  actual: false
+  ubicacion: Italy
+  descripcion: A summer season in Italy at two tourist venues, with technical and maintenance work.
+  logros:
+  - 'Calipso bar: electrician and maintenance of the venue'
+  - 'Villaggio Bahja (Vacanze Italiane): cleaning and maintenance of holiday accommodation'
+  keywords:
+  - Maintenance
+  - Electrical
+  - Hospitality
+  - Italy
+  - Italian
 - id: gobierno_tdf
   empresa: Government of Tierra del Fuego Province
   rol: Provincial Director of Science and Technology Liaison

@@ -123,6 +123,9 @@
 <h2>7. Actividad profesional</h2>
 {{ range $id := $cfg.profesional }}{{ range where $exp "id" $id }}{{ partial "cyt-exp.html" . }}{{ end }}{{ end }}
 
+{{ with $cfg.internacional }}<h3>Experiencia internacional de temporada (2022-2024)</h3>
+<ul>{{ range . }}{{ $id := . }}{{ range where $exp "id" $id }}<li><b>{{ .rol }}</b> — {{ .empresa }}{{ with .ubicacion }}, {{ . }}{{ end }} ({{ .fechas }})</li>{{ end }}{{ end }}</ul>{{ end }}
+
 <h2>8. Extensión y divulgación</h2>
 {{ range $id := $cfg.extension }}{{ range where $exp "id" $id }}{{ partial "cyt-exp.html" . }}{{ end }}{{ end }}
 {{ with $form.actividades_docencia_divulgacion }}<h3>Cursos, conferencias y jornadas</h3><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}

@@ -198,3 +198,29 @@ campanas_cientificas:
     - "Antarctic Summer Campaign 2010-2011 (Argentine Antarctic Institute, Carlini base, 17/12/2010 – 28/01/2011; intern authorized by UTN Res. 125/2010): intern on a project on glacier melt and plankton; water, phytoplankton and zooplankton sampling in Potter Cove, spectrophotometric and fluorometric measurements"
     - "CONCACEN oceanographic survey (RV ARA Puerto Deseado, 29/11 – 15/12/2009; CADIC and the National Fisheries School): in charge of the fishing operation and of designing deck operations and building fishing gear (bottom trawl, pelagic nets and traps)"
     - "Built a fishing net for CONICET (2008)"
+temporadas_italia:
+  rol: "Electrical work, maintenance and cleaning (summer season)"
+  empresa: "Calipso bar and Villaggio Bahja (Vacanze Italiane)"
+  ubicacion: "Italy"
+  descripcion: "A summer season in Italy at two tourist venues, with technical and maintenance work."
+  logros:
+    - "Calipso bar: electrician and maintenance of the venue"
+    - "Villaggio Bahja (Vacanze Italiane): cleaning and maintenance of holiday accommodation"
+temporadas_suiza:
+  rol: "Porter and all-rounder (winter and summer seasons)"
+  empresa: "Hotel Wengernalp (Jungfrau) and Berghaus Rothorn Kulm — Brienz Rothorn Bahn"
+  ubicacion: "Wengen and Brienz, canton of Bern, Switzerland"
+  descripcion: "Two seasons at mountain hotels and restaurants in the Bernese Oberland, with technical work, logistics and service for international guests."
+  logros:
+    - "Hotel Wengernalp (Jungfrau), winter: repair and maintenance of snow machines and tractors; receiving, sorting and stowing goods; guest reception and service"
+    - "Berghaus Rothorn Kulm (2,266 m), summer: all-rounder in food service, back office and cold kitchen at a busy self-service mountain restaurant, serving international visitors"
+    - "Work reference from Rothorn rating my commitment and work ethic as outstanding («aussergewöhnliche Leistungsbereitschaft und vorbildliche Arbeitsmoral»)"
+temporadas_noruega:
+  rol: "Kitchen and service (summer season)"
+  empresa: "Stangholmen Fyr (Risør Kroa AS), Risør Hotel and Rådhusgata Spiseri & Mer"
+  ubicacion: "Risør, Norway"
+  descripcion: "A summer season on Norway's south coast, at three hospitality venues in Risør."
+  logros:
+    - "Stangholmen Fyr: cold kitchen and desserts"
+    - "Risør Hotel: breakfast kitchen and service"
+    - "Rådhusgata Spiseri & Mer: prep cook and kitchen assistant"

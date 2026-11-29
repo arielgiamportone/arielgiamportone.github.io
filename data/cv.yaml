@@ -19,5 +19,6 @@ cyt:
   gestion: [gobierno_tdf, cadic_vinculacion_jefe, cadic_consejo_directivo, colegio_ingenieros, aiipyc]
   profesional: [intervalor_estrategia, intervalor_auditoria, aic_logistica, celentano_iot, utopia_soluciones]
   extension: [pesqueros_en_ia]
+  internacional: [temporadas_noruega, temporadas_suiza, temporadas_italia]
   # Logros que cuentan como formación de recursos humanos (se buscan en todas las experiencias).
   rrhh: '(?i)becari|formé a|codirecci|tutor|pasantes|investigadores y'

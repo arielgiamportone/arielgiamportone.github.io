@@ -13,11 +13,11 @@
   <p class="exp-pagina__volver"><a href="{{ $raiz.RelPermalink }}">← {{ i18n "tray_volver" }}</a></p>
   <header class="exp-pagina__cab">
     {{ with $f.logo }}<img class="exp-tarjeta__logo exp-pagina__logo" src="/logos/{{ . }}" alt="" width="64" height="64">
-    {{ else }}<span class="exp-tarjeta__logo exp-tarjeta__logo--inicial exp-pagina__logo" aria-hidden="true">{{ substr $e.empresa 0 1 }}</span>{{ end }}
+    {{ else }}<span class="exp-tarjeta__logo exp-tarjeta__logo--inicial exp-pagina__logo" aria-hidden="true">{{ $f.emoji | default (substr $e.empresa 0 1) }}</span>{{ end }}
     <div>
       <h1 class="exp-pagina__rol">{{ $e.rol }}</h1>
       <p class="exp-pagina__org">{{ $e.empresa }}</p>
-      <p class="tenue">{{ partial "fechas.html" $e.fechas }} · {{ partial "duracion.html" $e }}{{ with $e.ubicacion }} · {{ . }}{{ end }}</p>
+      <p class="tenue">{{ partial "fechas.html" $e.fechas }}{{ if ne $e.tipo "temporada" }} · {{ partial "duracion.html" $e }}{{ end }}{{ with $e.ubicacion }} · {{ . }}{{ end }}</p>
       <p class="exp-pagina__lentes">{{ range $e.perfiles }}{{ $p := index (where (partial "datos.html" "perfiles") "slug" .) 0 }}<a class="chip-perfil" style="--acento: {{ $p.color }}" href="{{ partial "url-perfil.html" . }}"><i class="punto punto--{{ . }}"></i>{{ $p.titulo_corto }}</a>{{ end }}</p>
     </div>
   </header>

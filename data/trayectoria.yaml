@@ -19,6 +19,11 @@ etapas:
     es: { titulo: "Datos, Desarrollo e IA", texto: "Producto de datos e IA en Intervalor Data, I+D aplicada en Mainly Labs y divulgación de la IA en la ingeniería pesquera, sin dejar la docencia en la UTN." }
     en: { titulo: "Data, Development and AI", texto: "Data and AI products at Intervalor Data, applied R&D at Mainly Labs and outreach on AI for fisheries engineering, while still teaching at UTN." }
     experiencias: [intervalor_estrategia, mainly_labs, intervalor_auditoria, pesqueros_en_ia, utn_docencia_actual]
+  - id: internacional
+    anios: "2022 – 2024"
+    es: { titulo: "Experiencia internacional", texto: "Al llegar a Europa, temporadas de trabajo en Italia, Suiza y Noruega: mantenimiento, maquinaria, logística y atención a clientes de todo el mundo, en italiano, alemán e inglés." }
+    en: { titulo: "International experience", texto: "After moving to Europe, seasonal work in Italy, Switzerland and Norway: maintenance, machinery, logistics and service for guests from all over the world, in Italian, German and English." }
+    experiencias: [temporadas_noruega, temporadas_suiza, temporadas_italia]
   - id: gestion
     anios: "2019 – 2023"
     es: { titulo: "Gestión, docencia y vinculación", texto: "De la ciencia a la gestión: transferencia tecnológica, política provincial de ciencia y tecnología, docencia universitaria, un grupo de I+D propio y consultoría." }
@@ -142,3 +147,25 @@ fichas:
     proyectos: [utn_antartida_argentina]
   colegio_ingenieros:
     medios: [contratapa_colegio_ingenieros_2021]
+  temporadas_noruega:
+    emoji: "🇳🇴"
+    resumen:
+      es: "Temporada de verano en Risør: cocina fría y postres en Stangholmen Fyr, desayunos y servicio en el Risør Hotel y preparaciones en Rådhusgata Spiseri."
+      en: "Summer season in Risør: cold kitchen and desserts at Stangholmen Fyr, breakfast and service at Risør Hotel and prep cook at Rådhusgata Spiseri."
+    cifras:
+      - { valor: "3", es: "locales de hostelería", en: "hospitality venues" }
+  temporadas_suiza:
+    emoji: "🇨🇭"
+    resumen:
+      es: "Invierno en el Hotel Wengernalp (máquinas de nieve, tractores, mercancías y huéspedes) y verano en el Berghaus Rothorn Kulm, a 2.266 m."
+      en: "Winter at Hotel Wengernalp (snow machines, tractors, goods and guests) and summer at Berghaus Rothorn Kulm, at 2,266 m."
+    cifras:
+      - { valor: "2", es: "temporadas en el Oberland bernés", en: "seasons in the Bernese Oberland" }
+      - { valor: "1", es: "certificado con valoración destacada", en: "outstanding work reference" }
+  temporadas_italia:
+    emoji: "🇮🇹"
+    resumen:
+      es: "Verano en Italia: electricista y mantenimiento en el Calipso bar y después mantenimiento de alojamientos en el Villaggio Bahja."
+      en: "Summer in Italy: electrician and maintenance at Calipso bar, then accommodation maintenance at Villaggio Bahja."
+    cifras:
+      - { valor: "2", es: "destinos turísticos", en: "tourist venues" }

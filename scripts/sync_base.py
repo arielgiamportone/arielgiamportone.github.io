@@ -166,6 +166,7 @@ def experiencia(base: Path) -> list[dict]:
             logros.append(l)
         entrada = {
             "id": e["id"],
+            "tipo": e.get("tipo"),
             "empresa": e["empresa"],
             "rol": e["rol"],
             "fechas": e["fechas"],

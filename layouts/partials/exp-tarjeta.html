@@ -9,8 +9,8 @@
 <article class="tarjeta exp-tarjeta{{ if $url }} tarjeta--con-ficha{{ end }}" data-perfiles="{{ delimit ($e.perfiles | default slice) " " }}">
   <div class="exp-tarjeta__cab">
     {{ with $f.logo }}<img class="exp-tarjeta__logo" src="/logos/{{ . }}" alt="" loading="lazy" width="44" height="44">
-    {{ else }}<span class="exp-tarjeta__logo exp-tarjeta__logo--inicial" aria-hidden="true">{{ substr $e.empresa 0 1 }}</span>{{ end }}
-    <p class="exp-tarjeta__fechas">{{ partial "fechas.html" $e.fechas }}<br><span class="tenue">{{ partial "duracion.html" $e }}</span></p>
+    {{ else }}<span class="exp-tarjeta__logo exp-tarjeta__logo--inicial" aria-hidden="true">{{ $f.emoji | default (substr $e.empresa 0 1) }}</span>{{ end }}
+    <p class="exp-tarjeta__fechas">{{ partial "fechas.html" $e.fechas }}{{ if ne $e.tipo "temporada" }}<br><span class="tenue">{{ partial "duracion.html" $e }}</span>{{ end }}</p>
   </div>
   <h3 class="tarjeta__titulo">{{ if $url }}<a class="tarjeta__enlace" href="{{ $url }}">{{ $e.rol }}</a>{{ else }}{{ $e.rol }}{{ end }}</h3>
   <p class="tarjeta__org">{{ $e.empresa }}</p>

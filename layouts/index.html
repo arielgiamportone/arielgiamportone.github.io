@@ -54,7 +54,7 @@
       {{ with site.GetPage "/trayectoria" }}<a href="{{ .RelPermalink }}">{{ i18n "ver_trayectoria" }} →</a>{{ end }}
     </div>
     <ol class="linea" data-filtrable data-maximo="5">
-      {{ range $exp }}{{ partial "exp-item.html" (dict "e" . "detalle" false) }}{{ end }}
+      {{ range $exp }}{{ if ne .tipo "temporada" }}{{ partial "exp-item.html" (dict "e" . "detalle" false) }}{{ end }}{{ end }}
     </ol>
   </div>
 </section>
