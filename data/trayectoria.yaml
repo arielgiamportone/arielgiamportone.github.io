@@ -100,7 +100,7 @@ fichas:
     cifras:
       - { valor: "12", es: "cursos dictados", en: "courses taught" }
       - { valor: "5", es: "asignaturas", en: "subjects" }
-    proyectos: [utn_antartida_argentina, kippa_rov, vito_gnu_linux, cvar_sinergias]
+    proyectos: [utn_antartida_argentina, kippa_rov, vito_gnu_linux]
     medios: [elmensajero_vito_2014, latdf_reconocimiento_2014]
   celentano_iot:
     cifras:
@@ -115,7 +115,7 @@ fichas:
       - { valor: "+80 %", es: "capacidad del acuario y RAS", en: "aquarium and RAS capacity" }
       - { valor: "+10", es: "campañas de muestreo", en: "sampling cruises" }
       - { valor: "+30", es: "equipos oceanográficos", en: "oceanographic devices" }
-    proyectos: [cvar_centolla_ras, cvar_centolla_limitaciones]
+    proyectos: [cvar_centolla_ras, cvar_centolla_limitaciones, cvar_sinergias]
     publicaciones: [aquaculture_2018, aquacult_int_2026, centolla_beagle_2016, recurso_centolla_2014]
     medios: [cadic_profesional_apoyo_2016]
   cadic_consejo_directivo:
