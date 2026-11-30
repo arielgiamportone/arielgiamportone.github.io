@@ -32,6 +32,8 @@ galeria:
   - { src: "dt09_concentracion_renta.png", pie: "Caso DT-009: concentración de la cuota de merluza con la curva de Lorenz, el Gini y el HHI (Res. CFP 4/2024)." }
   - { src: "dt11_ais_esfuerzo.png", pie: "Caso DT-011: clasificar el rastro AIS por velocidad y detectar el apagón del transpondedor." }
   - { src: "selectividad_arte.png", pie: "Selectividad de artes con datos de ensayos: qué merluza se queda en la red y cuál escapa." }
+videos:
+  - { id: "h98KShgMTio", t: "Machine learning y modelos predictivos — Clase 6 del curso IA aplicada a la producción pesquera (UTN FRCh)" }
 ---
 
 ## La idea

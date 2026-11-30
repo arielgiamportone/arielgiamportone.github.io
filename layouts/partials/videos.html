@@ -1,0 +1,16 @@
+{{- /* Vídeos de YouTube con fachada: no se contacta con YouTube hasta que la persona pulsa
+     (después se carga desde youtube-nocookie.com). Recibe una lista de {id, es, en} o {id, t}. */ -}}
+{{ $en := eq site.Language.Lang "en" }}
+<h2>{{ i18n "videos" }}</h2>
+<div class="videos">
+  {{ range . }}{{ $t := .t | default (cond $en (.en | default .es) .es) }}
+  <figure class="video">
+    <button type="button" class="video__fachada" data-yt="{{ .id }}" data-titulo="{{ $t }}" aria-label="{{ i18n "video_ver" }}: {{ $t }}">
+      <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="video__titulo">{{ $t }}</span>
+      <span class="video__aviso">{{ i18n "video_aviso" }}</span>
+    </button>
+    <figcaption><a href="https://www.youtube.com/watch?v={{ .id }}" target="_blank" rel="noopener">{{ i18n "video_en_youtube" }} ↗</a></figcaption>
+  </figure>
+  {{ end }}
+</div>

@@ -32,6 +32,8 @@ galeria:
   - { src: "dt09_concentracion_renta.png", pie: "Case DT-009: concentration of the hake quota with the Lorenz curve, Gini and HHI (CFP Res. 4/2024)." }
   - { src: "dt11_ais_esfuerzo.png", pie: "Case DT-011: classifying an AIS track by speed and detecting a transponder blackout." }
   - { src: "selectividad_arte.png", pie: "Gear selectivity with trial data: which hake stay in the net and which escape." }
+videos:
+  - { id: "h98KShgMTio", t: "Machine learning and predictive models — Lesson 6 of the AI for fisheries production course (UTN FRCh, in Spanish)" }
 ---
 
 ## The idea

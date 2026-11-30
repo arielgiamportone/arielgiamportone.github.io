@@ -85,3 +85,16 @@ const inicial = new URLSearchParams(location.search).get('perfil') || '';
 if (botonesLente.some(b => b.dataset.lente === inicial)) lente = inicial;
 if (filtrables.length || botonesLente.length) aplicar();
 iniciarRamas();
+
+// Vídeos de YouTube: el iframe (youtube-nocookie) solo se crea al pulsar la fachada.
+document.querySelectorAll('.video__fachada').forEach((b) => {
+  b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.dataset.yt) + '?autoplay=1&rel=0';
+    f.title = b.dataset.titulo || 'YouTube';
+    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    f.className = 'video__marco';
+    b.replaceWith(f);
+  });
+});

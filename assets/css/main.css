@@ -630,3 +630,17 @@ a.tarjeta { color: inherit; text-decoration: none; }
 .plegable[open] { padding-bottom: 1rem; }
 .idiomas-chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; }
 .idiomas-chips li { border: 1px solid var(--borde); border-radius: 999px; padding: .35rem .9rem; background: var(--superficie); font-size: .9rem; }
+
+/* Vídeos con fachada (sin contacto con YouTube hasta el clic) */
+.videos { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-bottom: 2rem; }
+.video { margin: 0; }
+.video__fachada, .video__marco { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radio, 12px); display: block; }
+.video__fachada { position: relative; cursor: pointer; padding: 1rem; text-align: left; color: #fff;
+  background: linear-gradient(135deg, #0b3a5b, #13253a 60%, #1e1030); font: inherit; overflow: hidden; }
+.video__fachada:hover .video__play, .video__fachada:focus-visible .video__play { transform: translate(-50%, -50%) scale(1.08); background: #e62117; }
+.video__play { position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 44px; border-radius: 12px;
+  background: rgba(230, 33, 23, .85); display: grid; place-items: center; transition: transform .15s, background .15s; }
+.video__play svg { width: 26px; height: 26px; fill: #fff; }
+.video__titulo { position: absolute; left: 1rem; right: 1rem; bottom: 2.1rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; line-height: 1.3; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.video__aviso { position: absolute; left: 1rem; right: 1rem; bottom: .7rem; font-size: .75rem; opacity: .75; }
+.video figcaption { font-size: .85rem; margin-top: .35rem; }

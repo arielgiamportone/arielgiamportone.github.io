@@ -143,6 +143,7 @@ def contacto(base: Path) -> dict:
             "orcid": f"https://orcid.org/{c['orcid']}" if c.get("orcid") else None,
             "zenodo": c.get("zenodo"),
             "linktree": c.get("linktree"),
+            "youtube": c.get("youtube"),
         },
         "pypi": [f"https://pypi.org/project/{p}/" for p in c.get("pypi", [])],
     }

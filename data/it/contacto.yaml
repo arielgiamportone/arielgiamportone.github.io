@@ -15,6 +15,7 @@ redes:
   orcid: https://orcid.org/0009-0000-1607-9743
   zenodo: https://doi.org/10.5281/zenodo.23959629
   linktree: https://linktr.ee/agiamportone
+  youtube: https://www.youtube.com/channel/UCBzl3jqwzs1BQrc9QMoXtLg
 pypi:
 - https://pypi.org/project/trawlkit/
 - https://pypi.org/project/paradoxdb/

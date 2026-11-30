@@ -12,6 +12,8 @@ indicadores:
   - { v: "CC BY 4.0", e: "acceso abierto, se pueden citar y reutilizar" }
 enlaces:
   - { t: "Perfil en ResearchGate", url: "https://www.researchgate.net/profile/Ariel-Lujan-Giamportone" }
+videos:
+  - { id: "npa_vtxZEok", t: "La centolla, de la CBA a la cuota — Revisión crítica y modelo poblacional sombra (DT-ALGP-2026-010)" }
 ---
 
 La serie DT-ALGP-2026 reúne documentos de trabajo sobre la **gobernanza de la pesca y la acuicultura** en Argentina y, en particular, en Tierra del Fuego. Cada documento parte de una pregunta concreta (una ley, una resolución del Consejo Federal Pesquero, un informe internacional o la situación de una especie) y la responde con **fuentes públicas** y en abierto, bajo licencia CC BY 4.0.

@@ -12,6 +12,8 @@ indicadores:
   - { v: "CC BY 4.0", e: "open access, free to cite and reuse" }
 enlaces:
   - { t: "ResearchGate profile", url: "https://www.researchgate.net/profile/Ariel-Lujan-Giamportone" }
+videos:
+  - { id: "npa_vtxZEok", t: "Southern king crab, from ABC to quota — Critical review and shadow population model (DT-ALGP-2026-010, in Spanish)" }
 ---
 
 The DT-ALGP-2026 series brings together working papers on the **governance of fisheries and aquaculture** in Argentina and, in particular, in Tierra del Fuego. Each paper starts from a concrete question (a law, a resolution of the Federal Fisheries Council, an international report or the situation of a species) and answers it with **public sources**, in the open, under a CC BY 4.0 license.

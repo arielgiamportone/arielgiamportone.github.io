@@ -38,6 +38,8 @@
   <div class="exp-galeria">{{ range . }}<figure><img src="{{ .src }}" alt="{{ cond $en .en .es }}" loading="lazy"><figcaption>{{ cond $en .en .es }}</figcaption></figure>{{ end }}</div>
   {{ end }}
 
+  {{ with $f.videos }}{{ partial "videos.html" . }}{{ end }}
+
   {{ $recs := where ($f.recomendaciones | default slice) "autorizada" true }}
   {{ with $recs }}
   <h2>{{ i18n "tray_recomendaciones" }}</h2>

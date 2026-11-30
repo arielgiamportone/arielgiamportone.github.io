@@ -11,6 +11,7 @@
 #   publicaciones ids de publicaciones relacionadas (artículos e informes con id)
 #   medios      ids de data/<lang>/medios.yaml relacionados
 #   galeria     fotos (cuando las haya): {src, es, en}
+#   videos      vídeos de YouTube {id, es, en} (fachada: no se contacta YouTube hasta el clic)
 #   recomendaciones  solo con permiso expreso: {autorizada: true, nombre, cargo, texto}
 
 etapas:
@@ -107,6 +108,9 @@ fichas:
       - { valor: "5", es: "asignaturas", en: "subjects" }
     proyectos: [utn_antartida_argentina, kippa_rov, vito_gnu_linux]
     medios: [elmensajero_vito_2014, latdf_reconocimiento_2014]
+    videos:
+      - { id: "lRS6e1QuFy4", es: "El Grupo de Tecnología Marítima UTN Ushuaia en «Proa al futuro»", en: "UTN Ushuaia Maritime Technology Group on «Proa al futuro» (in Spanish)" }
+      - { id: "Qp6tKjgUgRo", es: "Webinar UTNAA: desarrollando capacidades para el Decenio de Ciencias del Mar 2021-2030", en: "UTNAA webinar: building capacity for the UN Ocean Decade 2021-2030 (in Spanish)" }
   celentano_iot:
     cifras:
       - { valor: "13", es: "puntos de medición", en: "measurement points" }
