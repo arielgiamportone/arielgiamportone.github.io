@@ -27,6 +27,7 @@ enlaces:
   - { t: "UTN FRCh course", url: "https://github.com/PesquerosEnIA/curso-ia-produccion-pesquera" }
   - { t: "All the simulators", url: "https://github.com/PesquerosEnIA/curso-ia-produccion-pesquera/tree/master/interactivos" }
   - { t: "Community website", url: "https://sites.google.com/view/pesquerosenia" }
+  - { t: "YouTube channel", url: "https://www.youtube.com/@pesquerosenIA" }
 galeria:
   - { src: "c6_umbral_decision.png", pie: "A model's threshold as an economic decision: every error has its cost in diesel or in missed opportunity." }
   - { src: "dt09_concentracion_renta.png", pie: "Case DT-009: concentration of the hake quota with the Lorenz curve, Gini and HHI (CFP Res. 4/2024)." }

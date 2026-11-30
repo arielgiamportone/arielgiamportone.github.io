@@ -27,6 +27,7 @@ enlaces:
   - { t: "Curso de la UTN FRCh", url: "https://github.com/PesquerosEnIA/curso-ia-produccion-pesquera" }
   - { t: "Todos los simuladores", url: "https://github.com/PesquerosEnIA/curso-ia-produccion-pesquera/tree/master/interactivos" }
   - { t: "Web de la comunidad", url: "https://sites.google.com/view/pesquerosenia" }
+  - { t: "Canal de YouTube", url: "https://www.youtube.com/@pesquerosenIA" }
 galeria:
   - { src: "c6_umbral_decision.png", pie: "El umbral de un modelo como decisión económica: cada error tiene su coste en gasoil o en oportunidad." }
   - { src: "dt09_concentracion_renta.png", pie: "Caso DT-009: concentración de la cuota de merluza con la curva de Lorenz, el Gini y el HHI (Res. CFP 4/2024)." }
