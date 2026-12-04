@@ -8,7 +8,7 @@ subtitulo: "Documentos de trabajo sobre gobernanza pesquera y acuícola: pregunt
 serie_publicaciones: "DT-ALGP-2026"
 indicadores:
   - { v: "10", e: "documentos de trabajo entre abril y noviembre de 2026" }
-  - { v: "8", e: "con DOI en ResearchGate" }
+  - { v: "10", e: "con DOI en ResearchGate: la serie completa" }
   - { v: "CC BY 4.0", e: "acceso abierto, se pueden citar y reutilizar" }
 enlaces:
   - { t: "Perfil en ResearchGate", url: "https://www.researchgate.net/profile/Ariel-Lujan-Giamportone" }

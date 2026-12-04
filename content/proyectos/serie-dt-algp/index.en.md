@@ -8,7 +8,7 @@ subtitulo: "Working papers on fisheries and aquaculture governance: concrete que
 serie_publicaciones: "DT-ALGP-2026"
 indicadores:
   - { v: "10", e: "working papers between April and November 2026" }
-  - { v: "8", e: "with a DOI on ResearchGate" }
+  - { v: "10", e: "with a DOI on ResearchGate: the full series" }
   - { v: "CC BY 4.0", e: "open access, free to cite and reuse" }
 enlaces:
   - { t: "ResearchGate profile", url: "https://www.researchgate.net/profile/Ariel-Lujan-Giamportone" }

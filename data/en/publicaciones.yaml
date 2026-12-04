@@ -228,7 +228,8 @@ documentos_de_trabajo:
   año: 2026
   fecha: 2026-11
   tipo: documento_de_trabajo
-  url: https://www.researchgate.net/publication/417821592
+  doi: 10.13140/RG.2.2.33937.06249
+  url: https://doi.org/10.13140/RG.2.2.33937.06249
   titulo_traducido: 'DT-ALGP-2026-010: Southern King Crab, from the CBA to the Quota'
 trabajos_congresos:
 - id: colacmar_2011_densidad_energetica
