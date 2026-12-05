@@ -52,7 +52,8 @@
     <p class="tenue">{{ i18n "divulgacion_intro" }}</p>
     <div class="rejilla rejilla--divulgacion">
       {{ range . }}
-        <article class="tarjeta tarjeta--con-ficha minicard">
+        <article class="tarjeta tarjeta--con-ficha minicard minicard--{{ .icono | default "documento" }}">
+          <div class="minicard__banda">{{ partial "icono-divulgacion.html" (.icono | default "documento") }}</div>
           <p class="minicard__meta"><span class="etiqueta">LinkedIn</span> <span class="tenue">{{ time.Format "January 2006" (time.AsTime (printf "%s-01" .fecha)) }}</span></p>
           <h3 class="minicard__titulo"><a class="tarjeta__enlace" href="{{ .url }}" target="_blank" rel="noopener">{{ .titulo }}</a></h3>
           {{ with .relacionado }}<p class="minicard__pie">{{ i18n "divulgacion_dt" }} <a href="https://doi.org/{{ .doi }}" target="_blank" rel="noopener">{{ .codigo }} ↗</a></p>{{ end }}
