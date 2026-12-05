@@ -256,6 +256,41 @@ def medios(base: Path) -> list[dict]:
     return sorted(salida, key=lambda x: str(x["fecha"]), reverse=True)
 
 
+LISTA_ARTICULOS_LINKEDIN = "https://www.linkedin.com/in/agiamportone/recent-activity/articles/"
+
+
+def divulgacion(base: Path) -> list[dict]:
+    """Artículos propios de divulgación (base/divulgacion.md), del más reciente al más antiguo.
+
+    Solo los de título completo; el enlace al documento de trabajo relacionado sale de base/publicaciones.md.
+    Las métricas (impresiones, reacciones) no se publican."""
+    ruta = base / "base" / "divulgacion.md"
+    if not ruta.exists():
+        return []
+    dts = {}
+    for d in leer_frontmatter(base / "base" / "publicaciones.md")["publicaciones"].get("documentos_de_trabajo", []):
+        codigo = str(d.get("titulo", "")).split(":")[0].strip()
+        doi = str(d.get("doi") or "")
+        if codigo.startswith("DT-") and re.match(r"10\.\d", doi):
+            dts[codigo] = doi
+    salida = []
+    for i, a in enumerate(leer_frontmatter(ruta).get("articulos_linkedin", [])):
+        if a.get("titulo_completo") is False:
+            aviso(f"Divulgación sin título completo, no se publica: articulos_linkedin[{i}] {a.get('titulo', '')[:60]!r}")
+            continue
+        item = limpiar({k: a.get(k) for k in ("fecha", "titulo", "url", "relacionado")}, f"divulgacion[{i}]")
+        if not item or not item.get("fecha") or not item.get("titulo"):
+            aviso(f"Divulgación descartada por faltar datos: articulos_linkedin[{i}]")
+            continue
+        item["fecha"] = str(item["fecha"])[:7]
+        item["url"] = item.get("url") or LISTA_ARTICULOS_LINKEDIN
+        rel = item.pop("relacionado", None)
+        if rel and rel in dts:
+            item["relacionado"] = {"codigo": rel, "doi": dts[rel]}
+        salida.append(item)
+    return sorted(salida, key=lambda x: x["fecha"], reverse=True)
+
+
 def formacion(base: Path) -> dict:
     datos = leer_frontmatter(base / "base" / "educacion.md")["educacion"]
     salida = {}
@@ -442,6 +477,7 @@ def main() -> int:
         "idiomas.yaml": idiomas(args.base),
         "perfiles.yaml": perfiles(args.base),
         "medios.yaml": medios(args.base),
+        "divulgacion.yaml": divulgacion(args.base),
     }
 
     por_idioma = {

@@ -47,6 +47,19 @@
       {{ end }}
     </ol>
   {{ end }}
+  {{ with partial "datos.html" "divulgacion" }}
+    <h2 id="divulgacion">{{ i18n "divulgacion" }} <span class="tenue">({{ len . }})</span></h2>
+    <p class="tenue">{{ i18n "divulgacion_intro" }}</p>
+    <ol class="publicaciones divulgacion">
+      {{ range . }}
+        <li>
+          <span class="etiqueta">LinkedIn</span> <span class="tenue">{{ .fecha }}</span><br>
+          <span class="pub__titulo"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .titulo }}</a></span>
+          {{ with .relacionado }}<span class="tenue">· {{ i18n "divulgacion_dt" }} <a href="https://doi.org/{{ .doi }}" target="_blank" rel="noopener">{{ .codigo }}</a></span>{{ end }}
+        </li>
+      {{ end }}
+    </ol>
+  {{ end }}
   {{ with $pub.reconocimientos }}
     <h2>{{ i18n "reconocimientos" }}</h2>
     <ul class="publicaciones">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
