@@ -662,7 +662,18 @@ a.tarjeta { color: inherit; text-decoration: none; }
   background: repeating-radial-gradient(circle at 50% 160%, transparent 0 9px, color-mix(in srgb, var(--tono) 60%, transparent) 9px 10px); }
 .minicard__icono { width: 44px; height: 44px; position: relative; z-index: 1; transition: transform .25s; }
 .minicard:hover .minicard__icono { transform: translateY(-2px) rotate(-4deg); }
-.minicard--cangrejo .minicard__banda, .minicard--pez .minicard__banda { --tono: var(--c-economia-azul); }
+.minicard--cangrejo .minicard__banda, .minicard--pez .minicard__banda, .minicard--t-cian .minicard__banda { --tono: var(--c-economia-azul); }
+.minicard--t-azul .minicard__banda { --tono: var(--c-software); }
+.minicard--t-verde .minicard__banda { --tono: var(--c-sector-publico); }
+.minicard--t-violeta .minicard__banda { --tono: var(--c-ia); }
+.minicard--t-ambar .minicard__banda { --tono: #f59e0b; }
 .minicard--barco .minicard__banda, .minicard--globo .minicard__banda { --tono: var(--c-software); }
 .minicard--documento .minicard__banda, .minicard--balanza .minicard__banda, .minicard--columnas .minicard__banda { --tono: var(--c-sector-publico); }
 .minicard--brujula .minicard__banda, .minicard--red .minicard__banda { --tono: var(--c-ia); }
+.minicard__linea { margin: 0; font-size: .84rem; color: var(--texto-2); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.minicard__linea strong { color: var(--texto); font-weight: 600; }
+.minicard__pie .etiqueta { margin-left: .2rem; }
+.pub-indice { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.5rem; }
+.pub-indice a { font-size: .82rem; padding: .3rem .65rem; border-radius: 999px; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto-2); text-decoration: none; }
+.pub-indice a:hover { border-color: var(--acento); color: var(--texto); }
+.pub-indice a span { color: var(--acento); font-weight: 700; margin-left: .2rem; }

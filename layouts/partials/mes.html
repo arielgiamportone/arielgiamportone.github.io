@@ -1,0 +1,5 @@
+{{- /* Fecha legible: «noviembre 2026» si hay mes, si no el año tal cual. Acepta AAAA, AAAA-MM y AAAA-MM-DD. */ -}}
+{{- $f := printf "%v" . -}}
+{{- $out := $f -}}
+{{- if ge (len $f) 7 -}}{{- $out = time.Format "January 2006" (time.AsTime (printf "%s-01" (substr $f 0 7))) -}}{{- end -}}
+{{- return $out -}}

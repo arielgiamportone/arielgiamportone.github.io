@@ -1,63 +1,76 @@
 {{ define "main" }}
 {{ $pub := partial "datos.html" "publicaciones" }}
+{{ $en := eq site.Language.Lang "en" }}
 {{ $secciones := slice
-  (dict "k" "papers_peer_reviewed" "t" "articulos")
-  (dict "k" "preprints" "t" "preprints")
-  (dict "k" "documentos_de_trabajo" "t" "documentos_trabajo")
-  (dict "k" "software" "t" "software")
-  (dict "k" "trabajos_congresos" "t" "congresos")
-  (dict "k" "informes_tecnicos" "t" "informes")
-  (dict "k" "material_docente" "t" "material_docente")
+  (dict "k" "papers_peer_reviewed" "t" "articulos" "icono" "libro" "tono" "t-azul")
+  (dict "k" "preprints" "t" "preprints" "icono" "documento" "tono" "t-violeta")
+  (dict "k" "documentos_de_trabajo" "t" "documentos_trabajo" "icono" "documento" "tono" "t-verde")
+  (dict "k" "software" "t" "software" "icono" "codigo" "tono" "t-cian")
+  (dict "k" "trabajos_congresos" "t" "congresos" "icono" "atril" "tono" "t-ambar")
+  (dict "k" "informes_tecnicos" "t" "informes" "icono" "informe" "tono" "t-cian")
+  (dict "k" "material_docente" "t" "material_docente" "icono" "birrete" "tono" "t-violeta")
 }}
+{{- /* Icono temático de cada DT, tomado de su artículo de divulgación */ -}}
+{{ $iconoDT := dict }}
+{{ range partial "datos.html" "divulgacion" }}{{ $ic := .icono }}{{ with .relacionado }}{{ $iconoDT = merge $iconoDT (dict .codigo $ic) }}{{ end }}{{ end }}
 <section class="bloque"><div class="contenedor contenedor--estrecho">
   <h1>{{ .Title }}</h1>
   <p class="tenue">{{ .Description }}</p>
+  <nav class="pub-indice">
+    {{ range $secciones }}{{ $n := len (index $pub .k | default slice) }}{{ if $n }}<a href="#{{ .k }}">{{ i18n .t }} <span>{{ $n }}</span></a>{{ end }}{{ end }}
+    {{ with partial "datos.html" "medios" }}<a href="#medios">{{ i18n "medios" }} <span>{{ len . }}</span></a>{{ end }}
+    {{ with partial "datos.html" "divulgacion" }}<a href="#divulgacion">{{ i18n "divulgacion" }} <span>{{ len . }}</span></a>{{ end }}
+  </nav>
   {{ range $secciones }}
+    {{ $sec := . }}
     {{ $items := index $pub .k }}
     {{ if $items }}
-      <h2>{{ i18n .t }} <span class="tenue">({{ len $items }})</span></h2>
-      <ol class="publicaciones">
-        {{ range sort $items "año" "desc" }}
-          <li>
-            {{ with .autores }}{{ $a := . }}{{ if eq site.Language.Lang "en" }}{{ $a = replace $a " y otros" " et al." }}{{ end }}<span class="pub__autores">{{ replace $a "Giamportone, A.L." "<strong>Giamportone, A.L.</strong>" | safeHTML }}</span>{{ end }}
-            {{ with .año }}<span class="tenue">({{ . }})</span>{{ end }}
-            <span class="pub__titulo">{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .titulo }}{{ with .url }}</a>{{ end }}</span>{{ with .titulo_traducido }} <span class="tenue">[{{ . }}]</span>{{ end }}
-            {{ with .revista }}<em>{{ . }}</em>{{ end }}{{ with .volumen }}, {{ . }}{{ end }}{{ with .paginas }}, {{ . }}{{ end }}{{ with .org }}<em>{{ . }}</em>{{ end }}
-            {{ with .doi }}· <a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">doi:{{ . }}</a>{{ end }}
-            {{ with .pypi }}· <a href="{{ . }}" target="_blank" rel="noopener">PyPI</a>{{ end }}
-            {{ with .citas }}{{ with .crossref }}<span class="etiqueta">{{ . }} {{ i18n "citas" }} (Crossref)</span>{{ end }}{{ end }}
-            {{ with .resumen }}<p class="pub__resumen">{{ . }}</p>{{ end }}
-          </li>
+      <h2 id="{{ .k }}">{{ i18n .t }} <span class="tenue">({{ len $items }})</span></h2>
+      <div class="rejilla rejilla--divulgacion">
+        {{ $esDT := eq .k "documentos_de_trabajo" }}
+        {{ range sort $items (cond $esDT "fecha" "año") "desc" }}{{ $item := . }}
+          {{ $icono := $sec.icono }}
+          {{ $codigo := index (split .titulo ":") 0 }}
+          {{ with index $iconoDT $codigo }}{{ $icono = . }}{{ end }}
+          {{ $autores := "" }}
+          {{ with .autores }}{{ if ne . "Giamportone, A.L." }}{{ $a := . }}{{ if $en }}{{ $a = replace $a " y otros" " et al." }}{{ end }}{{ $autores = replace $a "Giamportone, A.L." "<strong>Giamportone, A.L.</strong>" }}{{ end }}{{ end }}
+          {{- /* Con varios autores, la posición propia siempre visible (la lista se corta a dos líneas) */ -}}
+          {{ with .posicion_autor }}{{ $pos := . }}{{ if $en }}{{ $pos = replace (replace $pos "º" "") " de " " of " }}{{ end }}{{ $primero := index (split $item.autores ";") 0 }}{{ $autores = printf "%s %s · <strong>Giamportone</strong> (%s)" $primero (cond $en "et al." "y otros") $pos }}{{ end }}
+          {{ $venue := "" }}
+          {{ with .revista }}{{ $venue = printf "<em>%s</em>" . }}{{ end }}{{ with .org }}{{ $venue = printf "<em>%s</em>" . }}{{ end }}
+          {{ with .volumen }}{{ $venue = printf "%s, %v" $venue . }}{{ end }}{{ with .paginas }}{{ $venue = printf "%s, %v" $venue . }}{{ end }}
+          {{ $pie := slice }}
+          {{ with .doi }}{{ $pie = $pie | append (printf "<a href=\"https://doi.org/%s\" target=\"_blank\" rel=\"noopener\">DOI ↗</a>" .) }}{{ end }}
+          {{ with .pypi }}{{ $pie = $pie | append (printf "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">PyPI ↗</a>" .) }}{{ end }}
+          {{ with .repositorio }}{{ $pie = $pie | append (printf "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">%s ↗</a>" . (i18n "codigo")) }}{{ end }}
+          {{ with .citas }}{{ with .crossref }}{{ $pie = $pie | append (printf "<span class=\"etiqueta\">%v %s</span>" . (i18n "citas")) }}{{ end }}{{ end }}
+          {{ $titulo := .titulo }}{{ with .titulo_traducido }}{{ if $en }}{{ $titulo = printf "%s [%s]" $titulo . }}{{ end }}{{ end }}
+          {{ $meta := printf "<span class=\"tenue\">%v</span>" .año }}
+          {{ if $esDT }}{{ $venue = "" }}{{ $meta = printf "<span class=\"etiqueta\">%s</span> <span class=\"tenue\">%s</span>" (replace $codigo "DT-ALGP-" "DT ") (partial "mes.html" .fecha) }}{{ $titulo = trim (substr .titulo (add (len $codigo) 1)) " " }}{{ end }}
+          {{ partial "minicard.html" (dict "icono" $icono "tono" $sec.tono "meta" $meta "titulo" $titulo "url" (.url | default .doi) "titulo_attr" .resumen "lineas" (slice $venue $autores) "pie" (delimit $pie " · ")) }}
         {{ end }}
-      </ol>
+      </div>
     {{ end }}
   {{ end }}
   {{ with partial "datos.html" "medios" }}
     <h2 id="medios">{{ i18n "medios" }} <span class="tenue">({{ len . }})</span></h2>
     <p class="tenue">{{ i18n "medios_intro" }}</p>
-    <ol class="publicaciones medios">
+    <div class="rejilla rejilla--divulgacion">
       {{ range . }}
-        <li>
-          <span class="etiqueta">{{ i18n (printf "medio_%s" .tipo) }}</span>
-          <strong>{{ index (split .medio " (") 0 }}</strong> <span class="tenue">· {{ .fecha }}</span><br>
-          <span class="pub__titulo"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .titulo }}</a></span>{{ with .titulo_traducido }} <span class="tenue">[{{ . }}]</span>{{ end }}
-          {{ with .url_alternativa }}<span class="tenue">· <a href="{{ . }}" target="_blank" rel="noopener">{{ i18n "medios_tambien" }}</a></span>{{ end }}
-          {{ with .resumen }}<p class="pub__resumen">{{ . }}</p>{{ end }}
-        </li>
+        {{ $icono := index (dict "entrevista" "micro" "reconocimiento" "medalla" "nota" "periodico" "cobertura" "periodico") .tipo | default "periodico" }}
+        {{ $pie := "" }}{{ with .url_alternativa }}{{ $pie = printf "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">%s ↗</a>" . (i18n "medios_tambien") }}{{ end }}
+        {{ $titulo := .titulo }}{{ with .titulo_traducido }}{{ if $en }}{{ $titulo = printf "%s [%s]" $titulo . }}{{ end }}{{ end }}
+        {{ partial "minicard.html" (dict "icono" $icono "tono" "t-ambar" "meta" (printf "<span class=\"etiqueta\">%s</span> <span class=\"tenue\">%s</span>" (i18n (printf "medio_%s" .tipo)) (partial "mes.html" .fecha)) "titulo" $titulo "url" .url "titulo_attr" .resumen "lineas" (slice (printf "<strong>%s</strong>" (index (split .medio " (") 0))) "pie" $pie) }}
       {{ end }}
-    </ol>
+    </div>
   {{ end }}
   {{ with partial "datos.html" "divulgacion" }}
     <h2 id="divulgacion">{{ i18n "divulgacion" }} <span class="tenue">({{ len . }})</span></h2>
     <p class="tenue">{{ i18n "divulgacion_intro" }}</p>
     <div class="rejilla rejilla--divulgacion">
       {{ range . }}
-        <article class="tarjeta tarjeta--con-ficha minicard minicard--{{ .icono | default "documento" }}">
-          <div class="minicard__banda">{{ partial "icono-divulgacion.html" (.icono | default "documento") }}</div>
-          <p class="minicard__meta"><span class="etiqueta">LinkedIn</span> <span class="tenue">{{ time.Format "January 2006" (time.AsTime (printf "%s-01" .fecha)) }}</span></p>
-          <h3 class="minicard__titulo"><a class="tarjeta__enlace" href="{{ .url }}" target="_blank" rel="noopener">{{ .titulo }}</a></h3>
-          {{ with .relacionado }}<p class="minicard__pie">{{ i18n "divulgacion_dt" }} <a href="https://doi.org/{{ .doi }}" target="_blank" rel="noopener">{{ .codigo }} ↗</a></p>{{ end }}
-        </article>
+        {{ $pie := "" }}{{ with .relacionado }}{{ $pie = printf "%s <a href=\"https://doi.org/%s\" target=\"_blank\" rel=\"noopener\">%s ↗</a>" (i18n "divulgacion_dt") .doi .codigo }}{{ end }}
+        {{ partial "minicard.html" (dict "icono" (.icono | default "documento") "meta" (printf "<span class=\"etiqueta\">LinkedIn</span> <span class=\"tenue\">%s</span>" (partial "mes.html" .fecha)) "titulo" .titulo "url" .url "pie" $pie) }}
       {{ end }}
     </div>
   {{ end }}

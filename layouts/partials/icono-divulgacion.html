@@ -9,5 +9,13 @@
   "columnas" `<path d="M3 9.5 12 4l9 5.5zM4 20.5h16M5 18h14M6.5 10v8M10.2 10v8M13.8 10v8M17.5 10v8"/>`
   "balanza" `<path d="M12 4v16M8 20.5h8M5 7h14M12 4.5a1.2 1.2 0 1 0 0 0"/><path d="m5 7-3 6.2a3 3 0 0 0 6 0zM19 7l-3 6.2a3 3 0 0 0 6 0z"/>`
   "red" `<circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="m6.8 7.9 3.4 3.2M6.8 16.1l3.4-3.2M13.8 11.1l3.4-3.2M13.8 12.9l3.4 3.2"/>`
+  "libro" `<path d="M12 6.5c-2-1.6-5-2-8-1.5v13c3-.5 6-.1 8 1.5 2-1.6 5-2 8-1.5V5c-3-.5-6-.1-8 1.5zM12 6.5V19.5"/>`
+  "codigo" `<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>`
+  "atril" `<path d="M4 4h16v10H4zM12 14v6M8 21h8M7 8h6M7 11h9"/>`
+  "informe" `<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 18v-3M12 18v-6M15 18v-4"/>`
+  "birrete" `<path d="m2 9 10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v5"/>`
+  "periodico" `<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4"/>`
+  "micro" `<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>`
+  "medalla" `<circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.3-1.5 7.2 5-2.5 5 2.5-1.5-7.2M12 6.5l.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.8-1.6.8.3-1.8-1.3-1.2 1.8-.3z"/>`
 -}}
 <svg class="minicard__icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{{ index $i . | default (index $i "documento") | safeHTML }}</svg>

@@ -1,0 +1,8 @@
+{{- /* Minicard genérica. Parámetros (dict): icono, tono (clase de color), meta (HTML), titulo, url, lineas (slice de HTML), pie (HTML), titulo_attr */ -}}
+<article class="tarjeta{{ if .url }} tarjeta--con-ficha{{ end }} minicard minicard--{{ .tono | default .icono }}">
+  <div class="minicard__banda">{{ partial "icono-divulgacion.html" .icono }}</div>
+  {{ with .meta }}<p class="minicard__meta">{{ . | safeHTML }}</p>{{ end }}
+  <h3 class="minicard__titulo"{{ with .titulo_attr }} title="{{ . }}"{{ end }}>{{ if .url }}<a class="tarjeta__enlace" href="{{ .url }}" target="_blank" rel="noopener">{{ .titulo }}</a>{{ else }}{{ .titulo }}{{ end }}</h3>
+  {{ range .lineas }}{{ with . }}<p class="minicard__linea">{{ . | safeHTML }}</p>{{ end }}{{ end }}
+  {{ with .pie }}<p class="minicard__pie">{{ . | safeHTML }}</p>{{ end }}
+</article>
