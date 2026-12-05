@@ -50,15 +50,15 @@
   {{ with partial "datos.html" "divulgacion" }}
     <h2 id="divulgacion">{{ i18n "divulgacion" }} <span class="tenue">({{ len . }})</span></h2>
     <p class="tenue">{{ i18n "divulgacion_intro" }}</p>
-    <ol class="publicaciones divulgacion">
+    <div class="rejilla rejilla--divulgacion">
       {{ range . }}
-        <li>
-          <span class="etiqueta">LinkedIn</span> <span class="tenue">{{ .fecha }}</span><br>
-          <span class="pub__titulo"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .titulo }}</a></span>
-          {{ with .relacionado }}<span class="tenue">· {{ i18n "divulgacion_dt" }} <a href="https://doi.org/{{ .doi }}" target="_blank" rel="noopener">{{ .codigo }}</a></span>{{ end }}
-        </li>
+        <article class="tarjeta tarjeta--con-ficha minicard">
+          <p class="minicard__meta"><span class="etiqueta">LinkedIn</span> <span class="tenue">{{ time.Format "January 2006" (time.AsTime (printf "%s-01" .fecha)) }}</span></p>
+          <h3 class="minicard__titulo"><a class="tarjeta__enlace" href="{{ .url }}" target="_blank" rel="noopener">{{ .titulo }}</a></h3>
+          {{ with .relacionado }}<p class="minicard__pie">{{ i18n "divulgacion_dt" }} <a href="https://doi.org/{{ .doi }}" target="_blank" rel="noopener">{{ .codigo }} ↗</a></p>{{ end }}
+        </article>
       {{ end }}
-    </ol>
+    </div>
   {{ end }}
   {{ with $pub.reconocimientos }}
     <h2>{{ i18n "reconocimientos" }}</h2>
