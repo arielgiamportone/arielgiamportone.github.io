@@ -66,11 +66,12 @@
   {{ end }}
   {{ with partial "datos.html" "divulgacion" }}
     <h2 id="divulgacion">{{ i18n "divulgacion" }} <span class="tenue">({{ len . }})</span></h2>
-    <p class="tenue">{{ i18n "divulgacion_intro" }}</p>
+    <p class="tenue">{{ i18n "divulgacion_intro" }}{{ if where . "portada_ia" true }} {{ i18n "divulgacion_ia" }}{{ end }}</p>
     <div class="rejilla rejilla--divulgacion">
       {{ range . }}
         {{ $pie := "" }}{{ with .relacionado }}{{ $pie = printf "%s <a href=\"https://doi.org/%s\" target=\"_blank\" rel=\"noopener\">%s ↗</a>" (i18n "divulgacion_dt") .doi .codigo }}{{ end }}
-        {{ partial "minicard.html" (dict "icono" (.icono | default "documento") "meta" (printf "<span class=\"etiqueta\">LinkedIn</span> <span class=\"tenue\">%s</span>" (partial "mes.html" .fecha)) "titulo" .titulo "url" .url "pie" $pie) }}
+        {{ $fondo := "" }}{{ with .portada }}{{ $fondo = printf "/divulgacion/%s" . }}{{ end }}
+        {{ partial "minicard.html" (dict "fondo" $fondo "fondo_ia" .portada_ia "icono" (.icono | default "documento") "meta" (printf "<span class=\"etiqueta\">LinkedIn</span> <span class=\"tenue\">%s</span>" (partial "mes.html" .fecha)) "titulo" .titulo "url" .url "pie" $pie) }}
       {{ end }}
     </div>
   {{ end }}

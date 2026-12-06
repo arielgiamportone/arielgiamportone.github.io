@@ -3,13 +3,17 @@
   titulo: 'Treinta y un días: cómo la centolla pasó de una CBA «precautoria» a una cuota por quince años'
   url: https://www.linkedin.com/pulse/treinta-y-un-d%C3%ADas-c%C3%B3mo-la-centolla-pas%C3%B3-de-una-cba-por-giamportone-3fkjc/
   icono: cangrejo
+  portada: 2026-11-16.webp
+  portada_ia: true
   relacionado:
     codigo: DT-ALGP-2026-010
     doi: 10.13140/RG.2.2.33937.06249
 - fecha: 2026-07
-  titulo: Dependencia tecnológica naval e investigación pesquera en el recurso premium del Mar Argentino.
+  titulo: Dependencia tecnológica naval e investigación pesquera en el recurso premium del Mar Argentino
   url: https://www.linkedin.com/pulse/dependencia-tecnol%C3%B3gica-naval-e-investigaci%C3%B3n-en-el-del-giamportone-oaqbe/
   icono: barco
+  portada: 2026-07-25.webp
+  portada_ia: true
   relacionado:
     codigo: DT-ALGP-2026-009
     doi: 10.13140/RG.2.2.24588.68483
@@ -17,6 +21,8 @@
   titulo: 'Polo acuícola en Tierra del Fuego: las cuatro preguntas que el discurso oficial todavía no contesta'
   url: https://www.linkedin.com/pulse/polo-acu%C3%ADcola-en-tierra-del-fuego-las-cuatro-que-el-giamportone-5ybte/
   icono: pez
+  portada: 2026-07-06.webp
+  portada_ia: true
   relacionado:
     codigo: DT-ALGP-2026-008
     doi: 10.13140/RG.2.2.15481.84320
@@ -24,6 +30,8 @@
   titulo: El SOFIA 2026 confirma. La serie DT-ALGP nombra. Argentina es biológicamente sostenible y distributivamente regresiva
   url: https://www.linkedin.com/pulse/el-sofia-2026-confirma-la-serie-dt-algp-nombra-es-y-giamportone-iuo8e/
   icono: globo
+  portada: 2026-06-26.webp
+  portada_ia: true
   relacionado:
     codigo: DT-ALGP-2026-007
     doi: 10.13140/RG.2.2.18534.18240
@@ -31,6 +39,8 @@
   titulo: 'Resolución CFP 7/2026: cinco capas que la nota patrocinada decidió no contar'
   url: https://www.linkedin.com/pulse/resoluci%C3%B3n-cfp-72026-cinco-capas-que-la-nota-decidi%C3%B3-giamportone-bqebe/
   icono: documento
+  portada: 2026-06-16.webp
+  portada_ia: true
   relacionado:
     codigo: DT-ALGP-2026-006
     doi: 10.13140/RG.2.2.22961.95840
@@ -38,6 +48,8 @@
   titulo: 'Plan Estratégico Pesquero Tierra del Fuego 2050: una visión desde la ingeniería pesquera'
   url: https://www.linkedin.com/pulse/plan-estrat%C3%A9gico-pesquero-tierra-del-fuego-2050-una-la-giamportone-tutge/
   icono: brujula
+  portada: 2026-05-19.webp
+  portada_ia: true
   relacionado:
     codigo: DT-ALGP-2026-005
     doi: 10.13140/RG.2.2.11329.72803
@@ -45,6 +57,8 @@
   titulo: '17 años de antilogía: la pesca fueguina y la gobernanza que no cambia aunque cambien los gobiernos'
   url: https://www.linkedin.com/pulse/17-a%C3%B1os-de-antilog%C3%ADa-la-pesca-fueguina-y-gobernanza-que-giamportone-o6v3e/
   icono: columnas
+  portada: 2026-04-27.webp
+  portada_ia: true
   relacionado:
     codigo: DT-ALGP-2026-004
     doi: 10.13140/RG.2.2.16751.19367
@@ -52,6 +66,8 @@
   titulo: La Ley 1601 ya tiene reglamento. Cinco puntos técnicos que nadie mira
   url: https://www.linkedin.com/pulse/la-ley-1601-ya-tiene-reglamento-cinco-puntos-t%C3%A9cnicos-giamportone-zaxue/
   icono: documento
+  portada: 2026-04-21.webp
+  portada_ia: true
   relacionado:
     codigo: DT-ALGP-2026-003
     doi: 10.13140/RG.2.2.36167.05288
@@ -60,6 +76,8 @@
     no pueden replicar'
   url: https://www.linkedin.com/pulse/los-buques-que-estudian-la-pesca-tripula-polic%C3%ADa-una-en-giamportone-tjame/
   icono: barco
+  portada: 2026-04-14.webp
+  portada_ia: true
   relacionado:
     codigo: DT-ALGP-2026-002
     doi: 10.13140/RG.2.2.23063.12964
@@ -67,6 +85,8 @@
   titulo: ¿Qué implica el nuevo proyecto de ley para cada pescador fueguino? Un análisis por escala
   url: https://www.linkedin.com/pulse/qu%C3%A9-implica-el-nuevo-proyecto-de-ley-para-cada-un-por-giamportone-gvh7e/
   icono: balanza
+  portada: 2026-04-10.webp
+  portada_ia: true
   relacionado:
     codigo: DT-ALGP-2026-001
     doi: 10.13140/RG.2.2.31787.60969
@@ -74,6 +94,8 @@
   titulo: La ley de pesca más nueva de la Patagonia es la más débil del corredor. Y la brecha con el mundo es aún mayor
   url: https://www.linkedin.com/pulse/la-ley-de-pesca-m%C3%A1s-nueva-patagonia-es-d%C3%A9bil-del-y-con-giamportone-q22me/
   icono: balanza
+  portada: 2026-03-31.webp
+  portada_ia: false
   relacionado:
     codigo: DT-ALGP-2026-001
     doi: 10.13140/RG.2.2.31787.60969
@@ -81,6 +103,8 @@
   titulo: 'La nueva Ley Marco de Pesca de Tierra del Fuego: un diagnóstico técnico con estándares internacionales'
   url: https://www.linkedin.com/pulse/la-nueva-ley-marco-de-pesca-tierra-del-fuego-un-con-giamportone-15bxe/
   icono: documento
+  portada: 2026-03-27.webp
+  portada_ia: true
   relacionado:
     codigo: DT-ALGP-2026-001
     doi: 10.13140/RG.2.2.31787.60969

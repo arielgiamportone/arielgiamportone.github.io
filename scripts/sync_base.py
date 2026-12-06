@@ -278,7 +278,7 @@ def divulgacion(base: Path) -> list[dict]:
         if a.get("titulo_completo") is False:
             aviso(f"Divulgación sin título completo, no se publica: articulos_linkedin[{i}] {a.get('titulo', '')[:60]!r}")
             continue
-        item = limpiar({k: a.get(k) for k in ("fecha", "titulo", "url", "icono", "relacionado")}, f"divulgacion[{i}]")
+        item = limpiar({k: a.get(k) for k in ("fecha", "titulo", "url", "icono", "portada", "portada_ia", "relacionado")}, f"divulgacion[{i}]")
         if not item or not item.get("fecha") or not item.get("titulo"):
             aviso(f"Divulgación descartada por faltar datos: articulos_linkedin[{i}]")
             continue

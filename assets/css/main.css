@@ -677,3 +677,12 @@ a.tarjeta { color: inherit; text-decoration: none; }
 .pub-indice a { font-size: .82rem; padding: .3rem .65rem; border-radius: 999px; border: 1px solid var(--borde); background: var(--superficie); color: var(--texto-2); text-decoration: none; }
 .pub-indice a:hover { border-color: var(--acento); color: var(--texto); }
 .pub-indice a span { color: var(--acento); font-weight: 700; margin-left: .2rem; }
+.minicard--foto .minicard__banda { height: 128px; align-items: flex-end; padding-bottom: .7rem; background: var(--superficie-2); }
+.minicard--foto .minicard__banda::after { display: none; }
+.minicard__fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.minicard--foto .minicard__banda::before { content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--superficie) 85%, transparent) 100%), linear-gradient(135deg, color-mix(in srgb, var(--tono) 35%, transparent), transparent 55%); }
+.minicard--foto .minicard__icono { width: 34px; height: 34px; z-index: 2; color: #fff; padding: 6px; border-radius: 10px; box-sizing: content-box;
+  background: color-mix(in srgb, var(--tono) 70%, #000); box-shadow: 0 2px 8px rgb(0 0 0 / .35); }
+.minicard:hover .minicard__fondo { transform: scale(1.04); }
+.minicard__ia { position: absolute; top: .5rem; right: .5rem; z-index: 2; font-size: .65rem; font-weight: 700; letter-spacing: .05em; padding: .1rem .4rem; border-radius: 5px; background: rgb(0 0 0 / .55); color: #fff; }
