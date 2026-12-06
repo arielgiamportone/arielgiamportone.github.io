@@ -65,15 +65,23 @@
     </div>
   {{ end }}
   {{ with partial "datos.html" "divulgacion" }}
+    {{ $todos := . }}
     <h2 id="divulgacion">{{ i18n "divulgacion" }} <span class="tenue">({{ len . }})</span></h2>
     <p class="tenue">{{ i18n "divulgacion_intro" }}{{ if where . "portada_ia" true }} {{ i18n "divulgacion_ia" }}{{ end }}</p>
-    <div class="rejilla rejilla--divulgacion">
-      {{ range . }}
-        {{ $pie := "" }}{{ with .relacionado }}{{ $pie = printf "%s <a href=\"https://doi.org/%s\" target=\"_blank\" rel=\"noopener\">%s ↗</a>" (i18n "divulgacion_dt") .doi .codigo }}{{ end }}
-        {{ $fondo := "" }}{{ with .portada }}{{ $fondo = printf "/divulgacion/%s" . }}{{ end }}
-        {{ partial "minicard.html" (dict "fondo" $fondo "fondo_ia" .portada_ia "icono" (.icono | default "documento") "meta" (printf "<span class=\"etiqueta\">LinkedIn</span> <span class=\"tenue\">%s</span>" (partial "mes.html" .fecha)) "titulo" .titulo "url" .url "pie" $pie) }}
-      {{ end }}
-    </div>
+    {{ $anios := slice }}{{ range . }}{{ $anios = $anios | append (substr .fecha 0 4) }}{{ end }}
+    {{ range $n, $anio := uniq $anios }}
+      {{ $grupo := slice }}{{ range $todos }}{{ if eq (substr .fecha 0 4) $anio }}{{ $grupo = $grupo | append . }}{{ end }}{{ end }}
+      <details class="pub-anio"{{ if eq $n 0 }} open{{ end }}>
+        <summary><h3>{{ $anio }} <span class="tenue">({{ len $grupo }})</span></h3></summary>
+        <div class="rejilla rejilla--divulgacion">
+          {{ range $grupo }}
+            {{ $pie := "" }}{{ with .relacionado }}{{ $pie = printf "%s <a href=\"https://doi.org/%s\" target=\"_blank\" rel=\"noopener\">%s ↗</a>" (i18n "divulgacion_dt") .doi (cond (eq .codigo "preprint") (i18n "divulgacion_preprint") .codigo) }}{{ end }}
+            {{ $fondo := "" }}{{ with .portada }}{{ $fondo = printf "/divulgacion/%s" . }}{{ end }}
+            {{ partial "minicard.html" (dict "fondo" $fondo "fondo_ia" .portada_ia "icono" (.icono | default "documento") "meta" (printf "<span class=\"etiqueta\">LinkedIn</span> <span class=\"tenue\">%s</span>" (partial "mes.html" .fecha)) "titulo" .titulo "url" .url "pie" $pie) }}
+          {{ end }}
+        </div>
+      </details>
+    {{ end }}
   {{ end }}
   {{ with $pub.reconocimientos }}
     <h2>{{ i18n "reconocimientos" }}</h2>

@@ -278,15 +278,18 @@ def divulgacion(base: Path) -> list[dict]:
         if a.get("titulo_completo") is False:
             aviso(f"Divulgación sin título completo, no se publica: articulos_linkedin[{i}] {a.get('titulo', '')[:60]!r}")
             continue
-        item = limpiar({k: a.get(k) for k in ("fecha", "titulo", "url", "icono", "portada", "portada_ia", "relacionado")}, f"divulgacion[{i}]")
+        item = limpiar({k: a.get(k) for k in ("fecha", "titulo", "url", "icono", "portada", "portada_ia", "relacionado", "relacionado_doi")}, f"divulgacion[{i}]")
         if not item or not item.get("fecha") or not item.get("titulo"):
             aviso(f"Divulgación descartada por faltar datos: articulos_linkedin[{i}]")
             continue
         item["fecha"] = str(item["fecha"])[:7]
         item["url"] = item.get("url") or LISTA_ARTICULOS_LINKEDIN
         rel = item.pop("relacionado", None)
+        rel_doi = item.pop("relacionado_doi", None)
         if rel and rel in dts:
             item["relacionado"] = {"codigo": rel, "doi": dts[rel]}
+        elif rel_doi:
+            item["relacionado"] = {"codigo": "preprint", "doi": rel_doi}
         salida.append(item)
     return sorted(salida, key=lambda x: x["fecha"], reverse=True)
 

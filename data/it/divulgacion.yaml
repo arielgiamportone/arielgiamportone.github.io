@@ -112,3 +112,129 @@
   titulo: Deep Learning y Redes Bayesianas en la Gestión de Lithodes santolla
   url: https://www.linkedin.com/pulse/deep-learning-y-redes-bayesianas-en-la-gesti%C3%B3n-de-giamportone-rkqoe/
   icono: red
+  relacionado:
+    codigo: preprint
+    doi: 10.13140/RG.2.2.35335.25767
+- fecha: 2025-09
+  titulo: Reflexiones sobre mi participación en CONIPE 2025
+  url: https://www.linkedin.com/pulse/reflexiones-sobre-mi-participaci%C3%B3n-en-conipe-2025-giamportone-vke8f/
+  icono: birrete
+  relacionado:
+    codigo: preprint
+    doi: 10.13140/RG.2.2.10057.25448
+- fecha: 2025-02
+  titulo: Innovación y Legado desde el Fin del mundo
+  url: https://www.linkedin.com/pulse/innovaci%C3%B3n-y-legado-desde-el-fin-del-mundo-ariel-luj%C3%A1n-giamportone-ecjdf/
+  icono: brujula
+- fecha: 2025-01
+  titulo: Un Puente entre la Innovación y el Desarrollo Regional
+  url: https://www.linkedin.com/pulse/un-puente-entre-la-innovaci%C3%B3n-y-el-desarrollo-ariel-luj%C3%A1n-giamportone-bx9qf/
+  icono: atril
+  portada: 2025-01-14.webp
+  portada_ia: false
+  relacionado:
+    codigo: preprint
+    doi: 10.13140/RG.2.2.21761.36965
+- fecha: 2024-10
+  titulo: El Poder de la Visión por Computadora y su Impacto en la Ciencia de Datos Aplicada a la Industria
+  url: https://www.linkedin.com/pulse/el-poder-de-la-visi%C3%B3n-por-computadora-y-su-impacto-en-giamportone-smmnf/
+  icono: red
+  portada: 2024-10-26.webp
+  portada_ia: true
+- fecha: 2024-10
+  titulo: 'La Gestión Organizacional en la Era de la Disrupción Tecnológica: Estrategia, Innovación y Competitividad'
+  url: https://www.linkedin.com/pulse/la-gesti%C3%B3n-organizacional-en-era-de-disrupci%C3%B3n-y-giamportone-cfdhf/
+  icono: brujula
+  portada: 2024-10-07.webp
+  portada_ia: true
+- fecha: 2024-08
+  titulo: 'Certificaciones AUDIT y AICU: Un Camino Necesario hacia la Mejora Continua en las Carreras de Ingeniería'
+  url: https://www.linkedin.com/pulse/certificaciones-audit-y-aicu-un-camino-necesario-la-en-giamportone-ljdzf/
+  icono: medalla
+- fecha: 2024-07
+  titulo: Aspectos técnicos para el emplazamiento y construcción de un muelle para la pesca artesanal en Ushuaia, Tierra del
+    Fuego AeIAS
+  url: https://www.linkedin.com/pulse/aspectos-t%C3%A9cnicos-para-el-emplazamiento-y-de-un-la-en-giamportone-lxcyf/
+  icono: barco
+  portada: 2024-07-18.webp
+  portada_ia: false
+  relacionado:
+    codigo: preprint
+    doi: 10.13140/RG.2.2.21488.06403
+- fecha: 2024-06
+  titulo: Potencial del Ingeniero Pesquero en el Diseño Hidrodinámico de Redes de Acuicultura
+  url: https://www.linkedin.com/pulse/potencial-del-ingeniero-pesquero-en-el-dise%C3%B1o-de-giamportone-p9grf/
+  icono: pez
+  portada: 2024-06-28.webp
+  portada_ia: true
+- fecha: 2024-06
+  titulo: Explorando las Características Hidrodinámicas de Redes de Cerco con y sin Nudos
+  url: https://www.linkedin.com/pulse/explorando-las-caracter%C3%ADsticas-hidrodin%C3%A1micas-de-con-y-giamportone-rbkaf/
+  icono: pez
+  portada: 2024-06-25.webp
+  portada_ia: true
+- fecha: 2024-06
+  titulo: La Pesca, la Acuicultura y la Revolución 4.0
+  url: https://www.linkedin.com/pulse/la-pesca-acuicultura-y-revoluci%C3%B3n-40-ariel-luj%C3%A1n-giamportone-3exuf/
+  icono: red
+  portada: 2024-06-22.webp
+  portada_ia: true
+- fecha: 2024-06
+  titulo: Fomentando el Desarrollo Creativo en Organizaciones Lean Startup a través de la IA y la Ciencia de Datos
+  url: https://www.linkedin.com/pulse/fomentando-el-desarrollo-creativo-en-organizaciones-lean-giamportone-6x0ve/
+  icono: red
+  portada: 2024-06-07.webp
+  portada_ia: true
+- fecha: 2024-05
+  titulo: La Revolución de los Gemelos Digitales
+  url: https://www.linkedin.com/pulse/la-revoluci%C3%B3n-de-los-gemelos-digitales-ariel-luj%C3%A1n-giamportone-owyxf/
+  icono: codigo
+  portada: 2024-05-29.webp
+  portada_ia: true
+- fecha: 2024-04
+  titulo: 'Optimización de Artes de Pesca: Un Enfoque Tecnológico Impulsado por la Inteligencia Artificial y el Poder de Excel'
+  url: https://www.linkedin.com/pulse/optimizaci%C3%B3n-de-artes-pesca-un-enfoque-tecnol%C3%B3gico-por-giamportone-lcqcf/
+  icono: barco
+  portada: 2024-04-15.webp
+  portada_ia: true
+  relacionado:
+    codigo: preprint
+    doi: 10.13140/RG.2.2.32069.26080
+- fecha: 2024-04
+  titulo: Sales and Operations Planning (S&OP) con Ciencia de Datos
+  url: https://www.linkedin.com/pulse/sales-operations-planning-sop-con-ciencia-de-datos-giamportone-h24tf/
+  icono: informe
+  portada: 2024-04-08.webp
+  portada_ia: true
+- fecha: 2024-03
+  titulo: 'MarArg: Navegando Datos'
+  url: https://www.linkedin.com/pulse/mararg-navegando-datos-ariel-luj%C3%A1n-giamportone-nqyhf/
+  icono: informe
+  portada: 2024-03-26.webp
+  portada_ia: false
+- fecha: 2024-03
+  titulo: Modelo de inferencia de Machine Learning para biología pesquera
+  url: https://www.linkedin.com/pulse/modelo-de-inferencia-machine-learning-para-biolog%C3%ADa-giamportone-kvnyf/
+  icono: pez
+- fecha: 2024-01
+  titulo: «Mujeres y Niños primero»
+  url: https://www.linkedin.com/pulse/mujeres-y-ni%C3%B1os-primero-ariel-luj%C3%A1n-giamportone-nrpuf/
+  icono: informe
+  portada: 2024-01-18.webp
+  portada_ia: false
+- fecha: 2022-08
+  titulo: Comenzamos el dictado de Puertos Pesqueros 2022
+  url: https://www.linkedin.com/pulse/comenzamos-el-dictado-de-puertos-pesqueros-2022-giamportone/
+  icono: birrete
+- fecha: 2022-07
+  titulo: El orgullo de ser un miembro de la Carrera de Personal de Apoyo del CONICET
+  url: https://www.linkedin.com/pulse/el-orgullo-de-ser-un-miembro-la-carrera-personal-del-giamportone/
+  icono: columnas
+  portada: 2022-07-03.webp
+  portada_ia: false
+- fecha: 2020-07
+  titulo: Grupo UTN Antártida Argentina
+  url: https://www.linkedin.com/pulse/grupo-utn-ant%C3%A1rtida-argentina-ariel-luj%C3%A1n-giamportone/
+  icono: barco
+  portada: 2020-07-07.webp
+  portada_ia: false
