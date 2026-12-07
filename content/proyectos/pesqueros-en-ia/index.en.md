@@ -26,7 +26,7 @@ enlaces:
   - { t: "GitHub organization", url: "https://github.com/PesquerosEnIA" }
   - { t: "UTN FRCh course", url: "https://github.com/PesquerosEnIA/curso-ia-produccion-pesquera" }
   - { t: "All the simulators", url: "https://github.com/PesquerosEnIA/curso-ia-produccion-pesquera/tree/master/interactivos" }
-  - { t: "Community website", url: "https://sites.google.com/view/pesquerosenia" }
+  - { t: "Community website", url: "https://pesquerosenia.github.io" }
   - { t: "YouTube channel", url: "https://www.youtube.com/@pesquerosenIA" }
 galeria:
   - { src: "c6_umbral_decision.png", pie: "A model's threshold as an economic decision: every error has its cost in diesel or in missed opportunity." }
