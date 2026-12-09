@@ -68,6 +68,7 @@
     <li>{{ $c.ciudadania }}</li>
     {{ with $c.redes.orcid }}<li>ORCID {{ replace . "https://orcid.org/" "" }}</li>{{ end }}
     {{ with $c.redes.researchgate }}<li>{{ replace . "https://www." "" }}</li>{{ end }}
+    {{ with $c.redes.google_scholar }}<li>Google Scholar: {{ replace . "https://scholar.google.com/citations?user=" "" }}</li>{{ end }}
     <li>{{ replace site.BaseURL "https://" "" | strings.TrimSuffix "/" }}</li>
   </ul>
 </header>

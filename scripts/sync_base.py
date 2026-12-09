@@ -141,6 +141,7 @@ def contacto(base: Path) -> dict:
             "github": c.get("github"),
             "researchgate": c.get("researchgate"),
             "orcid": f"https://orcid.org/{c['orcid']}" if c.get("orcid") else None,
+            "google_scholar": c.get("google_scholar") if str(c.get("google_scholar", "")).startswith("http") else None,
             "zenodo": c.get("zenodo"),
             "linktree": c.get("linktree"),
             "youtube": c.get("youtube"),
