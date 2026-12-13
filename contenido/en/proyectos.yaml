@@ -33,6 +33,10 @@ apigfw:
   nombre: "Fisheries analysis with the Global Fishing Watch API"
   organizacion: "Personal · UTN teaching material"
   descripcion: "Notebook and example client for the Global Fishing Watch API to analyze Argentine fishing activity."
+mararg_navigating_data:
+  nombre: "MarArg: Argentine marine fisheries landings 2010-2026"
+  organizacion: "Personal"
+  descripcion: "Dashboard and forecasts of Argentine marine fisheries landings 2010-2026, with a free MLOps loop: monthly retraining in GitHub Actions, a model registry on the Hugging Face Hub, a FastAPI API in Docker on Render and monitoring of the issued forecasts against actuals. Official data (MAGyP 2010-2019 and the Undersecretariat of Fisheries since 2020) downloaded and harmonised reproducibly and checked against the published totals; a profile per port (seasonality, dependence on a single species with the HHI, fleets) and 12-month forecasts evaluated with a rolling origin against the seasonal naive forecast, published even when the model does not win. Version 2.0 (12/2026) of a 2024 project whose models did not predict (R² ≈ 0)."
 casos_estudio_intervalor:
   nombre: "Clean-room case studies"
   organizacion: "Personal"

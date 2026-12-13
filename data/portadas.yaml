@@ -63,3 +63,7 @@ kippa_rov: { tipo: ilustracion }
 vito_gnu_linux: { tipo: ilustracion }
 utn_antartida_argentina: { tipo: ilustracion }
 pid_liofilizados: { tipo: ilustracion }
+mararg_navigating_data:
+  tipo: real
+  archivo: mararg.webp
+  alt: { es: "Pronóstico a 12 meses de la app de MarArg, servido por la API, con su intervalo del 80 %", en: "12-month forecast in the MarArg app, served by the API, with its 80 % interval" }

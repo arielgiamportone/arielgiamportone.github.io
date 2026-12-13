@@ -60,6 +60,37 @@
   - economia-azul
   - ia
   orden: 2
+- id: mararg_navigating_data
+  nombre: 'MarArg: sbarchi della pesca marittima argentina 2010-2026'
+  organizacion: Personal
+  tipo: analisis_datos
+  rol: Autor único
+  fechas: 02/2024 – 12/2026
+  descripcion: 'Pannello e previsioni degli sbarchi della pesca marittima argentina 2010-2026, con un ciclo MLOps gratuito:
+    riaddestramento mensile in GitHub Actions, registro dei modelli su Hugging Face Hub, API FastAPI in Docker su Render e
+    monitoraggio delle previsioni rispetto ai dati osservati. Dati ufficiali (MAGyP 2010-2019 e Sottosegretariato della Pesca
+    dal 2020) scaricati e armonizzati in modo riproducibile e verificati sui totali pubblicati; scheda per porto e previsioni
+    a 12 mesi valutate con origine mobile rispetto al modello ingenuo stagionale, pubblicate anche quando il modello non vince.'
+  stack:
+  - Python
+  - pandas
+  - statsmodels
+  - FastAPI
+  - Docker
+  - Hugging Face Hub
+  - Render
+  - Streamlit
+  - Plotly
+  - GitHub Actions
+  repo: https://github.com/arielgiamportone/MarArg_Navigating_Data_public
+  web: https://mararg.streamlit.app
+  inicio: 2024-02
+  fin: 2026-12
+  actual: false
+  perfiles:
+  - economia-azul
+  - ia
+  orden: 3
 - id: fisheries_mlops
   nombre: fisheries-sustainability-mlops
   organizacion: Personal
@@ -84,7 +115,7 @@
   perfiles:
   - economia-azul
   - ia
-  orden: 3
+  orden: 4
 - id: asset_identity_gs1
   nombre: asset-identity-gs1
   organizacion: Personal · patrones desarrollados en Intervalor Data, publicados con autorización
@@ -116,7 +147,7 @@
   perfiles:
   - sector-publico
   - software
-  orden: 4
+  orden: 5
 - id: catastro_enrichment_es
   nombre: catastro-enrichment-es
   organizacion: Personal · patrones desarrollados en Intervalor Data, publicados con autorización
@@ -151,7 +182,7 @@
   - sector-publico
   - ia
   - software
-  orden: 5
+  orden: 6
 - id: kippa_rov
   nombre: KIPPA I — ROV con hardware e software aperti
   organizacion: UTN FRTDF (tesis de grado)
@@ -167,7 +198,7 @@
   perfiles:
   - economia-azul
   - software
-  orden: 6
+  orden: 7
 - id: paradox_db_py
   nombre: paradox-db-py
   organizacion: Personal · patrones desarrollados en Intervalor Data, publicados con autorización
@@ -199,7 +230,7 @@
   perfiles:
   - software
   - sector-publico
-  orden: 7
+  orden: 8
 - id: periodic_report_kit
   nombre: periodic-report-kit
   organizacion: Personal · patrones desarrollados en Intervalor Data, publicados con autorización
@@ -239,7 +270,7 @@
   - software
   - ia
   - sector-publico
-  orden: 8
+  orden: 9
 - id: pesqueros_en_ia_cursos
   nombre: PesquerosEnIA — cursos open source
   organizacion: Pesqueros en IA (fundador)
@@ -267,7 +298,7 @@
   perfiles:
   - economia-azul
   - ia
-  orden: 9
+  orden: 10
 - id: serie_dt_algp_2026
   nombre: 'Serie DT-ALGP-2026: Documenti di lavoro sulla governance della pesca e dell''acquacoltura'
   organizacion: UTN FRTDF / Pesqueros en IA
@@ -289,7 +320,7 @@
   perfiles:
   - economia-azul
   - sector-publico
-  orden: 10
+  orden: 11
 - id: apigfw
   nombre: Análisis pesquero con la API de Global Fishing Watch
   organizacion: Personal (material docente UTN)
@@ -309,7 +340,7 @@
   perfiles:
   - economia-azul
   - ia
-  orden: 11
+  orden: 12
 - id: casos_estudio_intervalor
   nombre: Casi di studio clean-room
   organizacion: Personal
@@ -327,7 +358,7 @@
   perfiles:
   - software
   - sector-publico
-  orden: 12
+  orden: 13
 - id: transcriptor_placas
   nombre: Transcriptor de Placas Industriales Asistido
   organizacion: Intervalor Data (repo público en cuenta personal)
@@ -354,7 +385,7 @@
   perfiles:
   - software
   - ia
-  orden: 13
+  orden: 14
 - id: pid_liofilizados
   nombre: PID PP9884 — Liofilización de alimentos de producción local en Tierra del Fuego
   organizacion: UTN FRTDF · Grupo QA3DS
@@ -371,7 +402,7 @@
   actual: false
   perfiles:
   - economia-azul
-  orden: 14
+  orden: 15
 - id: investigacion_operativa_ml
   nombre: Simplex vs ML en Investigación Operativa
   organizacion: Personal
@@ -393,7 +424,7 @@
   actual: false
   perfiles:
   - ia
-  orden: 15
+  orden: 16
 - id: utn_antartida_argentina
   nombre: UTN Antártida Argentina (UTNAA) — Grupo de Desarrollo Logístico
   organizacion: UTN Facultad Regional Tierra del Fuego
@@ -417,7 +448,7 @@
   perfiles:
   - economia-azul
   - sector-publico
-  orden: 16
+  orden: 17
 - id: vito_gnu_linux
   nombre: VITO GNU/Linux — distribución de navegación
   organizacion: Grupo de Tecnología Marítima UTN / UVI-UTN
@@ -433,7 +464,7 @@
   perfiles:
   - economia-azul
   - software
-  orden: 17
+  orden: 18
 - id: aura_farm_ar
   nombre: Aura Farm AR
   organizacion: Personal
@@ -454,7 +485,7 @@
   actual: false
   perfiles:
   - software
-  orden: 18
+  orden: 19
 - id: cvar_sinergias
   nombre: Sinergias y conflictos entre las actividades económicas y los socioecosistemas de Tierra del Fuego
   organizacion: CONICET-CADIC
