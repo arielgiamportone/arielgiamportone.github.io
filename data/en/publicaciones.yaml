@@ -324,12 +324,12 @@ software:
   titulo: 'Trawl Design Lab (trawlkit): diseño y dimensionamiento de redes de arrastre'
   autores: Giamportone, Ariel Luján
   revista: Zenodo (software) + PyPI
-  version: 1.2.0
+  version: 1.2.1
   año: 2026
-  fecha: '2026-11-04'
-  doi: 10.5281/zenodo.23959629
+  fecha: '2026-12-11'
+  doi: 10.5281/zenodo.25102873
   doi_concepto: 10.5281/zenodo.23657981
-  url: https://doi.org/10.5281/zenodo.23959629
+  url: https://doi.org/10.5281/zenodo.25102873
   pypi: https://pypi.org/project/trawlkit/
   repositorio: https://github.com/arielgiamportone/trawl-design-lab
   titulo_traducido: 'Trawl Design Lab (trawlkit): Design and Sizing of Trawl Nets'

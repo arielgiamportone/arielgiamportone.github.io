@@ -5,7 +5,7 @@
   tipo: software_open_source
   rol: Autor único
   fechas: 2024 – Presente
-  estado: PyPI 1.2.0 · Zenodo DOI 10.5281/zenodo.23959629 (2026-11-04)
+  estado: PyPI 1.2.1 · Zenodo DOI 10.5281/zenodo.25102873 (2026-12-11)
   descripcion: Motor de cálculo para el diseño y dimensionamiento de redes de arrastre; evolución del modelo FAO A-3 en Excel
     para embarcaciones de 150-180 HP del Canal Beagle, reimplementado como software reproducible y testeado.
   stack:

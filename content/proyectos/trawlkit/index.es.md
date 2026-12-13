@@ -21,7 +21,7 @@ enlaces:
   - { t: "Libro (Jupyter Book)", url: "https://arielgiamportone.github.io/trawl-design-lab/" }
   - { t: "Repositorio", url: "https://github.com/arielgiamportone/trawl-design-lab" }
   - { t: "PyPI: trawlkit", url: "https://pypi.org/project/trawlkit/" }
-  - { t: "Zenodo (DOI)", url: "https://doi.org/10.5281/zenodo.23959629" }
+  - { t: "Zenodo (DOI)", url: "https://doi.org/10.5281/zenodo.25102873" }
 diagramas:
   - { src: "cadena-calculo.svg", pie: "La cadena de cálculo, etapa por etapa: la misma del modelo original, cada una con su capítulo en el libro." }
   - { src: "arquitectura.svg", pie: "Un solo motor y una sola fuente de datos para la CLI, la API, la app sin conexión y el libro." }
