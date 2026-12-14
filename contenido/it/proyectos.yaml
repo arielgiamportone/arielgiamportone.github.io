@@ -26,3 +26,6 @@ casos_estudio_intervalor:
 mararg_navigating_data:
   nombre: "MarArg: sbarchi della pesca marittima argentina 2010-2026"
   descripcion: "Pannello e previsioni degli sbarchi della pesca marittima argentina 2010-2026, con un ciclo MLOps gratuito: riaddestramento mensile in GitHub Actions, registro dei modelli su Hugging Face Hub, API FastAPI in Docker su Render e monitoraggio delle previsioni rispetto ai dati osservati. Dati ufficiali (MAGyP 2010-2019 e Sottosegretariato della Pesca dal 2020) scaricati e armonizzati in modo riproducibile e verificati sui totali pubblicati; scheda per porto e previsioni a 12 mesi valutate con origine mobile rispetto al modello ingenuo stagionale, pubblicate anche quando il modello non vince."
+portal_datos_pesqueros:
+  nombre: "Portale dei dati della pesca (UTN)"
+  descripcion: "Proposta presentata alla UTN (12/2026): un portale che integra tre progetti aperti sulla pesca argentina: MarArg (sbarchi e previsioni), CFP Audit Intelligence (governance e quote: i verbali del Consiglio Federale della Pesca rispetto ai pareri dell'INIDEP) e Trawl Design Lab (ingegneria degli attrezzi da pesca). Ogni progetto pubblica un manifesto comune (portal.yaml) con versione, interfacce stabili e codici condivisi; catalogo comune di specie (Alfa-3 FAO), porti e flotte. Piano di scalabilità in 4 fasi."

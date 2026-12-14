@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t d"><title id="t">MarArg's data and model loop</title><desc id="d">MarArg's data and model loop</desc>
+<style>
+  :root { --ink: #1b2a3a; --muted: #5b6b7b; --accent: #1c5cab; --box: #ffffff; --boxline: #b9c8d8; --band: #e7f0f8; }
+  text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: var(--ink); }
+  .muted { fill: var(--muted); } .accent { fill: var(--accent); }
+  .box { fill: var(--box); stroke: var(--boxline); stroke-width: 1.5; }
+  .boxa { fill: var(--box); stroke: var(--accent); stroke-width: 2; }
+  .band { fill: var(--band); stroke: var(--boxline); stroke-width: 1; stroke-dasharray: 5 4; }
+  .arrow { stroke: var(--muted); stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--muted)"/></marker></defs>
+<text x="600" y="34" font-size="22" font-weight="800" text-anchor="middle">MarArg's data and model loop</text>
+<rect class="box" x="15" y="70" width="200" height="100" rx="12"/><text x="115.0" y="104" font-size="18" font-weight="700" text-anchor="middle">Official sources</text><text class="muted" x="115.0" y="130" font-size="13" text-anchor="middle">MAGyP 2010-2019</text><text class="muted" x="115.0" y="150" font-size="13" text-anchor="middle">SSPyA 2020-today</text>
+<rect class="boxa" x="260" y="70" width="210" height="100" rx="12"/><text x="365.0" y="104" font-size="18" font-weight="700" text-anchor="middle">GitHub Actions</text><text class="muted" x="365.0" y="130" font-size="13" text-anchor="middle">monthly: downloads, checks,</text><text class="muted" x="365.0" y="150" font-size="13" text-anchor="middle">evaluates and retrains</text>
+<rect class="boxa" x="515" y="70" width="200" height="100" rx="12"/><text x="615.0" y="104" font-size="18" font-weight="700" text-anchor="middle">Hugging Face Hub</text><text class="muted" x="615.0" y="130" font-size="13" text-anchor="middle">model registry</text><text class="muted" x="615.0" y="150" font-size="13" text-anchor="middle">tagged versions</text>
+<rect class="boxa" x="760" y="70" width="200" height="100" rx="12"/><text x="860.0" y="104" font-size="18" font-weight="700" text-anchor="middle">FastAPI API</text><text class="muted" x="860.0" y="130" font-size="13" text-anchor="middle">Docker on Render</text><text class="muted" x="860.0" y="150" font-size="13" text-anchor="middle">picks up new versions</text>
+<rect class="box" x="1005" y="70" width="180" height="100" rx="12"/><text x="1095.0" y="104" font-size="18" font-weight="700" text-anchor="middle">Streamlit app</text><text class="muted" x="1095.0" y="130" font-size="13" text-anchor="middle">dashboard and forecasts</text><text class="muted" x="1095.0" y="150" font-size="13" text-anchor="middle">local fallback</text>
+<rect class="box" x="260" y="215" width="210" height="100" rx="12"/><text x="365.0" y="249" font-size="18" font-weight="700" text-anchor="middle">Monitoring</text><text class="muted" x="365.0" y="275" font-size="13" text-anchor="middle">issued forecasts against</text><text class="muted" x="365.0" y="295" font-size="13" text-anchor="middle">actuals, month by month</text>
+<path class="arrow" d="M215,120 L256,120"/><text class="accent" x="237" y="108" font-size="12" font-weight="700" text-anchor="middle">data</text>
+<path class="arrow" d="M470,120 L511,120"/><text class="accent" x="492" y="108" font-size="12" font-weight="700" text-anchor="middle">model</text>
+<path class="arrow" d="M715,120 L756,120"/>
+<path class="arrow" d="M960,120 L1001,120"/>
+<path class="arrow" d="M365,170 L365,211"/><text class="accent" x="398" y="196" font-size="12" font-weight="700" text-anchor="middle">issue</text>
+<rect class="band" x="20" y="345" width="1160" height="60" rx="12"/>
+<text x="600" y="371" font-size="17" font-weight="700" text-anchor="middle">Fisheries data portal (UTN)</text>
+<text class="muted" x="600" y="393" font-size="14" text-anchor="middle">portal.yaml manifest · shared catalogue of species, ports and fleets</text>
+<path class="arrow" d="M860,170 L860,341"/><text class="accent" x="905" y="260" font-size="12" font-weight="700" text-anchor="middle">forecasts</text>
+</svg>

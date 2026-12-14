@@ -64,13 +64,16 @@
   organizacion: Personal
   tipo: analisis_datos
   rol: Autor único
-  fechas: 02/2024 – 12/2026
+  fechas: 02/2024 – Presente
+  estado: v2.1.0 (13/12/2026); DOI de Zenodo pendiente de la release
   descripcion: 'Panel y pronóstico de los desembarques de la pesca marítima argentina 2010-2026, con un circuito MLOps gratuito:
     reentreno mensual en GitHub Actions, registro de modelos en Hugging Face Hub, API FastAPI en Docker en Render y monitoreo
     de los pronósticos frente a lo observado. Datos oficiales (MAGyP 2010-2019 y Subsecretaría de Pesca desde 2020) descargados
     y armonizados de forma reproducible y comprobados contra los totales publicados; ficha por puerto (estacionalidad, dependencia
-    de una especie con HHI, flotas) y pronóstico a 12 meses evaluado con origen móvil contra el ingenuo estacional, publicado
-    aunque el modelo no gane. Versión 2.0 (12/2026) de un proyecto de 2024 cuyos modelos no predecían (R² ≈ 0).'
+    de una especie con HHI, flotas) y pronóstico a 12 meses de 26 series evaluado con origen móvil contra el ingenuo estacional,
+    publicado aunque el modelo no gane, con intervalo del 80 % calibrado por serie; catálogo común de especies (Alfa-3 FAO),
+    puertos y flotas. Pieza del Portal de datos pesqueros propuesto a la UTN. Versión 2.0-2.1 (12/2026) de un proyecto de
+    2024 cuyos modelos no predecían (R² ≈ 0).'
   stack:
   - Python
   - pandas
@@ -85,12 +88,37 @@
   repo: https://github.com/arielgiamportone/MarArg_Navigating_Data_public
   web: https://mararg.streamlit.app
   inicio: 2024-02
-  fin: 2026-12
-  actual: false
+  actual: true
   perfiles:
   - economia-azul
   - ia
   orden: 3
+- id: portal_datos_pesqueros
+  nombre: Portal de datos pesqueros (UTN)
+  organizacion: UTN Facultad Regional Tierra del Fuego
+  tipo: proyecto_investigacion
+  rol: Investigador y líder del proyecto
+  fechas: 12/2026 – Presente
+  estado: Propuesta presentada a la UTN (12/2026)
+  descripcion: 'Propuesta presentada a la UTN (12/2026): un portal que integre tres proyectos abiertos sobre la pesca argentina:
+    MarArg (desembarques y pronóstico), CFP Audit Intelligence (gobernanza y cuotas: actas del Consejo Federal Pesquero frente
+    al INIDEP) y Trawl Design Lab (ingeniería de artes de pesca). Cada proyecto publica un manifiesto común (portal.yaml)
+    con su versión, sus interfaces estables y los códigos que comparte; catálogo común de especies (Alfa-3 FAO), puertos y
+    flotas. Plan de escalabilidad en 4 fases.'
+  stack:
+  - Python
+  - FastAPI
+  - Streamlit
+  - GitHub Actions
+  - Hugging Face Hub
+  - Render
+  - Zenodo
+  inicio: 2026-12
+  actual: true
+  perfiles:
+  - economia-azul
+  - ia
+  orden: 4
 - id: fisheries_mlops
   nombre: fisheries-sustainability-mlops
   organizacion: Personal
@@ -115,7 +143,7 @@
   perfiles:
   - economia-azul
   - ia
-  orden: 4
+  orden: 5
 - id: asset_identity_gs1
   nombre: asset-identity-gs1
   organizacion: Personal · patrones desarrollados en Intervalor Data, publicados con autorización
@@ -152,7 +180,7 @@
   perfiles:
   - sector-publico
   - software
-  orden: 5
+  orden: 6
 - id: catastro_enrichment_es
   nombre: catastro-enrichment-es
   organizacion: Personal · patrones desarrollados en Intervalor Data, publicados con autorización
@@ -191,7 +219,7 @@
   - sector-publico
   - ia
   - software
-  orden: 6
+  orden: 7
 - id: kippa_rov
   nombre: KIPPA I — ROV con hardware y software libres
   organizacion: UTN FRTDF (tesis de grado)
@@ -207,7 +235,7 @@
   perfiles:
   - economia-azul
   - software
-  orden: 7
+  orden: 8
 - id: paradox_db_py
   nombre: paradox-db-py
   organizacion: Personal · patrones desarrollados en Intervalor Data, publicados con autorización
@@ -242,7 +270,7 @@
   perfiles:
   - software
   - sector-publico
-  orden: 8
+  orden: 9
 - id: periodic_report_kit
   nombre: periodic-report-kit
   organizacion: Personal · patrones desarrollados en Intervalor Data, publicados con autorización
@@ -287,7 +315,7 @@
   - software
   - ia
   - sector-publico
-  orden: 9
+  orden: 10
 - id: pesqueros_en_ia_cursos
   nombre: PesquerosEnIA — cursos open source
   organizacion: Pesqueros en IA (fundador)
@@ -315,7 +343,7 @@
   perfiles:
   - economia-azul
   - ia
-  orden: 10
+  orden: 11
   descripcion: 'Cursos abiertos de la comunidad: manual de alfabetización en datos e IA de 170 páginas (CONIPE 2025, GPL-3.0),
     curso de deep learning y redes bayesianas para pesquerías (6 módulos, 25 notebooks, PyTorch y pgmpy) y el curso de extensión
     universitaria «IA aplicada a la producción pesquera» (UTN FRCh, 2026-2027), con notebooks en tres niveles y casos reales:
@@ -343,7 +371,7 @@
   perfiles:
   - economia-azul
   - sector-publico
-  orden: 11
+  orden: 12
 - id: apigfw
   nombre: Análisis pesquero con la API de Global Fishing Watch
   organizacion: Personal · material docente UTN
@@ -363,7 +391,7 @@
   perfiles:
   - economia-azul
   - ia
-  orden: 12
+  orden: 13
 - id: casos_estudio_intervalor
   nombre: Casos de estudio clean-room
   organizacion: Personal
@@ -381,7 +409,7 @@
   perfiles:
   - software
   - sector-publico
-  orden: 13
+  orden: 14
 - id: transcriptor_placas
   nombre: Transcriptor de Placas Industriales Asistido
   organizacion: Intervalor Data · repositorio público
@@ -408,7 +436,7 @@
   perfiles:
   - software
   - ia
-  orden: 14
+  orden: 15
 - id: pid_liofilizados
   nombre: PID PP9884 — Liofilización de alimentos de producción local en Tierra del Fuego
   organizacion: UTN FRTDF · Grupo QA3DS
@@ -425,7 +453,7 @@
   actual: false
   perfiles:
   - economia-azul
-  orden: 15
+  orden: 16
 - id: investigacion_operativa_ml
   nombre: Simplex vs ML en Investigación Operativa
   organizacion: Personal
@@ -447,7 +475,7 @@
   actual: false
   perfiles:
   - ia
-  orden: 16
+  orden: 17
 - id: utn_antartida_argentina
   nombre: UTN Antártida Argentina (UTNAA) — Grupo de Desarrollo Logístico
   organizacion: UTN Facultad Regional Tierra del Fuego
@@ -471,7 +499,7 @@
   perfiles:
   - economia-azul
   - sector-publico
-  orden: 17
+  orden: 18
 - id: vito_gnu_linux
   nombre: VITO GNU/Linux — distribución de navegación
   organizacion: Grupo de Tecnología Marítima UTN / UVI-UTN
@@ -487,7 +515,7 @@
   perfiles:
   - economia-azul
   - software
-  orden: 18
+  orden: 19
 - id: aura_farm_ar
   nombre: Aura Farm AR
   organizacion: Personal
@@ -508,7 +536,7 @@
   actual: false
   perfiles:
   - software
-  orden: 19
+  orden: 20
 - id: cvar_sinergias
   nombre: Sinergias y conflictos entre las actividades económicas y los socioecosistemas de Tierra del Fuego
   organizacion: CONICET-CADIC
