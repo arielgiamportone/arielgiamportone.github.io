@@ -72,8 +72,8 @@
     downloaded and harmonised reproducibly and checked against the published totals; a profile per port (seasonality, dependence
     on a single species with the HHI, fleets) and 12-month forecasts for 26 series evaluated with a rolling origin against
     the seasonal naive forecast, published even when the model does not win, with a per-series calibrated 80 % interval; a
-    shared catalogue of species (FAO Alpha-3), ports and fleets. Part of the fisheries data portal proposed to the UTN. Versions
-    2.0-2.1 (12/2026) of a 2024 project whose models did not predict (R² ≈ 0).'
+    shared catalogue of species (FAO Alpha-3), ports and fleets. Part of the fisheries data portal (proposal in preparation).
+    Versions 2.0-2.1 (12/2026) of a 2024 project whose models did not predict (R² ≈ 0).'
   stack:
   - Python
   - pandas
@@ -94,17 +94,18 @@
   - ia
   orden: 3
 - id: portal_datos_pesqueros
-  nombre: Fisheries data portal (UTN)
-  organizacion: UTN Tierra del Fuego Regional Faculty
+  nombre: Fisheries data portal
+  organizacion: Personal · proposal in preparation for Fisheries Engineering at the UTN
   tipo: proyecto_investigacion
   rol: Researcher and project lead
   fechas: 12/2026 – Presente
-  estado: Proposal submitted to the UTN (12/2026)
-  descripcion: 'Proposal submitted to the UTN (12/2026): a portal bringing together three open projects on Argentine fisheries:
-    MarArg (landings and forecasts), CFP Audit Intelligence (governance and quotas: the Federal Fisheries Council''s minutes
-    against INIDEP''s advice) and Trawl Design Lab (fishing gear engineering). Each project publishes a shared manifest (portal.yaml)
-    with its version, its stable interfaces and the codes it shares; a shared catalogue of species (FAO Alpha-3), ports and
-    fleets. A four-phase scaling plan.'
+  estado: Proposal in preparation (12/2026); first presentation planned at CONIPE 2027 (Ushuaia), with Pesqueros en IA
+  descripcion: 'Proposal in preparation for Fisheries Engineering at the UTN: a portal bringing together three open projects
+    on Argentine fisheries: MarArg (landings and forecasts), CFP Audit Intelligence (governance and quotas: the Federal Fisheries
+    Council''s minutes against INIDEP''s advice) and Trawl Design Lab (fishing gear engineering). Each project publishes a
+    shared manifest (portal.yaml) with its version, its stable interfaces and the codes it shares; a shared catalogue of species
+    (FAO Alpha-3), ports and fleets. A four-phase scaling plan with gates: stabilise, foundations and portal v1, new models
+    and a national network.'
   stack:
   - Python
   - FastAPI

@@ -72,8 +72,8 @@
     y armonizados de forma reproducible y comprobados contra los totales publicados; ficha por puerto (estacionalidad, dependencia
     de una especie con HHI, flotas) y pronóstico a 12 meses de 26 series evaluado con origen móvil contra el ingenuo estacional,
     publicado aunque el modelo no gane, con intervalo del 80 % calibrado por serie; catálogo común de especies (Alfa-3 FAO),
-    puertos y flotas. Pieza del Portal de datos pesqueros propuesto a la UTN. Versión 2.0-2.1 (12/2026) de un proyecto de
-    2024 cuyos modelos no predecían (R² ≈ 0).'
+    puertos y flotas. Pieza del Portal de datos pesqueros (propuesta en preparación). Versión 2.0-2.1 (12/2026) de un proyecto
+    de 2024 cuyos modelos no predecían (R² ≈ 0).'
   stack:
   - Python
   - pandas
@@ -94,17 +94,19 @@
   - ia
   orden: 3
 - id: portal_datos_pesqueros
-  nombre: Portal de datos pesqueros (UTN)
-  organizacion: UTN Facultad Regional Tierra del Fuego
+  nombre: Portal de datos pesqueros
+  organizacion: Personal · propuesta en preparación para Ingeniería Pesquera de la UTN
   tipo: proyecto_investigacion
   rol: Investigador y líder del proyecto
   fechas: 12/2026 – Presente
-  estado: Propuesta presentada a la UTN (12/2026)
-  descripcion: 'Propuesta presentada a la UTN (12/2026): un portal que integre tres proyectos abiertos sobre la pesca argentina:
-    MarArg (desembarques y pronóstico), CFP Audit Intelligence (gobernanza y cuotas: actas del Consejo Federal Pesquero frente
-    al INIDEP) y Trawl Design Lab (ingeniería de artes de pesca). Cada proyecto publica un manifiesto común (portal.yaml)
-    con su versión, sus interfaces estables y los códigos que comparte; catálogo común de especies (Alfa-3 FAO), puertos y
-    flotas. Plan de escalabilidad en 4 fases.'
+  estado: Propuesta en preparación (12/2026); primera presentación prevista en el CONIPE 2027 (Ushuaia), con Pesqueros en
+    IA
+  descripcion: 'Propuesta en preparación para Ingeniería Pesquera de la UTN: un portal que integre tres proyectos abiertos
+    sobre la pesca argentina: MarArg (desembarques y pronóstico), CFP Audit Intelligence (gobernanza y cuotas: actas del Consejo
+    Federal Pesquero frente al INIDEP) y Trawl Design Lab (ingeniería de artes de pesca). Cada proyecto publica un manifiesto
+    común (portal.yaml) con su versión, sus interfaces estables y los códigos que comparte; catálogo común de especies (Alfa-3
+    FAO), puertos y flotas. Plan de escalabilidad en 4 fases con compuertas: estabilizar, cimientos y portal v1, modelos nuevos
+    y red nacional.'
   stack:
   - Python
   - FastAPI

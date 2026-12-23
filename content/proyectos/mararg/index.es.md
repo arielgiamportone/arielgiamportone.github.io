@@ -50,4 +50,4 @@ Python con pandas y statsmodels, paquete `mararg` con pruebas e integración con
 
 ## Parte de algo más grande
 
-MarArg es una de las tres piezas del **Portal de datos pesqueros** que propuse a la UTN, junto con [CFP Audit Intelligence](/proyectos/cfp-audit-intelligence/) y [Trawl Design Lab](/proyectos/trawlkit/). Cada proyecto publica un manifiesto (`portal.yaml`) con su versión, sus interfaces estables y los códigos que comparte con los demás.
+MarArg es una de las tres piezas del **Portal de datos pesqueros**, una propuesta que estoy preparando para Ingeniería Pesquera de la UTN, junto con [CFP Audit Intelligence](/proyectos/cfp-audit-intelligence/) y [Trawl Design Lab](/proyectos/trawlkit/). Cada proyecto publica un manifiesto (`portal.yaml`) con su versión, sus interfaces estables y los códigos que comparte con los demás.

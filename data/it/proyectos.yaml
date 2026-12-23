@@ -92,17 +92,18 @@
   - ia
   orden: 3
 - id: portal_datos_pesqueros
-  nombre: Portale dei dati della pesca (UTN)
-  organizacion: UTN Facultad Regional Tierra del Fuego
+  nombre: Portale dei dati della pesca
+  organizacion: Personal · propuesta en preparación para Ingeniería Pesquera de la UTN
   tipo: proyecto_investigacion
   rol: Investigador y líder del proyecto
   fechas: 12/2026 – Presente
-  estado: Propuesta presentada a la UTN (12/2026)
-  descripcion: 'Proposta presentata alla UTN (12/2026): un portale che integra tre progetti aperti sulla pesca argentina:
-    MarArg (sbarchi e previsioni), CFP Audit Intelligence (governance e quote: i verbali del Consiglio Federale della Pesca
-    rispetto ai pareri dell''INIDEP) e Trawl Design Lab (ingegneria degli attrezzi da pesca). Ogni progetto pubblica un manifesto
-    comune (portal.yaml) con versione, interfacce stabili e codici condivisi; catalogo comune di specie (Alfa-3 FAO), porti
-    e flotte. Piano di scalabilità in 4 fasi.'
+  estado: Propuesta en preparación (12/2026); primera presentación prevista en el CONIPE 2027 (Ushuaia), con Pesqueros en
+    IA
+  descripcion: 'Proposta in preparazione per Ingegneria della Pesca della UTN: un portale che integra tre progetti aperti
+    sulla pesca argentina: MarArg (sbarchi e previsioni), CFP Audit Intelligence (governance e quote: i verbali del Consiglio
+    Federale della Pesca rispetto ai pareri dell''INIDEP) e Trawl Design Lab (ingegneria degli attrezzi da pesca). Ogni progetto
+    pubblica un manifesto comune (portal.yaml) con versione, interfacce stabili e codici condivisi; catalogo comune di specie
+    (Alfa-3 FAO), porti e flotte. Piano di scalabilità in 4 fasi.'
   stack:
   - Python
   - FastAPI

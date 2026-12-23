@@ -50,4 +50,4 @@ Python with pandas and statsmodels, a `mararg` package with tests and continuous
 
 ## Part of something bigger
 
-MarArg is one of the three pieces of the **fisheries data portal** I proposed to the UTN, together with [CFP Audit Intelligence](/en/projects/cfp-audit-intelligence/) and [Trawl Design Lab](/en/projects/trawlkit/). Each project publishes a manifest (`portal.yaml`) with its version, its stable interfaces and the codes it shares with the others.
+MarArg is one of the three pieces of the **fisheries data portal**, a proposal I am preparing for Fisheries Engineering at the UTN, together with [CFP Audit Intelligence](/en/projects/cfp-audit-intelligence/) and [Trawl Design Lab](/en/projects/trawlkit/). Each project publishes a manifest (`portal.yaml`) with its version, its stable interfaces and the codes it shares with the others.
