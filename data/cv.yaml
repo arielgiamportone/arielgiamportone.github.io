@@ -15,7 +15,7 @@ textos:
 # Cada experiencia de data/es/experiencia.yaml va en una sola sección (lo comprueba tests/test_demos.py).
 cyt:
   docencia: [utn_docencia_actual, utn_docencia_puertos]
-  investigacion: [quimica_aplicada, mainly_labs, cadic_investigacion, trampas_centolla_cluster, diagnostico_pesca_artesanal_cfi, cadic_pasantias, campanas_cientificas]
+  investigacion: [quimica_aplicada, mainly_labs, cadic_investigacion, trampas_centolla_cluster, diagnostico_pesca_artesanal_cfi, cadic_tecnico_laboratorio, cadic_pasantias, campanas_cientificas]
   gestion: [gobierno_tdf, cadic_vinculacion_jefe, cadic_consejo_directivo, colegio_ingenieros, aiipyc]
   profesional: [intervalor_estrategia, intervalor_auditoria, aic_logistica, celentano_iot, utopia_soluciones]
   extension: [pesqueros_en_ia]

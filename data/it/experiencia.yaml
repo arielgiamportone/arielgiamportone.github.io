@@ -325,9 +325,9 @@
   materias_resumen: '12 cursos de 5 materias entre 2018 y 2025: 40 inscripciones de 29 alumnos distintos; 16 aprobaron por
     promoción directa, 15 regularizaron y 9 quedaron libres.'
   docencia_previa:
-  - materia: Análisis Matemático II
-    cargo: Ayudante de trabajos prácticos (rentado)
-    anios: 2017-2018
+  - materia: Matemática Superior y Análisis Matemático II
+    cargo: Ayudante de cátedra (no rentado)
+    anios: 02/2016 – 03/2018
     institucion: UTN FRTDF
   - materia: Recursos Pesqueros I
     cargo: Ayudante alumno ad honorem
@@ -597,6 +597,24 @@
   perfiles:
   - economia-azul
   - sector-publico
+- id: cadic_tecnico_laboratorio
+  empresa: CONICET - CADIC
+  rol: Técnico de laboratorio de I+D (contrato por obra o servicio)
+  fechas: 02/2010 – 05/2012
+  inicio: 2010-02
+  fin: 2012-05
+  actual: false
+  ubicacion: Ushuaia, Tierra del Fuego, Argentina
+  descripcion: Mantenimiento de acuarios, mediciones calorimétricas y procesamiento de muestras de peces y crustáceos, y campañas
+    de recolección, muestreo y pesca de especies ictícolas.
+  keywords:
+  - Laboratory Technician
+  - Aquaculture
+  - Calorimetry
+  - Fish Sampling
+  - Fishing Gear
+  perfiles:
+  - economia-azul
 - id: cadic_pasantias
   empresa: CONICET - CADIC (Laboratorio de Ecofisiología y Laboratorio de Biología de Crustáceos)
   rol: Pasante de formación y colaborador de laboratorio

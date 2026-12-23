@@ -224,3 +224,8 @@ temporadas_noruega:
     - "Stangholmen Fyr: cold kitchen and desserts"
     - "Risør Hotel: breakfast kitchen and service"
     - "Rådhusgata Spiseri & Mer: prep cook and kitchen assistant"
+cadic_tecnico_laboratorio:
+  rol: "R&D laboratory technician (fixed-term contract)"
+  empresa: "CONICET - CADIC"
+  ubicacion: "Ushuaia, Tierra del Fuego, Argentina"
+  descripcion: "Aquarium maintenance, calorimetric measurements and processing of fish and crustacean samples, and fish collection, sampling and fishing campaigns."

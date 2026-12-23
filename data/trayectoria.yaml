@@ -39,7 +39,7 @@ etapas:
     anios: "2006 – 2011"
     es: { titulo: "Formación en el mar", texto: "Estudiante de Ingeniería Pesquera en Ushuaia: pasantías en los laboratorios del CADIC y campañas oceanográficas y antárticas." }
     en: { titulo: "Learning at sea", texto: "Fisheries engineering student in Ushuaia: internships in CADIC labs and oceanographic and Antarctic cruises." }
-    experiencias: [campanas_cientificas, cadic_pasantias]
+    experiencias: [campanas_cientificas, cadic_tecnico_laboratorio, cadic_pasantias]
 
 fichas:
   intervalor_estrategia:
