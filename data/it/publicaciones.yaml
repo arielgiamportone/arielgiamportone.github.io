@@ -210,6 +210,14 @@ documentos_de_trabajo:
   doi: 10.13140/RG.2.2.33937.06249
   url: https://doi.org/10.13140/RG.2.2.33937.06249
 trabajos_congresos:
+- id: colacmar_2011_odontesthes
+  tipo: trabajo_congreso
+  autores: Lattuca, M.E.; Luizon, C.A.; Giamportone, A.L.; Vanella, F.A.; Boy, C.C.; Aureliano, D.R.; Rimbau, S.; Ceballos,
+    S.G.; Fernández, D.A.
+  titulo: Influencia ambiental en la musculatura axial y el metabolismo de Odontesthes nigricans en Tierra del Fuego
+  revista: XIV Congreso Latinoamericano de Ciencias del Mar (COLACMAR)
+  lugar: Camboriú, Brasil
+  año: 2011
 - id: colacmar_2011_densidad_energetica
   tipo: trabajo_congreso
   autores: Boy, C.C.; Vanella, F.A.; Lattuca, M.E.; Ceballos, S.G.; Rimbau, S.; Aureliano, D.R.; Gutiérrez, M.; González,
@@ -219,6 +227,47 @@ trabajos_congresos:
   revista: XIV Congreso Latinoamericano de Ciencias del Mar (COLACMAR) — resumen en libro de actas
   lugar: Camboriú, Brasil
   año: 2011
+- id: colacmar_2011_peces_demersales
+  tipo: trabajo_congreso
+  autores: Fernández, D.A.; Vanella, F.A.; Rimbau, S.; Giamportone, A.; Boy, C.C.; Lattuca, M.E.; Ceballos, S.G.; Aureliano,
+    D.; González, E.; Victorio, M.; Gutiérrez, M.
+  titulo: Diversidad y abundancia relativa de especies de peces demersales en el sur del Mar Argentino
+  revista: XIV Congreso Latinoamericano de Ciencias del Mar (COLACMAR)
+  lugar: Camboriú, Brasil
+  año: 2011
+- id: imcoast_2012
+  tipo: trabajo_congreso
+  autores: Hernando, M.; Almandoz, G.; Barría, M.; Chazarreta, J.; Dutto, S.; Ferrario, M.; Ferreyra, G.; García, M.; Giamportone,
+    A.; Hoffmeyer, M.; López Abbate, M.; Malanga, G.; Pettigrosso, R.; Schloss, I.
+  titulo: Effect of glacier melting on polar plankton ecology and physiology
+  revista: 4th IMCOAST Workshop
+  lugar: Buenos Aires, Argentina
+  año: 2012
+  fecha: 04/2012
+  resumen: Ponencia de workshop, no artículo de revista (reclasificado, PUB-03). Apellidos normalizados (el CVar escribe «Almadoz»
+    y «López Abatte»).
+- id: ccmar_chile_2012
+  tipo: trabajo_congreso
+  autores: Lattuca, M.E.; Giamportone, A.L.; Boy, C.C.; Vanella, F.A.
+  titulo: Influencia de la temperatura en el crecimiento somático de Odontesthes nigricans en el límite sur de su distribución
+  revista: XXXII Congreso de Ciencias del Mar (Universidad de Magallanes)
+  lugar: Punta Arenas, Chile
+  año: 2012
+- id: cytal_2013
+  tipo: trabajo_congreso
+  autores: Schvezov, N.; Gowland, M.F.; Florentín, O.; Giamportone, A.; Lovrich, G.A.; Romero, M.C.
+  titulo: 'Efecto del transporte en vivo en la carne de centollas Lithodes santolla: exposición al aire y reinmersión'
+  revista: XIV Congreso Argentino de Ciencia y Tecnología de Alimentos (CYTAL) — libro de actas
+  lugar: Rosario, Argentina
+  año: 2013
+- id: jncm_2015_kippa
+  tipo: trabajo_congreso
+  autores: Giamportone, A.L.; Fazzi, J.P.; Fábrega, A.E.
+  titulo: Construcción de KIPPA I (vehículo submarino operado remotamente) en Tierra del Fuego para análisis de embarcaciones
+  revista: IX Jornadas Nacionales de Ciencias del Mar — libro de resúmenes (ISBN 978-987-3392-94-8)
+  lugar: Ushuaia, Argentina
+  año: 2015
+  resumen: Primer autor.
 - id: poster_liofilizado_2023
   tipo: poster
   autores: Giamportone, A.L. et al.
@@ -368,16 +417,18 @@ otras_actividades:
 - evento: Semana de la Ingeniería — UTN FRTDF
   titulo: Semana de la Ingeniería — UTN FRTDF
   tipo: Jornadas universitarias
-  años: 2011, 2017 (reconocimiento a la disertación de 2017)
+  años: 2011, 2017 y 2018 (2.ª edición); reconocimiento a la disertación de 2017 (CVar 2024)
   rol: Ponente
 - evento: Semana Nacional de Ciencia y Tecnología
   titulo: Semana Nacional de Ciencia y Tecnología
   tipo: Divulgación científica
   rol: Expositor
+  años: '2009, 2010, 2011, 2012, 2016, 2017 y 2021 (CVar 2024: actividades de extensión y participación en eventos)'
 - evento: FLISoL — Festival Latinoamericano de Instalación de Software Libre
   titulo: FLISoL — Festival Latinoamericano de Instalación de Software Libre
   tipo: Evento tecnológico
-  rol: Participante
+  rol: Participante; en 04/2013 como actividad de extensión
+  años: 2013, 2014 y 2015, Ushuaia (CVar 2024)
 reconocimientos:
 - 28/09/2011 — Expositor (alumno) en las Jornadas «Experiencias de docentes y alumnos de la UTN en el continente blanco y
   zonas marítimas subantárticas», UTN (certificado, 5 h). Es una participación certificada, no un premio
