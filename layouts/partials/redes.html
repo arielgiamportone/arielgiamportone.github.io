@@ -7,11 +7,12 @@
   "google_scholar" `<path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>`
   "zenodo" `<path d="M4 4h16v3L9.5 17H20v3H4v-3L14.5 7H4z"/>`
   "youtube" `<path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/>`
+  "gravatar" `<path d="M10.8 2.07a1.2 1.2 0 0 1 2.4 0v.08A9.9 9.9 0 1 1 4.98 4.98a1.2 1.2 0 1 1 1.7 1.7A7.5 7.5 0 1 0 13.2 4.57V12a1.2 1.2 0 0 1-2.4 0z"/>`
   "linktree" `<path d="m13.73635 5.85251 4.00467-4.11665 2.3248 2.3808-4.20064 4.00466h5.9085v3.30473h-5.9365l4.22865 4.10766-2.3248 2.3338L12.0005 12.099l-5.74052 5.76852-2.3248-2.3248 4.22864-4.10766h-5.9375V8.12132h5.9085L3.93417 4.11666l2.3248-2.3808 4.00468 4.11665V0h3.4727zm-3.4727 10.30614h3.4727V24h-3.4727z"/>`
 }}
 <ul class="redes">
-  {{ range $k := slice "linkedin" "github" "researchgate" "orcid" "google_scholar" "zenodo" "youtube" "linktree" }}{{ with index $c.redes $k }}{{ $url := . }}
-    {{ $nombre := index (dict "youtube" "YouTube" "google_scholar" "Google Scholar" "researchgate" "ResearchGate" "orcid" "ORCID" "linkedin" "LinkedIn" "github" "GitHub") $k | default (title $k) }}
+  {{ range $k := slice "linkedin" "github" "researchgate" "orcid" "google_scholar" "zenodo" "youtube" "gravatar" "linktree" }}{{ with index $c.redes $k }}{{ $url := . }}
+    {{ $nombre := index (dict "youtube" "YouTube" "google_scholar" "Google Scholar" "researchgate" "ResearchGate" "orcid" "ORCID" "linkedin" "LinkedIn" "github" "GitHub" "gravatar" "Gravatar") $k | default (title $k) }}
     <li><a href="{{ $url }}" rel="me noopener" target="_blank" aria-label="{{ $nombre }}" title="{{ $nombre }}"><svg viewBox="0 0 24 24" aria-hidden="true">{{ index $iconos $k | safeHTML }}</svg></a></li>
   {{ end }}{{ end }}
 </ul>

@@ -145,6 +145,7 @@ def contacto(base: Path) -> dict:
             "zenodo": c.get("zenodo"),
             "linktree": c.get("linktree"),
             "youtube": c.get("youtube"),
+            "gravatar": c.get("gravatar"),
         },
         "pypi": [f"https://pypi.org/project/{p}/" for p in c.get("pypi", [])],
     }
