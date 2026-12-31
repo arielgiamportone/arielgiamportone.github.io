@@ -3,33 +3,35 @@ title: "MarArg · desembarques de la pesca marítima argentina"
 proyecto: mararg_navigating_data
 translationKey: "proyecto-mararg"
 url: "/proyectos/mararg/"
-description: "Datos oficiales de desembarques 2010-2026 reproducibles, ficha por puerto, especie y flota, y pronóstico a 12 meses con su error medido, servido por un circuito MLOps con servicios gratuitos."
-subtitulo: "¿Cuánto se desembarca, dónde y de qué especie, y cuánto se puede anticipar? Un proyecto de 2024 cuyos modelos no predecían, rehecho con datos oficiales, error medido y un circuito MLOps de punta a punta."
+description: "Plataforma de datos de la pesca marítima argentina: desembarques oficiales desde 1989, catálogo de buques con cuotas y actividad satelital, mapa de esfuerzo pesquero y pronóstico a 12 meses con su error medido, sobre un circuito MLOps con servicios gratuitos."
+subtitulo: "¿Cuánto se desembarca, dónde, de qué especie, con qué buques, y cuánto se puede anticipar? Un proyecto de 2024 cuyos modelos no predecían, rehecho como plataforma abierta con datos oficiales, error medido y un circuito MLOps de punta a punta."
 indicadores:
-  - { v: "2010-2026", e: "desembarques mensuales oficiales, reconstruidos desde la fuente" }
-  - { v: "42", e: "tablas de la Subsecretaría de Pesca leídas y comprobadas contra su total" }
-  - { v: "26", e: "series con modelo publicado: total, puertos, especies y flotas" }
-  - { v: "17 de 26", e: "series en las que el modelo mejora al ingenuo estacional" }
+  - { v: "1989-2026", e: "desembarques oficiales, reconstruidos desde la fuente (sin 2000-2009, que no se publican)" }
+  - { v: "78", e: "tablas de la Subsecretaría de Pesca leídas y comprobadas contra su total" }
+  - { v: "575", e: "buques en el catálogo: 161 con cuota CITC 2026, cruzados con su actividad AIS" }
+  - { v: "22 de 26", e: "series en las que el modelo mejora al ingenuo estacional" }
   - { v: "80 %", e: "intervalo calibrado por serie con la cobertura medida" }
-  - { v: "0 €", e: "de infraestructura: GitHub Actions, Hugging Face Hub, Render y Streamlit" }
+  - { v: "0 €", e: "de infraestructura: GitHub Actions, Hugging Face Hub, Render y GitHub Pages" }
 enlaces:
-  - { t: "Abrir la app en otra pestaña", url: "https://mararg.streamlit.app" }
+  - { t: "Abrir la web de MarArg", url: "https://arielgiamportone.github.io/MarArg_Navigating_Data_public/" }
   - { t: "Repositorio", url: "https://github.com/arielgiamportone/MarArg_Navigating_Data_public" }
   - { t: "Registro de modelos (Hugging Face)", url: "https://huggingface.co/ArielGiamportone/mararg-forecast" }
   - { t: "API (documentación)", url: "https://mararg-api-dogx.onrender.com/docs" }
 diagramas:
   - { src: "circuito.svg", pie: "El circuito completo: cada mes se descargan los datos, se reentrena, se publica una versión en el registro, la API la toma sola y el monitoreo compara lo pronosticado con lo que pasó." }
 galeria:
-  - { src: "app-panorama.png", pie: "Panorama: los últimos 12 meses frente al año anterior y la serie mensual desde 2010." }
-  - { src: "app-puerto.png", pie: "Ficha de puerto: participación nacional, estacionalidad y evolución anual." }
-  - { src: "app-pronostico.png", pie: "Pronóstico: el error de cada modelo frente al ingenuo estacional y la cobertura real del intervalo, servido por la API." }
+  - { src: "web-inicio.png", pie: "Inicio: indicadores, serie mensual con pronóstico y desembarques anuales desde 1989, con el hueco 2000-2009 marcado." }
+  - { src: "web-buques.png", pie: "Catálogo de buques: cuota por especie y titular (Disposición SSPyA 1/2026), arte, eslora y horas de pesca." }
+  - { src: "web-esfuerzo.png", pie: "Mapa de esfuerzo: horas de pesca aparente de la flota argentina en la ZEE, con datos de Global Fishing Watch." }
+  - { src: "web-puerto.png", pie: "Ficha de puerto: las flotas que descargan en Mar del Plata, año por año desde 2014, con un color fijo por flota." }
+  - { src: "web-pronostico.png", pie: "Pronóstico: la serie con su intervalo del 80 % y el error de cada modelo frente al ingenuo estacional, servido por la API." }
   - { src: "registro-modelos.png", pie: "El registro de modelos en Hugging Face, con su ficha, métricas y versiones." }
   - { src: "api-docs.png", pie: "La API en Render: salud, series, pronóstico, ficha del modelo y catálogo común." }
 ---
 
 ## El problema
 
-La pesca marítima argentina desembarca más de 800.000 toneladas al año, pero los datos están repartidos: hasta 2019 en archivos del Ministerio de Agricultura en datos.gob.ar y desde 2020 en tablas que la Subsecretaría de Pesca publica y corrige mes a mes. Saber cuánto se desembarca en cada puerto, de qué especie y con qué flota, y cuánto de eso se puede anticipar, exige primero reconstruir una serie coherente.
+La pesca marítima argentina desembarca más de 800.000 toneladas al año, pero los datos están repartidos: archivos del Ministerio de Agricultura en datos.gob.ar, tablas que la Subsecretaría de Pesca publica y corrige mes a mes, normas con las cuotas de cada buque y la señal satelital de la flota. Saber cuánto se desembarca en cada puerto, de qué especie y con qué flota, y cuánto de eso se puede anticipar, exige primero reconstruir una serie coherente.
 
 ## De dónde viene
 
@@ -37,16 +39,18 @@ En 2024 MarArg fue un proyecto de máster con datos 2010-2019 ya limpios y model
 
 ## Qué hice
 
-- **Datos reproducibles desde la fuente**: descarga de los archivos del MAGyP (2010-2019) y de las seis tablas cruzadas de la Subsecretaría de Pesca (2020 en adelante), cada una comprobada contra su fila «Total», con nombres de puertos, flotas y especies unificados y la procedencia de cada archivo con su hash.
-- **Honestidad con los huecos**: noviembre y diciembre de 2019 están incompletos en la fuente y se estiman con un método declarado; las flotas se clasifican distinto en las dos fuentes y se modelan solo desde 2020.
+- **Datos reproducibles desde la fuente**: descarga de los archivos del MAGyP (1989-1999 y el total 2010-2013) y de las seis tablas cruzadas de la Subsecretaría de Pesca (2014 en adelante), cada una comprobada contra su fila «Total», con nombres de puertos, flotas y especies unificados y la procedencia de cada archivo con su hash.
+- **Control cruzado entre fuentes**: al comparar las dos fuentes detecté que el archivo oficial 2010-2019 del MAGyP trae bien los totales anuales, pero las toneladas por especie, puerto y flota cruzadas entre filas (45.000 t de langostino en 2017 frente a 243.000 t). El desglose sale ahora de la Subsecretaría, y la corrección está documentada. Los huecos, como 2000-2009, se muestran, no se rellenan.
+- **Catálogo de buques y esfuerzo pesquero**: las cuotas individuales de 2026 por buque y titular, leídas de la Disposición SSPyA 1/2026 y controladas contra los totales de cada anexo, cruzadas por nombre y MMSI con la actividad AIS de Global Fishing Watch (151 de 161 buques con cuota identificados), y un mapa de horas de pesca en celdas de 0,1°.
 - **Ficha por puerto, especie y flota**: participación, variación, estacionalidad y dependencia de una sola especie (índice HHI).
 - **Pronóstico evaluado sin mirar el futuro**: ETS y SARIMA frente al ingenuo estacional, con origen móvil (36 orígenes × 12 meses) y MASE. En cada serie se publica el que gana, y si gana «el mismo mes del año anterior», se publica ese. El intervalo del 80 % se calibra con la cobertura medida.
 - **Circuito MLOps con servicios gratuitos**: reentreno mensual en GitHub Actions, registro de modelos versionado en Hugging Face Hub, API FastAPI en Docker en Render que toma sola cada versión nueva, y monitoreo que guarda cada pronóstico emitido y lo compara con lo observado.
+- **Web propia** en GitHub Pages, sin servidores que se duerman: fichas con enlace propio, comparación de especies y flotas, descarga en CSV de cada gráfico, modo claro y oscuro, y uso en el celular.
 - **Catálogo común** de especies (con su código Alfa-3 de la FAO), puertos y flotas, compartido con CFP Audit Intelligence y Trawl Design Lab.
 
 ## Cómo está hecho
 
-Python con pandas y statsmodels, paquete `mararg` con pruebas e integración continua, FastAPI en Docker, Streamlit y Plotly. Versiones de librerías fijadas con `uv.lock`: la API se niega a cargar un modelo entrenado con otras. Código bajo licencia MIT; los datos conservan la licencia y la atribución de sus fuentes oficiales.
+Python con pandas y statsmodels, paquete `mararg` con pruebas e integración continua, FastAPI en Docker, y una web estática con ECharts y Leaflet que se regenera cada mes. La app de Streamlit de la versión 2.0 quedó reemplazada por la web. Versiones de librerías fijadas con `uv.lock`: la API se niega a cargar un modelo entrenado con otras. Código bajo licencia MIT; los datos conservan la licencia y la atribución de sus fuentes oficiales.
 
 ## Parte de algo más grande
 

@@ -3,33 +3,35 @@ title: "MarArg · Argentine marine fisheries landings"
 proyecto: mararg_navigating_data
 translationKey: "proyecto-mararg"
 url: "/en/projects/mararg/"
-description: "Reproducible official landings data 2010-2026, profiles by port, species and fleet, and 12-month forecasts with their measured error, served by an MLOps loop built on free services."
-subtitulo: "How much is landed, where and of which species, and how much of it can be anticipated? A 2024 project whose models did not predict, rebuilt with official data, measured error and an end-to-end MLOps loop."
+description: "A data platform for Argentine marine fisheries: official landings since 1989, a vessel catalogue with quotas and satellite activity, a fishing-effort map and 12-month forecasts with their measured error, on an MLOps loop built on free services."
+subtitulo: "How much is landed, where, of which species, by which vessels, and how much of it can be anticipated? A 2024 project whose models did not predict, rebuilt as an open platform with official data, measured error and an end-to-end MLOps loop."
 indicadores:
-  - { v: "2010-2026", e: "official monthly landings, rebuilt from the source" }
-  - { v: "42", e: "tables from the Undersecretariat of Fisheries read and checked against their total" }
-  - { v: "26", e: "series with a published model: total, ports, species and fleets" }
-  - { v: "17 of 26", e: "series where the model beats the seasonal naive forecast" }
+  - { v: "1989-2026", e: "official landings, rebuilt from the source (without 2000-2009, which is not published)" }
+  - { v: "78", e: "tables from the Undersecretariat of Fisheries read and checked against their total" }
+  - { v: "575", e: "vessels in the catalogue: 161 with a 2026 quota, matched with their AIS activity" }
+  - { v: "22 of 26", e: "series where the model beats the seasonal naive forecast" }
   - { v: "80 %", e: "interval calibrated per series with the measured coverage" }
-  - { v: "€0", e: "infrastructure: GitHub Actions, Hugging Face Hub, Render and Streamlit" }
+  - { v: "€0", e: "infrastructure: GitHub Actions, Hugging Face Hub, Render and GitHub Pages" }
 enlaces:
-  - { t: "Open the app in a new tab", url: "https://mararg.streamlit.app" }
+  - { t: "Open the MarArg website (in Spanish)", url: "https://arielgiamportone.github.io/MarArg_Navigating_Data_public/" }
   - { t: "Repository", url: "https://github.com/arielgiamportone/MarArg_Navigating_Data_public" }
   - { t: "Model registry (Hugging Face)", url: "https://huggingface.co/ArielGiamportone/mararg-forecast" }
   - { t: "API (docs)", url: "https://mararg-api-dogx.onrender.com/docs" }
 diagramas:
   - { src: "circuito-en.svg", pie: "The whole loop: every month the data is downloaded, the models are retrained, a version is published to the registry, the API picks it up by itself and monitoring compares the forecast with what happened." }
 galeria:
-  - { src: "app-panorama.png", pie: "Overview: the last 12 months against the previous year, and the monthly series since 2010." }
-  - { src: "app-puerto.png", pie: "Port profile: national share, seasonality and yearly trend." }
-  - { src: "app-pronostico.png", pie: "Forecast: each model's error against the seasonal naive forecast and the interval's real coverage, served by the API." }
+  - { src: "web-inicio.png", pie: "Home: indicators, the monthly series with its forecast, and yearly landings since 1989 with the 2000-2009 gap marked." }
+  - { src: "web-buques.png", pie: "Vessel catalogue: quota per species and holder (Disposición SSPyA 1/2026), gear, length and fishing hours." }
+  - { src: "web-esfuerzo.png", pie: "Effort map: apparent fishing hours of the Argentine fleet in the EEZ, with Global Fishing Watch data." }
+  - { src: "web-puerto.png", pie: "Port profile: the fleets landing in Mar del Plata, year by year since 2014, with a fixed colour per fleet." }
+  - { src: "web-pronostico.png", pie: "Forecast: the series with its 80 % interval and each model's error against the seasonal naive forecast, served by the API." }
   - { src: "registro-modelos.png", pie: "The model registry on Hugging Face, with its card, metrics and versions." }
   - { src: "api-docs.png", pie: "The API on Render: health, series, forecast, model card and shared catalogue." }
 ---
 
 ## The problem
 
-Argentina's marine fisheries land more than 800,000 tonnes a year, but the data is scattered: up to 2019 in Ministry of Agriculture files on datos.gob.ar, and since 2020 in tables that the Undersecretariat of Fisheries publishes and revises month by month. Knowing how much is landed in each port, of which species and by which fleet, and how much of that can be anticipated, first requires rebuilding a consistent series.
+Argentina's marine fisheries land more than 800,000 tonnes a year, but the data is scattered: Ministry of Agriculture files on datos.gob.ar, tables that the Undersecretariat of Fisheries publishes and revises month by month, regulations with each vessel's quota, and the fleet's satellite signal. Knowing how much is landed in each port, of which species and by which fleet, and how much of that can be anticipated, first requires rebuilding a consistent series.
 
 ## Where it comes from
 
@@ -37,16 +39,18 @@ In 2024 MarArg was a master's project with already-cleaned 2010-2019 data and re
 
 ## What I did
 
-- **Data reproducible from the source**: download of the MAGyP files (2010-2019) and of the Undersecretariat's six cross-tabulated tables (2020 onwards), each checked against its "Total" row, with port, fleet and species names unified and every file's provenance and hash recorded.
-- **Honest about the gaps**: November and December 2019 are incomplete at the source and are estimated with a stated method; the two sources classify fleets differently, so fleets are modelled from 2020 only.
+- **Data reproducible from the source**: download of the MAGyP files (1989-1999 and the 2010-2013 total) and of the Undersecretariat's six cross-tabulated tables (2014 onwards), each checked against its "Total" row, with port, fleet and species names unified and every file's provenance and hash recorded.
+- **Cross-checking sources**: comparing the two sources, I found that the official 2010-2019 MAGyP file has correct yearly totals but tonnages by species, port and fleet shuffled across rows (45,000 t of shrimp in 2017 against 243,000 t). The breakdown now comes from the Undersecretariat, and the correction is documented. Gaps, such as 2000-2009, are shown, not filled.
+- **Vessel catalogue and fishing effort**: the 2026 individual quotas per vessel and holder, read from Disposición SSPyA 1/2026 and checked against each annex's totals, matched by name and MMSI with Global Fishing Watch AIS activity (151 of 161 vessels with quota identified), and a map of fishing hours in 0.1° cells.
 - **Profiles by port, species and fleet**: share, change, seasonality and dependence on a single species (HHI).
 - **Forecasts evaluated without looking ahead**: ETS and SARIMA against the seasonal naive forecast, with a rolling origin (36 origins × 12 months) and MASE. Each series publishes the winner, and if "the same month last year" wins, that is what gets published. The 80 % interval is calibrated with the measured coverage.
 - **An MLOps loop on free services**: monthly retraining in GitHub Actions, a versioned model registry on the Hugging Face Hub, a FastAPI API in Docker on Render that picks up each new version by itself, and monitoring that stores every issued forecast and compares it with actuals.
+- **Its own website** on GitHub Pages, with no servers that fall asleep: profiles with their own link, species and fleet comparison, a CSV download for every chart, light and dark mode, and mobile use.
 - **A shared catalogue** of species (with their FAO Alpha-3 code), ports and fleets, shared with CFP Audit Intelligence and Trawl Design Lab.
 
 ## How it is built
 
-Python with pandas and statsmodels, a `mararg` package with tests and continuous integration, FastAPI in Docker, Streamlit and Plotly. Library versions are pinned with `uv.lock`: the API refuses to load a model trained with different ones. Code under the MIT licence; the data keeps the licence and attribution of its official sources.
+Python with pandas and statsmodels, a `mararg` package with tests and continuous integration, FastAPI in Docker, and a static website with ECharts and Leaflet regenerated every month. The Streamlit app of version 2.0 was replaced by the website. Library versions are pinned with `uv.lock`: the API refuses to load a model trained with different ones. Code under the MIT licence; the data keeps the licence and attribution of its official sources.
 
 ## Part of something bigger
 
