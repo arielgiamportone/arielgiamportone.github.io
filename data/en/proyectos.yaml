@@ -65,7 +65,7 @@
   tipo: analisis_datos
   rol: Sole author
   fechas: 02/2024 – Presente
-  estado: v2.1.0 (13/12/2026); Zenodo DOI pending for the release
+  estado: v2.2.0 · Zenodo DOI 10.5281/zenodo.25835598 (2026-12-31)
   descripcion: 'A data platform for Argentine marine fisheries with its own website on GitHub Pages and a free MLOps loop:
     monthly retraining in GitHub Actions, a model registry on the Hugging Face Hub, a FastAPI API in Docker on Render and
     monitoring of the issued forecasts against actuals. Official landings 1989-2026 (MAGyP 1989-1999 and the 2010-2013 total;

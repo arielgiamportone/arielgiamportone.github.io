@@ -15,6 +15,7 @@ indicadores:
 enlaces:
   - { t: "Abrir la web de MarArg", url: "https://arielgiamportone.github.io/MarArg_Navigating_Data_public/" }
   - { t: "Repositorio", url: "https://github.com/arielgiamportone/MarArg_Navigating_Data_public" }
+  - { t: "Zenodo (DOI)", url: "https://doi.org/10.5281/zenodo.25835598" }
   - { t: "Registro de modelos (Hugging Face)", url: "https://huggingface.co/ArielGiamportone/mararg-forecast" }
   - { t: "API (documentación)", url: "https://mararg-api-dogx.onrender.com/docs" }
 diagramas:

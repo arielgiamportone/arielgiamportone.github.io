@@ -66,7 +66,7 @@
   tipo: analisis_datos
   rol: Autor único
   fechas: 02/2024 – Presente
-  estado: v2.1.0 (13/12/2026); DOI de Zenodo pendiente de la release
+  estado: v2.2.0 · Zenodo DOI 10.5281/zenodo.25835598 (2026-12-31)
   descripcion: 'Piattaforma di dati della pesca marittima argentina con un sito proprio su GitHub Pages e un ciclo MLOps gratuito:
     riaddestramento mensile in GitHub Actions, registro dei modelli su Hugging Face Hub, API FastAPI in Docker su Render e
     monitoraggio delle previsioni rispetto ai dati osservati. Sbarchi ufficiali 1989-2026 (MAGyP 1989-1999 e totale 2010-2013;
