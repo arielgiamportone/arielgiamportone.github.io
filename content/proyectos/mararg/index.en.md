@@ -23,7 +23,7 @@ galeria:
   - { src: "web-inicio.png", pie: "Home: indicators, the monthly series with its forecast, and yearly landings since 1989 with the 2000-2009 gap marked." }
   - { src: "web-buques.png", pie: "Vessel catalogue: quota per species and holder (Disposición SSPyA 1/2026), gear, length and fishing hours." }
   - { src: "web-esfuerzo.png", pie: "Effort map: apparent fishing hours of the Argentine fleet in the EEZ, with Global Fishing Watch data." }
-  - { src: "web-puerto.png", pie: "Port profile: national share, seasonality, forecast and fleets year by year." }
+  - { src: "web-puerto.png", pie: "Port profile: the fleets landing in Mar del Plata, year by year since 2014, with a fixed colour per fleet." }
   - { src: "web-pronostico.png", pie: "Forecast: the series with its 80 % interval and each model's error against the seasonal naive forecast, served by the API." }
   - { src: "registro-modelos.png", pie: "The model registry on Hugging Face, with its card, metrics and versions." }
   - { src: "api-docs.png", pie: "The API on Render: health, series, forecast, model card and shared catalogue." }

@@ -23,7 +23,7 @@ galeria:
   - { src: "web-inicio.png", pie: "Inicio: indicadores, serie mensual con pronóstico y desembarques anuales desde 1989, con el hueco 2000-2009 marcado." }
   - { src: "web-buques.png", pie: "Catálogo de buques: cuota por especie y titular (Disposición SSPyA 1/2026), arte, eslora y horas de pesca." }
   - { src: "web-esfuerzo.png", pie: "Mapa de esfuerzo: horas de pesca aparente de la flota argentina en la ZEE, con datos de Global Fishing Watch." }
-  - { src: "web-puerto.png", pie: "Ficha de puerto: participación nacional, estacionalidad, pronóstico y flotas año por año." }
+  - { src: "web-puerto.png", pie: "Ficha de puerto: las flotas que descargan en Mar del Plata, año por año desde 2014, con un color fijo por flota." }
   - { src: "web-pronostico.png", pie: "Pronóstico: la serie con su intervalo del 80 % y el error de cada modelo frente al ingenuo estacional, servido por la API." }
   - { src: "registro-modelos.png", pie: "El registro de modelos en Hugging Face, con su ficha, métricas y versiones." }
   - { src: "api-docs.png", pie: "La API en Render: salud, series, pronóstico, ficha del modelo y catálogo común." }
