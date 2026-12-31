@@ -9,6 +9,7 @@ indicadores:
   - { v: "1989-2026", e: "official landings, rebuilt from the source (without 2000-2009, which is not published)" }
   - { v: "78", e: "tables from the Undersecretariat of Fisheries read and checked against their total" }
   - { v: "575", e: "vessels in the catalogue: 161 with a 2026 quota, matched with their AIS activity" }
+  - { v: "579", e: "vessels from 16 flags fishing on the high seas next to the EEZ in 2025 («Milla 201»)" }
   - { v: "22 of 26", e: "series where the model beats the seasonal naive forecast" }
   - { v: "80 %", e: "interval calibrated per series with the measured coverage" }
   - { v: "€0", e: "infrastructure: GitHub Actions, Hugging Face Hub, Render and GitHub Pages" }
@@ -23,7 +24,8 @@ diagramas:
 galeria:
   - { src: "web-inicio.png", pie: "Home: indicators, the monthly series with its forecast, and yearly landings since 1989 with the 2000-2009 gap marked." }
   - { src: "web-buques.png", pie: "Vessel catalogue: quota per species and holder (Disposición SSPyA 1/2026), gear, length and fishing hours." }
-  - { src: "web-esfuerzo.png", pie: "Effort map: apparent fishing hours of the Argentine fleet in the EEZ, with Global Fishing Watch data." }
+  - { src: "web-esfuerzo.png", pie: "Effort map: apparent fishing hours of the Argentine fleet in the EEZ, with Global Fishing Watch data. Coastline and boundaries from Natural Earth, without labels." }
+  - { src: "web-milla201.png", pie: "«Milla 201»: apparent fishing by every flag on the high seas next to the EEZ, by year, flag and month. It is lawful activity under international law, not infringements." }
   - { src: "web-puerto.png", pie: "Port profile: the fleets landing in Mar del Plata, year by year since 2014, with a fixed colour per fleet." }
   - { src: "web-pronostico.png", pie: "Forecast: the series with its 80 % interval and each model's error against the seasonal naive forecast, served by the API." }
   - { src: "registro-modelos.png", pie: "The model registry on Hugging Face, with its card, metrics and versions." }
@@ -43,6 +45,7 @@ In 2024 MarArg was a master's project with already-cleaned 2010-2019 data and re
 - **Data reproducible from the source**: download of the MAGyP files (1989-1999 and the 2010-2013 total) and of the Undersecretariat's six cross-tabulated tables (2014 onwards), each checked against its "Total" row, with port, fleet and species names unified and every file's provenance and hash recorded.
 - **Cross-checking sources**: comparing the two sources, I found that the official 2010-2019 MAGyP file has correct yearly totals but tonnages by species, port and fleet shuffled across rows (45,000 t of shrimp in 2017 against 243,000 t). The breakdown now comes from the Undersecretariat, and the correction is documented. Gaps, such as 2000-2009, are shown, not filled.
 - **Vessel catalogue and fishing effort**: the 2026 individual quotas per vessel and holder, read from Disposición SSPyA 1/2026 and checked against each annex's totals, matched by name and MMSI with Global Fishing Watch AIS activity (151 of 161 vessels with quota identified), and a map of fishing hours in 0.1° cells.
+- **«Milla 201»**: fishing by every flag on the high seas next to the EEZ, from Global Fishing Watch AIS data: 666,736 hours by 579 vessels from 16 flags in 2025, 59 % Chinese. It is *apparent* and lawful activity on shared stocks such as Illex squid, not an infringement.
 - **Profiles by port, species and fleet**: share, change, seasonality and dependence on a single species (HHI).
 - **Forecasts evaluated without looking ahead**: ETS and SARIMA against the seasonal naive forecast, with a rolling origin (36 origins × 12 months) and MASE. Each series publishes the winner, and if "the same month last year" wins, that is what gets published. The 80 % interval is calibrated with the measured coverage.
 - **An MLOps loop on free services**: monthly retraining in GitHub Actions, a versioned model registry on the Hugging Face Hub, a FastAPI API in Docker on Render that picks up each new version by itself, and monitoring that stores every issued forecast and compares it with actuals.

@@ -9,6 +9,7 @@ indicadores:
   - { v: "1989-2026", e: "desembarques oficiales, reconstruidos desde la fuente (sin 2000-2009, que no se publican)" }
   - { v: "78", e: "tablas de la Subsecretaría de Pesca leídas y comprobadas contra su total" }
   - { v: "575", e: "buques en el catálogo: 161 con cuota CITC 2026, cruzados con su actividad AIS" }
+  - { v: "579", e: "buques de 16 banderas pescando en la alta mar junto a la ZEE en 2025 (Milla 201)" }
   - { v: "22 de 26", e: "series en las que el modelo mejora al ingenuo estacional" }
   - { v: "80 %", e: "intervalo calibrado por serie con la cobertura medida" }
   - { v: "0 €", e: "de infraestructura: GitHub Actions, Hugging Face Hub, Render y GitHub Pages" }
@@ -23,7 +24,8 @@ diagramas:
 galeria:
   - { src: "web-inicio.png", pie: "Inicio: indicadores, serie mensual con pronóstico y desembarques anuales desde 1989, con el hueco 2000-2009 marcado." }
   - { src: "web-buques.png", pie: "Catálogo de buques: cuota por especie y titular (Disposición SSPyA 1/2026), arte, eslora y horas de pesca." }
-  - { src: "web-esfuerzo.png", pie: "Mapa de esfuerzo: horas de pesca aparente de la flota argentina en la ZEE, con datos de Global Fishing Watch." }
+  - { src: "web-esfuerzo.png", pie: "Mapa de esfuerzo: horas de pesca aparente de la flota argentina en la ZEE, con datos de Global Fishing Watch. Costa y límites de Natural Earth, sin rótulos." }
+  - { src: "web-milla201.png", pie: "Milla 201: pesca aparente de todas las banderas en la alta mar junto a la ZEE, por año, bandera y mes. Es actividad legal según el derecho internacional, no infracciones." }
   - { src: "web-puerto.png", pie: "Ficha de puerto: las flotas que descargan en Mar del Plata, año por año desde 2014, con un color fijo por flota." }
   - { src: "web-pronostico.png", pie: "Pronóstico: la serie con su intervalo del 80 % y el error de cada modelo frente al ingenuo estacional, servido por la API." }
   - { src: "registro-modelos.png", pie: "El registro de modelos en Hugging Face, con su ficha, métricas y versiones." }
@@ -43,6 +45,7 @@ En 2024 MarArg fue un proyecto de máster con datos 2010-2019 ya limpios y model
 - **Datos reproducibles desde la fuente**: descarga de los archivos del MAGyP (1989-1999 y el total 2010-2013) y de las seis tablas cruzadas de la Subsecretaría de Pesca (2014 en adelante), cada una comprobada contra su fila «Total», con nombres de puertos, flotas y especies unificados y la procedencia de cada archivo con su hash.
 - **Control cruzado entre fuentes**: al comparar las dos fuentes detecté que el archivo oficial 2010-2019 del MAGyP trae bien los totales anuales, pero las toneladas por especie, puerto y flota cruzadas entre filas (45.000 t de langostino en 2017 frente a 243.000 t). El desglose sale ahora de la Subsecretaría, y la corrección está documentada. Los huecos, como 2000-2009, se muestran, no se rellenan.
 - **Catálogo de buques y esfuerzo pesquero**: las cuotas individuales de 2026 por buque y titular, leídas de la Disposición SSPyA 1/2026 y controladas contra los totales de cada anexo, cruzadas por nombre y MMSI con la actividad AIS de Global Fishing Watch (151 de 161 buques con cuota identificados), y un mapa de horas de pesca en celdas de 0,1°.
+- **Milla 201**: la pesca de todas las banderas en la alta mar junto a la ZEE, con datos satelitales (AIS) de Global Fishing Watch: en 2025, 666.736 horas de 579 buques de 16 banderas, el 59 % chinas. Es actividad *aparente* y legal sobre recursos compartidos como el calamar Illex, no una infracción.
 - **Ficha por puerto, especie y flota**: participación, variación, estacionalidad y dependencia de una sola especie (índice HHI).
 - **Pronóstico evaluado sin mirar el futuro**: ETS y SARIMA frente al ingenuo estacional, con origen móvil (36 orígenes × 12 meses) y MASE. En cada serie se publica el que gana, y si gana «el mismo mes del año anterior», se publica ese. El intervalo del 80 % se calibra con la cobertura medida.
 - **Circuito MLOps con servicios gratuitos**: reentreno mensual en GitHub Actions, registro de modelos versionado en Hugging Face Hub, API FastAPI en Docker en Render que toma sola cada versión nueva, y monitoreo que guarda cada pronóstico emitido y lo compara con lo observado.

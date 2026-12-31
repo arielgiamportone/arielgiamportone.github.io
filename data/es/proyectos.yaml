@@ -72,11 +72,12 @@
     de Pesca desde 2014) descargados de forma reproducible y comprobados contra los totales publicados; el cruce de fuentes
     reveló que el desglose 2010-2019 del MAGyP venía con las toneladas cruzadas entre filas, y se corrigió. Catálogo de 575
     buques con las cuotas CITC 2026 por titular (Disposición SSPyA 1/2026) cruzadas con su actividad AIS (Global Fishing Watch)
-    y mapa de esfuerzo pesquero; fichas por puerto, especie y flota (estacionalidad, dependencia de una especie con HHI, flotas)
-    y pronóstico a 12 meses de 26 series evaluado con origen móvil contra el ingenuo estacional, publicado aunque el modelo
-    no gane, con intervalo del 80 % calibrado por serie; catálogo común de especies (Alfa-3 FAO), puertos y flotas. Pieza
-    del Portal de datos pesqueros (propuesta en preparación). Versión 2.0-2.1 (12/2026) de un proyecto de 2024 cuyos modelos
-    no predecían (R² ≈ 0).'
+    y mapa de esfuerzo pesquero; sección «Milla 201» con la pesca aparente de todas las banderas en la alta mar junto a la
+    ZEE (GFW; en 2025, 666.736 horas de 579 buques de 16 banderas, actividad legal sobre recursos compartidos, no infracciones);
+    fichas por puerto, especie y flota (estacionalidad, dependencia de una especie con HHI, flotas) y pronóstico a 12 meses
+    de 26 series evaluado con origen móvil contra el ingenuo estacional, publicado aunque el modelo no gane, con intervalo
+    del 80 % calibrado por serie; catálogo común de especies (Alfa-3 FAO), puertos y flotas. Pieza del Portal de datos pesqueros
+    (propuesta en preparación). Versión 2.0-2.1 (12/2026) de un proyecto de 2024 cuyos modelos no predecían (R² ≈ 0).'
   stack:
   - Python
   - pandas
