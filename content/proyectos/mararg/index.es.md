@@ -10,6 +10,7 @@ indicadores:
   - { v: "78", e: "tablas de la Subsecretaría de Pesca leídas y comprobadas contra su total" }
   - { v: "575", e: "buques en el catálogo: 161 con cuota CITC 2026, cruzados con su actividad AIS" }
   - { v: "579", e: "buques de 16 banderas pescando en la alta mar junto a la ZEE en 2025 (Milla 201)" }
+  - { v: "12,5 %", e: "de la cuota de merluza hubbsi 2026 en buques sin pesca registrada en el año (no mide cumplimiento)" }
   - { v: "22 de 26", e: "series en las que el modelo mejora al ingenuo estacional" }
   - { v: "80 %", e: "intervalo calibrado por serie con la cobertura medida" }
   - { v: "0 €", e: "de infraestructura: GitHub Actions, Hugging Face Hub, Render y GitHub Pages" }
@@ -27,6 +28,7 @@ galeria:
   - { src: "web-esfuerzo.png", pie: "Mapa de esfuerzo: horas de pesca aparente de la flota argentina en la ZEE, con datos de Global Fishing Watch. Costa y límites de Natural Earth, sin rótulos." }
   - { src: "web-milla201.png", pie: "Milla 201: pesca aparente de todas las banderas en la alta mar junto a la ZEE, por año, bandera y mes. Es actividad legal según el derecho internacional, no infracciones." }
   - { src: "web-calamar.png", pie: "Temporada de calamar Illex: desembarque acumulado de 2026 frente a 2025, el promedio 2014-2025 y el récord de 1997, y horas de los poteros dentro y fuera de la ZEE." }
+  - { src: "web-cuotas.png", pie: "Cuota y actividad: la cuota de merluza hubbsi 2026 de cada buque frente a sus horas de pesca, con la advertencia de que no mide cumplimiento." }
   - { src: "web-puerto.png", pie: "Ficha de puerto: las flotas que descargan en Mar del Plata, año por año desde 2014, con un color fijo por flota." }
   - { src: "web-pronostico.png", pie: "Pronóstico: la serie con su intervalo del 80 % y el error de cada modelo frente al ingenuo estacional, servido por la API." }
   - { src: "registro-modelos.png", pie: "El registro de modelos en Hugging Face, con su ficha, métricas y versiones." }
@@ -48,6 +50,7 @@ En 2024 MarArg fue un proyecto de máster con datos 2010-2019 ya limpios y model
 - **Catálogo de buques y esfuerzo pesquero**: las cuotas individuales de 2026 por buque y titular, leídas de la Disposición SSPyA 1/2026 y controladas contra los totales de cada anexo, cruzadas por nombre y MMSI con la actividad AIS de Global Fishing Watch (151 de 161 buques con cuota identificados), y un mapa de horas de pesca en celdas de 0,1°.
 - **Milla 201**: la pesca de todas las banderas en la alta mar junto a la ZEE, con datos satelitales (AIS) de Global Fishing Watch: en 2025, 666.736 horas de 579 buques de 16 banderas, el 59 % chinas. Es actividad *aparente* y legal sobre recursos compartidos como el calamar Illex, no una infracción.
 - **Temporada de calamar Illex**: el desembarque acumulado frente a otros años y el esfuerzo de los poteros dentro de la ZEE y en la alta mar, con su mapa y pronóstico. El intervalo del pronóstico es ancho en el pico: la intensidad de cada temporada varía mucho de un año a otro.
+- **Cuota y actividad**: la cuota de merluza de cada buque y titular frente a sus horas de pesca medidas por satélite; en 2026, el 12,5 % de la cuota estaba asignada a buques sin pesca registrada en el año. Describe, no mide cumplimiento: las horas no son capturas, la cuota es transferible y un buque sin pesca puede estar amarrado o en reparación. De paso corregí dos buques siniestrados que el anexo oficial registraba como titulares.
 - **Ficha por puerto, especie y flota**: participación, variación, estacionalidad y dependencia de una sola especie (índice HHI).
 - **Pronóstico evaluado sin mirar el futuro**: ETS y SARIMA frente al ingenuo estacional, con origen móvil (36 orígenes × 12 meses) y MASE. En cada serie se publica el que gana, y si gana «el mismo mes del año anterior», se publica ese. El intervalo del 80 % se calibra con la cobertura medida.
 - **Circuito MLOps con servicios gratuitos**: reentreno mensual en GitHub Actions, registro de modelos versionado en Hugging Face Hub, API FastAPI en Docker en Render que toma sola cada versión nueva, y monitoreo que guarda cada pronóstico emitido y lo compara con lo observado.

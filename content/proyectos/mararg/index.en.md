@@ -10,6 +10,7 @@ indicadores:
   - { v: "78", e: "tables from the Undersecretariat of Fisheries read and checked against their total" }
   - { v: "575", e: "vessels in the catalogue: 161 with a 2026 quota, matched with their AIS activity" }
   - { v: "579", e: "vessels from 16 flags fishing on the high seas next to the EEZ in 2025 («Milla 201»)" }
+  - { v: "12.5 %", e: "of the 2026 hubbsi hake quota held by vessels with no recorded fishing that year (not a compliance measure)" }
   - { v: "22 of 26", e: "series where the model beats the seasonal naive forecast" }
   - { v: "80 %", e: "interval calibrated per series with the measured coverage" }
   - { v: "€0", e: "infrastructure: GitHub Actions, Hugging Face Hub, Render and GitHub Pages" }
@@ -27,6 +28,7 @@ galeria:
   - { src: "web-esfuerzo.png", pie: "Effort map: apparent fishing hours of the Argentine fleet in the EEZ, with Global Fishing Watch data. Coastline and boundaries from Natural Earth, without labels." }
   - { src: "web-milla201.png", pie: "«Milla 201»: apparent fishing by every flag on the high seas next to the EEZ, by year, flag and month. It is lawful activity under international law, not infringements." }
   - { src: "web-calamar.png", pie: "Illex squid season: 2026 cumulative landings against 2025, the 2014-2025 average and the 1997 record, and squid-jigger hours inside and outside the EEZ." }
+  - { src: "web-cuotas.png", pie: "Quota and activity: each vessel's 2026 hubbsi hake quota against its fishing hours, with the warning that it does not measure compliance." }
   - { src: "web-puerto.png", pie: "Port profile: the fleets landing in Mar del Plata, year by year since 2014, with a fixed colour per fleet." }
   - { src: "web-pronostico.png", pie: "Forecast: the series with its 80 % interval and each model's error against the seasonal naive forecast, served by the API." }
   - { src: "registro-modelos.png", pie: "The model registry on Hugging Face, with its card, metrics and versions." }
@@ -48,6 +50,7 @@ In 2024 MarArg was a master's project with already-cleaned 2010-2019 data and re
 - **Vessel catalogue and fishing effort**: the 2026 individual quotas per vessel and holder, read from Disposición SSPyA 1/2026 and checked against each annex's totals, matched by name and MMSI with Global Fishing Watch AIS activity (151 of 161 vessels with quota identified), and a map of fishing hours in 0.1° cells.
 - **«Milla 201»**: fishing by every flag on the high seas next to the EEZ, from Global Fishing Watch AIS data: 666,736 hours by 579 vessels from 16 flags in 2025, 59 % Chinese. It is *apparent* and lawful activity on shared stocks such as Illex squid, not an infringement.
 - **Illex squid season**: cumulative landings against other years and squid-jigger effort inside the EEZ and on the high seas, with a map and forecast. The forecast interval is wide at the peak, because the strength of each season varies a lot from year to year.
+- **Quota and activity**: each vessel's and holder's hake quota against its satellite-measured fishing hours; in 2026, 12.5 % of the quota was held by vessels with no recorded fishing that year. It describes, it does not measure compliance: hours are not catches, quota is transferable and a vessel without fishing may be laid up or under repair. Along the way I fixed two wrecked vessels that the official annex listed as quota holders.
 - **Profiles by port, species and fleet**: share, change, seasonality and dependence on a single species (HHI).
 - **Forecasts evaluated without looking ahead**: ETS and SARIMA against the seasonal naive forecast, with a rolling origin (36 origins × 12 months) and MASE. Each series publishes the winner, and if "the same month last year" wins, that is what gets published. The 80 % interval is calibrated with the measured coverage.
 - **An MLOps loop on free services**: monthly retraining in GitHub Actions, a versioned model registry on the Hugging Face Hub, a FastAPI API in Docker on Render that picks up each new version by itself, and monitoring that stores every issued forecast and compares it with actuals.

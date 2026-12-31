@@ -76,9 +76,11 @@
     Watch), e mappa dello sforzo di pesca; una sezione «Milla 201» con la pesca apparente di tutte le bandiere in alto mare
     accanto alla ZEE (GFW; nel 2025, 666.736 ore di 579 pescherecci di 16 bandiere, attività lecita su stock condivisi, non
     infrazioni); una pagina sulla stagione del calamaro Illex (sbarchi cumulati rispetto ad altri anni, ore dei pescherecci
-    da calamaro dentro la ZEE e in alto mare, mappa, previsione con il suo intervallo e i pescherecci con più ore); schede
-    per porto, specie e flotta e previsioni a 12 mesi valutate con origine mobile rispetto al modello ingenuo stagionale,
-    pubblicate anche quando il modello non vince.'
+    da calamaro dentro la ZEE e in alto mare, mappa, previsione con il suo intervallo e i pescherecci con più ore); una pagina
+    su quota e attività della merluzza hubbsi (quota individuale 2026 per peschereccio e titolare rispetto alle ore di pesca
+    AIS; nel 2026, il 12,5 % della quota assegnato a pescherecci senza pesca registrata nell''anno; descrive, non misura la
+    conformità); schede per porto, specie e flotta e previsioni a 12 mesi valutate con origine mobile rispetto al modello
+    ingenuo stagionale, pubblicate anche quando il modello non vince.'
   stack:
   - Python
   - pandas
