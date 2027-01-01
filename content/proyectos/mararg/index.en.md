@@ -18,7 +18,7 @@ indicadores:
 enlaces:
   - { t: "Open the MarArg website (in Spanish)", url: "https://arielgiamportone.github.io/MarArg_Navigating_Data_public/" }
   - { t: "Repository", url: "https://github.com/arielgiamportone/MarArg_Navigating_Data_public" }
-  - { t: "Zenodo (DOI)", url: "https://doi.org/10.5281/zenodo.25835598" }
+  - { t: "Zenodo (DOI)", url: "https://doi.org/10.5281/zenodo.25873703" }
   - { t: "Model registry (Hugging Face)", url: "https://huggingface.co/ArielGiamportone/mararg-forecast" }
   - { t: "API (docs)", url: "https://mararg-api-dogx.onrender.com/docs" }
 diagramas:
@@ -55,7 +55,7 @@ In 2024 MarArg was a master's project with already-cleaned 2010-2019 data and re
 - **«Milla 201»**: fishing by every flag on the high seas next to the EEZ, from Global Fishing Watch AIS data: 666,736 hours by 579 vessels from 16 flags in 2025, 59 % Chinese. It is *apparent* and lawful activity on shared stocks such as Illex squid, not an infringement.
 - **Illex squid season**: cumulative landings against other years and squid-jigger effort inside the EEZ and on the high seas, with a map and forecast. The forecast interval is wide at the peak, because the strength of each season varies a lot from year to year.
 - **Quota and activity**: each vessel's and holder's hake quota against its satellite-measured fishing hours; in 2026, 12.5 % of the quota was held by vessels with no recorded fishing that year. It describes, it does not measure compliance: hours are not catches, quota is transferable and a vessel without fishing may be laid up or under repair. Along the way I fixed two wrecked vessels that the official annex listed as quota holders.
-- **Satellite nowcast**: monthly squid and shrimp landings estimated from satellite-measured fishing hours and checked month by month against official figures (59 months, 2022-2026); it cuts the error by 43–55 % versus repeating last year. It is a cross-check, not a catch prediction or a detector of under-reporting. For hake it does not beat the time-series model, so it is not published: the rule is reapplied every month.
+- **Satellite nowcast**: monthly squid and shrimp landings estimated from satellite-measured fishing hours and checked month by month against official figures (59 months, 2022-2026); it cuts the error by 43–57 % versus repeating last year. It is a cross-check, not a catch prediction or a detector of under-reporting. For hake it does not beat the time-series model, so it is not published: the rule is reapplied every month.
 - **Exports**: from landings to markets, with value, price per kilo and destinations by species from INDEC data (USD 2.2 billion in 12 months, FOB value; half of it shrimp). 10.6 % of the value has no country because of statistical confidentiality, and the weight is that of the exported product, not of the landings.
 - **Monthly summary**, generated automatically with each update: what changed, in short sentences linked to the detail.
 - **Profiles by port, species and fleet**: share, change, seasonality and dependence on a single species (HHI).
@@ -71,3 +71,7 @@ Python with pandas and statsmodels, a `mararg` package with tests and continuous
 ## Part of something bigger
 
 MarArg is one of the three pieces of the **fisheries data portal**, a proposal I am preparing for Fisheries Engineering at the UTN, together with [CFP Audit Intelligence](/en/projects/cfp-audit-intelligence/) and [Trawl Design Lab](/en/projects/trawlkit/). Each project publishes a manifest (`portal.yaml`) with its version, its stable interfaces and the codes it shares with the others.
+
+## How to cite
+
+Giamportone, A. L. (2027). *MarArg: plataforma de datos de la pesca marítima argentina, 1989-2026* (v2.3.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25873703

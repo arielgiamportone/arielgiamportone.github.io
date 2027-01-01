@@ -18,7 +18,7 @@ indicadores:
 enlaces:
   - { t: "Abrir la web de MarArg", url: "https://arielgiamportone.github.io/MarArg_Navigating_Data_public/" }
   - { t: "Repositorio", url: "https://github.com/arielgiamportone/MarArg_Navigating_Data_public" }
-  - { t: "Zenodo (DOI)", url: "https://doi.org/10.5281/zenodo.25835598" }
+  - { t: "Zenodo (DOI)", url: "https://doi.org/10.5281/zenodo.25873703" }
   - { t: "Registro de modelos (Hugging Face)", url: "https://huggingface.co/ArielGiamportone/mararg-forecast" }
   - { t: "API (documentación)", url: "https://mararg-api-dogx.onrender.com/docs" }
 diagramas:
@@ -55,7 +55,7 @@ En 2024 MarArg fue un proyecto de máster con datos 2010-2019 ya limpios y model
 - **Milla 201**: la pesca de todas las banderas en la alta mar junto a la ZEE, con datos satelitales (AIS) de Global Fishing Watch: en 2025, 666.736 horas de 579 buques de 16 banderas, el 59 % chinas. Es actividad *aparente* y legal sobre recursos compartidos como el calamar Illex, no una infracción.
 - **Temporada de calamar Illex**: el desembarque acumulado frente a otros años y el esfuerzo de los poteros dentro de la ZEE y en la alta mar, con su mapa y pronóstico. El intervalo del pronóstico es ancho en el pico: la intensidad de cada temporada varía mucho de un año a otro.
 - **Cuota y actividad**: la cuota de merluza de cada buque y titular frente a sus horas de pesca medidas por satélite; en 2026, el 12,5 % de la cuota estaba asignada a buques sin pesca registrada en el año. Describe, no mide cumplimiento: las horas no son capturas, la cuota es transferible y un buque sin pesca puede estar amarrado o en reparación. De paso corregí dos buques siniestrados que el anexo oficial registraba como titulares.
-- **Estimación satelital del mes**: el desembarque de calamar y langostino estimado con las horas de pesca medidas por satélite, evaluado mes a mes contra el dato oficial (59 meses, 2022-2026); reduce el error entre un 43 % y un 55 % frente a repetir el año anterior. Es un control cruzado, no una predicción ni una detección de subdeclaración. En merluza no mejora a la serie temporal y no se publica: la regla se vuelve a aplicar cada mes.
+- **Estimación satelital del mes**: el desembarque de calamar y langostino estimado con las horas de pesca medidas por satélite, evaluado mes a mes contra el dato oficial (59 meses, 2022-2026); reduce el error entre un 43 % y un 57 % frente a repetir el año anterior. Es un control cruzado, no una predicción ni una detección de subdeclaración. En merluza no mejora a la serie temporal y no se publica: la regla se vuelve a aplicar cada mes.
 - **Exportaciones**: del desembarque al mercado, con el valor, el precio por kilo y los destinos de cada especie según el INDEC (USD 2.219 millones en 12 meses, valor FOB; la mitad, langostino). El 10,6 % del valor figura sin país por secreto estadístico, y el peso es el del producto exportado, no el desembarcado.
 - **Resumen del mes** generado solo con cada actualización: lo que cambió, en frases cortas y con enlace al detalle.
 - **Ficha por puerto, especie y flota**: participación, variación, estacionalidad y dependencia de una sola especie (índice HHI).
@@ -71,3 +71,7 @@ Python con pandas y statsmodels, paquete `mararg` con pruebas e integración con
 ## Parte de algo más grande
 
 MarArg es una de las tres piezas del **Portal de datos pesqueros**, una propuesta que estoy preparando para Ingeniería Pesquera de la UTN, junto con [CFP Audit Intelligence](/proyectos/cfp-audit-intelligence/) y [Trawl Design Lab](/proyectos/trawlkit/). Cada proyecto publica un manifiesto (`portal.yaml`) con su versión, sus interfaces estables y los códigos que comparte con los demás.
+
+## Cómo citar
+
+Giamportone, A. L. (2027). *MarArg: plataforma de datos de la pesca marítima argentina, 1989-2026* (v2.3.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25873703
