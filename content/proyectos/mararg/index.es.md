@@ -11,6 +11,7 @@ indicadores:
   - { v: "575", e: "buques en el catálogo: 161 con cuota CITC 2026, cruzados con su actividad AIS" }
   - { v: "579", e: "buques de 16 banderas pescando en la alta mar junto a la ZEE en 2025 (Milla 201)" }
   - { v: "12,5 %", e: "de la cuota de merluza hubbsi 2026 en buques sin pesca registrada en el año (no mide cumplimiento)" }
+  - { v: "USD 2.219 M", e: "exportados en pescados y mariscos en 12 meses (dic 2025 – nov 2026), valor FOB según el INDEC" }
   - { v: "22 de 26", e: "series en las que el modelo mejora al ingenuo estacional" }
   - { v: "80 %", e: "intervalo calibrado por serie con la cobertura medida" }
   - { v: "0 €", e: "de infraestructura: GitHub Actions, Hugging Face Hub, Render y GitHub Pages" }
@@ -30,6 +31,8 @@ galeria:
   - { src: "web-calamar.png", pie: "Temporada de calamar Illex: desembarque acumulado de 2026 frente a 2025, el promedio 2014-2025 y el récord de 1997, y horas de los poteros dentro y fuera de la ZEE." }
   - { src: "web-cuotas.png", pie: "Cuota y actividad: la cuota de merluza hubbsi 2026 de cada buque frente a sus horas de pesca, con la advertencia de que no mide cumplimiento." }
   - { src: "web-estimacion.png", pie: "Estimación satelital del mes (langostino): lo declarado frente a lo estimado con las horas de pesca AIS, con su intervalo del 80 % y el error medio de cada método desde 2022." }
+  - { src: "web-exportaciones.png", pie: "Exportaciones según el INDEC: valor FOB de 12 meses por especie y por país de destino." }
+  - { src: "web-resumen.png", pie: "Resumen del mes, armado solo con cada actualización: cada punto enlaza a su sección. Los signos indican el sentido del cambio, no si es bueno o malo." }
   - { src: "web-puerto.png", pie: "Ficha de puerto: las flotas que descargan en Mar del Plata, año por año desde 2014, con un color fijo por flota." }
   - { src: "web-pronostico.png", pie: "Pronóstico: la serie con su intervalo del 80 % y el error de cada modelo frente al ingenuo estacional, servido por la API." }
   - { src: "registro-modelos.png", pie: "El registro de modelos en Hugging Face, con su ficha, métricas y versiones." }
@@ -53,6 +56,8 @@ En 2024 MarArg fue un proyecto de máster con datos 2010-2019 ya limpios y model
 - **Temporada de calamar Illex**: el desembarque acumulado frente a otros años y el esfuerzo de los poteros dentro de la ZEE y en la alta mar, con su mapa y pronóstico. El intervalo del pronóstico es ancho en el pico: la intensidad de cada temporada varía mucho de un año a otro.
 - **Cuota y actividad**: la cuota de merluza de cada buque y titular frente a sus horas de pesca medidas por satélite; en 2026, el 12,5 % de la cuota estaba asignada a buques sin pesca registrada en el año. Describe, no mide cumplimiento: las horas no son capturas, la cuota es transferible y un buque sin pesca puede estar amarrado o en reparación. De paso corregí dos buques siniestrados que el anexo oficial registraba como titulares.
 - **Estimación satelital del mes**: el desembarque de calamar y langostino estimado con las horas de pesca medidas por satélite, evaluado mes a mes contra el dato oficial (59 meses, 2022-2026); reduce el error entre un 43 % y un 55 % frente a repetir el año anterior. Es un control cruzado, no una predicción ni una detección de subdeclaración. En merluza no mejora a la serie temporal y no se publica: la regla se vuelve a aplicar cada mes.
+- **Exportaciones**: del desembarque al mercado, con el valor, el precio por kilo y los destinos de cada especie según el INDEC (USD 2.219 millones en 12 meses, valor FOB; la mitad, langostino). El 10,6 % del valor figura sin país por secreto estadístico, y el peso es el del producto exportado, no el desembarcado.
+- **Resumen del mes** generado solo con cada actualización: lo que cambió, en frases cortas y con enlace al detalle.
 - **Ficha por puerto, especie y flota**: participación, variación, estacionalidad y dependencia de una sola especie (índice HHI).
 - **Pronóstico evaluado sin mirar el futuro**: ETS y SARIMA frente al ingenuo estacional, con origen móvil (36 orígenes × 12 meses) y MASE. En cada serie se publica el que gana, y si gana «el mismo mes del año anterior», se publica ese. El intervalo del 80 % se calibra con la cobertura medida.
 - **Circuito MLOps con servicios gratuitos**: reentreno mensual en GitHub Actions, registro de modelos versionado en Hugging Face Hub, API FastAPI en Docker en Render que toma sola cada versión nueva, y monitoreo que guarda cada pronóstico emitido y lo compara con lo observado.
@@ -61,7 +66,7 @@ En 2024 MarArg fue un proyecto de máster con datos 2010-2019 ya limpios y model
 
 ## Cómo está hecho
 
-Python con pandas y statsmodels, paquete `mararg` con pruebas e integración continua, FastAPI en Docker, y una web estática con ECharts y Leaflet que se regenera cada mes. La app de Streamlit de la versión 2.0 quedó reemplazada por la web. Versiones de librerías fijadas con `uv.lock`: la API se niega a cargar un modelo entrenado con otras. Código bajo licencia MIT; los datos conservan la licencia y la atribución de sus fuentes oficiales.
+Python con pandas y statsmodels, paquete `mararg` con pruebas e integración continua, FastAPI en Docker, y una web estática con ECharts y Leaflet que se regenera cada mes. La app de Streamlit de la versión 2.0 quedó reemplazada por la web. Versiones de librerías fijadas con `uv.lock`: la API se niega a cargar un modelo entrenado con otras. Código bajo licencia MIT; los datos conservan la licencia y la atribución de sus fuentes: Ministerio de Agricultura (datos.gob.ar), Subsecretaría de Pesca y Acuicultura, Disposición SSPyA 1/2026, Global Fishing Watch e INDEC (comercio exterior de bienes).
 
 ## Parte de algo más grande
 

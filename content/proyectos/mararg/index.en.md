@@ -11,6 +11,7 @@ indicadores:
   - { v: "575", e: "vessels in the catalogue: 161 with a 2026 quota, matched with their AIS activity" }
   - { v: "579", e: "vessels from 16 flags fishing on the high seas next to the EEZ in 2025 («Milla 201»)" }
   - { v: "12.5 %", e: "of the 2026 hubbsi hake quota held by vessels with no recorded fishing that year (not a compliance measure)" }
+  - { v: "USD 2.2 bn", e: "of fish and seafood exported in 12 months (Dec 2025 – Nov 2026), FOB value according to INDEC" }
   - { v: "22 of 26", e: "series where the model beats the seasonal naive forecast" }
   - { v: "80 %", e: "interval calibrated per series with the measured coverage" }
   - { v: "€0", e: "infrastructure: GitHub Actions, Hugging Face Hub, Render and GitHub Pages" }
@@ -30,6 +31,8 @@ galeria:
   - { src: "web-calamar.png", pie: "Illex squid season: 2026 cumulative landings against 2025, the 2014-2025 average and the 1997 record, and squid-jigger hours inside and outside the EEZ." }
   - { src: "web-cuotas.png", pie: "Quota and activity: each vessel's 2026 hubbsi hake quota against its fishing hours, with the warning that it does not measure compliance." }
   - { src: "web-estimacion.png", pie: "Satellite nowcast (shrimp): declared landings against the estimate from AIS fishing hours, with its 80 % interval and the mean error of each method since 2022." }
+  - { src: "web-exportaciones.png", pie: "Exports according to INDEC: 12-month FOB value by species and by destination country." }
+  - { src: "web-resumen.png", pie: "Monthly summary, built automatically with each update: each item links to its section. The arrows show the direction of the change, not whether it is good or bad." }
   - { src: "web-puerto.png", pie: "Port profile: the fleets landing in Mar del Plata, year by year since 2014, with a fixed colour per fleet." }
   - { src: "web-pronostico.png", pie: "Forecast: the series with its 80 % interval and each model's error against the seasonal naive forecast, served by the API." }
   - { src: "registro-modelos.png", pie: "The model registry on Hugging Face, with its card, metrics and versions." }
@@ -53,6 +56,8 @@ In 2024 MarArg was a master's project with already-cleaned 2010-2019 data and re
 - **Illex squid season**: cumulative landings against other years and squid-jigger effort inside the EEZ and on the high seas, with a map and forecast. The forecast interval is wide at the peak, because the strength of each season varies a lot from year to year.
 - **Quota and activity**: each vessel's and holder's hake quota against its satellite-measured fishing hours; in 2026, 12.5 % of the quota was held by vessels with no recorded fishing that year. It describes, it does not measure compliance: hours are not catches, quota is transferable and a vessel without fishing may be laid up or under repair. Along the way I fixed two wrecked vessels that the official annex listed as quota holders.
 - **Satellite nowcast**: monthly squid and shrimp landings estimated from satellite-measured fishing hours and checked month by month against official figures (59 months, 2022-2026); it cuts the error by 43–55 % versus repeating last year. It is a cross-check, not a catch prediction or a detector of under-reporting. For hake it does not beat the time-series model, so it is not published: the rule is reapplied every month.
+- **Exports**: from landings to markets, with value, price per kilo and destinations by species from INDEC data (USD 2.2 billion in 12 months, FOB value; half of it shrimp). 10.6 % of the value has no country because of statistical confidentiality, and the weight is that of the exported product, not of the landings.
+- **Monthly summary**, generated automatically with each update: what changed, in short sentences linked to the detail.
 - **Profiles by port, species and fleet**: share, change, seasonality and dependence on a single species (HHI).
 - **Forecasts evaluated without looking ahead**: ETS and SARIMA against the seasonal naive forecast, with a rolling origin (36 origins × 12 months) and MASE. Each series publishes the winner, and if "the same month last year" wins, that is what gets published. The 80 % interval is calibrated with the measured coverage.
 - **An MLOps loop on free services**: monthly retraining in GitHub Actions, a versioned model registry on the Hugging Face Hub, a FastAPI API in Docker on Render that picks up each new version by itself, and monitoring that stores every issued forecast and compares it with actuals.
@@ -61,7 +66,7 @@ In 2024 MarArg was a master's project with already-cleaned 2010-2019 data and re
 
 ## How it is built
 
-Python with pandas and statsmodels, a `mararg` package with tests and continuous integration, FastAPI in Docker, and a static website with ECharts and Leaflet regenerated every month. The Streamlit app of version 2.0 was replaced by the website. Library versions are pinned with `uv.lock`: the API refuses to load a model trained with different ones. Code under the MIT licence; the data keeps the licence and attribution of its official sources.
+Python with pandas and statsmodels, a `mararg` package with tests and continuous integration, FastAPI in Docker, and a static website with ECharts and Leaflet regenerated every month. The Streamlit app of version 2.0 was replaced by the website. Library versions are pinned with `uv.lock`: the API refuses to load a model trained with different ones. Code under the MIT licence; the data keeps the licence and attribution of its sources: the Ministry of Agriculture (datos.gob.ar), the Undersecretariat of Fisheries and Aquaculture, Disposición SSPyA 1/2026, Global Fishing Watch and INDEC (foreign trade in goods).
 
 ## Part of something bigger
 
