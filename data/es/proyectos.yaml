@@ -78,11 +78,13 @@
     ZEE y en la alta mar, mapa, pronóstico con su intervalo y buques con más horas); página de cuota y actividad de merluza
     hubbsi (cuota individual 2026 por buque y por titular frente a las horas de pesca AIS; en 2026, el 12,5 % de la cuota
     en buques sin pesca registrada en el año; describe, no mide cumplimiento; corrige dos buques siniestrados que el anexo
-    oficial ponía como titular); fichas por puerto, especie y flota (estacionalidad, dependencia de una especie con HHI, flotas)
-    y pronóstico a 12 meses de 26 series evaluado con origen móvil contra el ingenuo estacional, publicado aunque el modelo
-    no gane, con intervalo del 80 % calibrado por serie; catálogo común de especies (Alfa-3 FAO), puertos y flotas. Pieza
-    del Portal de datos pesqueros (propuesta en preparación). Versión 2.0-2.1 (12/2026) de un proyecto de 2024 cuyos modelos
-    no predecían (R² ≈ 0).'
+    oficial ponía como titular); estimación satelital del mes de calamar y langostino con las horas de pesca AIS, un control
+    cruzado evaluado mes a mes contra el dato oficial (59 meses, 2022-2026; error 43-55 % menor que repetir el año anterior;
+    en merluza no mejora y no se publica); fichas por puerto, especie y flota (estacionalidad, dependencia de una especie
+    con HHI, flotas) y pronóstico a 12 meses de 26 series evaluado con origen móvil contra el ingenuo estacional, publicado
+    aunque el modelo no gane, con intervalo del 80 % calibrado por serie; catálogo común de especies (Alfa-3 FAO), puertos
+    y flotas. Pieza del Portal de datos pesqueros (propuesta en preparación). Versión 2.0-2.1 (12/2026) de un proyecto de
+    2024 cuyos modelos no predecían (R² ≈ 0).'
   stack:
   - Python
   - pandas

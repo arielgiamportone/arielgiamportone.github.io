@@ -79,8 +79,9 @@
     da calamaro dentro la ZEE e in alto mare, mappa, previsione con il suo intervallo e i pescherecci con più ore); una pagina
     su quota e attività della merluzza hubbsi (quota individuale 2026 per peschereccio e titolare rispetto alle ore di pesca
     AIS; nel 2026, il 12,5 % della quota assegnato a pescherecci senza pesca registrata nell''anno; descrive, non misura la
-    conformità); schede per porto, specie e flotta e previsioni a 12 mesi valutate con origine mobile rispetto al modello
-    ingenuo stagionale, pubblicate anche quando il modello non vince.'
+    conformità); una stima satellitare del mese degli sbarchi di calamaro e gambero dalle ore di pesca AIS, un controllo incrociato
+    verificato mese per mese con i dati ufficiali; schede per porto, specie e flotta e previsioni a 12 mesi valutate con origine
+    mobile rispetto al modello ingenuo stagionale, pubblicate anche quando il modello non vince.'
   stack:
   - Python
   - pandas
