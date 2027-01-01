@@ -7,8 +7,9 @@
   resumen: Ingegnere e data scientist con oltre 10 anni di esperienza nell'applicazione di analisi dei dati, machine learning
     e IoT in R&S, industria e consulenza. Sviluppo modelli predittivi, pipeline di dati automatizzate e soluzioni di IA applicata.
     Formazione nella ricerca scientifica, con pubblicazioni su riviste con revisione paritaria, e in contesti aziendali con
-    impatto misurabile (modelli di ML per la riconciliazione fisico-contabile dei beni, automazione delle analisi). Oggi mi
-    concentro su strategia dei dati e trasformazione digitale.
+    impatto misurabile (modelli di ML per la riconciliazione fisico-contabile dei beni, automazione delle analisi). Oggi guido
+    Dati, IA e Prodotto nell'area Tecnologia di Intervalor Data e curo MarArg, una piattaforma aperta di dati della pesca
+    con previsioni confrontate con un riferimento ingenuo e un ciclo MLOps completo.
   keywords:
   - Machine Learning
   - Deep Learning
@@ -74,10 +75,12 @@
   titulo_corto: Economía azul y pesca
   titulo: Ingegnere di IA applicata · Economia blu e tecnologia marina
   resumen: Ingegnere della pesca (UTN) e ingegnere di IA applicata, con 7 anni al CONICET-CADIC (acquacoltura, oceanografia,
-    campagne in Patagonia e in Antartide) e pubblicazioni su Aquaculture e Anthropocene. Unisco le scienze del mare a Python,
-    deep learning, reti bayesiane, MLOps e IoT (ROV KIPPA I, sensori Arduino/ESP8266). Fondatore della comunità PesquerosEnIA
-    e docente-ricercatore in Ingegneria della Pesca. Profilo adatto a economia blu, acquacoltura di precisione, monitoraggio
-    ambientale e consorzi Horizon Europe.
+    campagne in Patagonia e in Antartide) e pubblicazioni su Aquaculture, Aquaculture International e Anthropocene. Unisco
+    le scienze del mare a Python, deep learning, reti bayesiane, MLOps e IoT (ROV KIPPA I, sensori Arduino/ESP8266). Autore
+    di MarArg, piattaforma aperta di dati della pesca marittima argentina (sbarchi dal 1989, pescherecci, sforzo di pesca
+    satellitare e previsioni con il loro errore misurato), fondatore della comunità PesquerosEnIA e docente-ricercatore in
+    Ingegneria della Pesca. Profilo adatto a economia blu, acquacoltura di precisione, monitoraggio ambientale e consorzi
+    Horizon Europe.
   keywords:
   - Aquaculture
   - Fisheries

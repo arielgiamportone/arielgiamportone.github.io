@@ -1,7 +1,7 @@
 ia:
   titulo_corto: "AI and data science"
   titulo: "Data Scientist / AI Specialist"
-  resumen: "Engineer and data scientist with 10+ years applying data analysis, machine learning and IoT in R&D, industry and consulting. I build predictive models, automated data pipelines and applied AI solutions. Background in scientific research with peer-reviewed publications and in business settings with measurable impact (ML models for physical-to-accounting asset reconciliation, analysis automation). Currently focused on data strategy and digital transformation."
+  resumen: "Engineer and data scientist with 10+ years applying data analysis, machine learning and IoT in R&D, industry and consulting. I build predictive models, automated data pipelines and applied AI solutions. Background in scientific research with peer-reviewed publications and in business settings with measurable impact (ML models for physical-to-accounting asset reconciliation, analysis automation). I currently lead Data, AI & Product in the Technology team at Intervalor Data and maintain MarArg, an open fisheries data platform with forecasts checked against a naive benchmark and an end-to-end MLOps loop."
 software:
   titulo_corto: "AI-powered software"
   titulo: "AI & Software Engineer · Data Products and Platforms"
@@ -13,4 +13,4 @@ sector-publico:
 economia-azul:
   titulo_corto: "Blue economy and fisheries"
   titulo: "Applied AI Engineer · Blue Economy & Marine Technology"
-  resumen: "Fisheries Engineer (UTN) and applied AI engineer with 7 years at CONICET-CADIC (aquaculture, oceanography, surveys in Patagonia and Antarctica) and publications in Aquaculture and Anthropocene. I combine marine science with Python, deep learning, Bayesian networks, MLOps and IoT (KIPPA I ROV, Arduino/ESP8266 sensors). Founder of the PesquerosEnIA community and lecturer-researcher in Fisheries Engineering. A good fit for blue economy, precision aquaculture, environmental monitoring and Horizon Europe consortia."
+  resumen: "Fisheries Engineer (UTN) and applied AI engineer with 7 years at CONICET-CADIC (aquaculture, oceanography, surveys in Patagonia and Antarctica) and publications in Aquaculture, Aquaculture International and Anthropocene. I combine marine science with Python, deep learning, Bayesian networks, MLOps and IoT (KIPPA I ROV, Arduino/ESP8266 sensors). Author of MarArg, an open data platform for Argentine marine fisheries (landings since 1989, vessels, satellite fishing effort and forecasts with their measured error), founder of the PesquerosEnIA community and lecturer-researcher in Fisheries Engineering. A good fit for blue economy, precision aquaculture, environmental monitoring and Horizon Europe consortia."

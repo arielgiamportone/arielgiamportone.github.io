@@ -8,7 +8,9 @@
     de I+D, industria y consultoría. Especializado en construir modelos predictivos de alto rendimiento, pipelines de datos
     automatizados y soluciones de IA aplicada. Experiencia en investigación científica con publicaciones peer-reviewed y en
     entornos empresariales con impacto medible (modelos de ML para conciliación físico-contable de activos, automatización
-    de análisis). Actualmente enfocado en estrategia de datos y transformación digital.
+    de análisis). Actualmente lidero Datos, IA y Producto en el Área de Tecnología de Intervalor Data y mantengo MarArg, una
+    plataforma abierta de datos pesqueros con pronóstico evaluado contra una referencia ingenua y un circuito MLOps de punta
+    a punta.
   keywords:
   - Machine Learning
   - Deep Learning
@@ -74,10 +76,11 @@
   titulo_corto: Economía azul y pesca
   titulo: Applied AI Engineer · Blue Economy & Marine Technology
   resumen: Ingeniero Pesquero (UTN) e ingeniero de IA aplicada con 7 años en CONICET-CADIC (acuicultura, oceanografía, campañas
-    en Patagonia y Antártida) y publicaciones en Aquaculture y Anthropocene. Combino dominio científico marino con Python,
-    deep learning, redes bayesianas, MLOps e IoT (ROV KIPPA I, sensores Arduino/ESP8266). Fundador de la comunidad PesquerosEnIA
-    y docente-investigador en Ingeniería Pesquera. Perfil único para proyectos de economía azul, acuicultura de precisión,
-    monitoreo ambiental y consorcios Horizon Europe.
+    en Patagonia y Antártida) y publicaciones en Aquaculture, Aquaculture International y Anthropocene. Combino dominio científico
+    marino con Python, deep learning, redes bayesianas, MLOps e IoT (ROV KIPPA I, sensores Arduino/ESP8266). Autor de MarArg,
+    plataforma abierta de datos de la pesca marítima argentina (desembarques desde 1989, buques, esfuerzo satelital y pronóstico
+    con su error medido), fundador de la comunidad PesquerosEnIA y docente-investigador en Ingeniería Pesquera. Perfil único
+    para proyectos de economía azul, acuicultura de precisión, monitoreo ambiental y consorcios Horizon Europe.
   keywords:
   - Aquaculture
   - Fisheries
