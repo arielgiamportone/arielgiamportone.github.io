@@ -81,8 +81,10 @@
     AIS; nel 2026, il 12,5 % della quota assegnato a pescherecci senza pesca registrata nell''anno; descrive, non misura la
     conformità); una stima satellitare del mese degli sbarchi di calamaro e gambero dalle ore di pesca AIS, un controllo incrociato
     verificato mese per mese con i dati ufficiali; esportazioni di pesce e frutti di mare per specie e destinazione dai dati
-    INDEC; un riepilogo mensile automatico; schede per porto, specie e flotta e previsioni a 12 mesi valutate con origine
-    mobile rispetto al modello ingenuo stagionale, pubblicate anche quando il modello non vince.'
+    INDEC; un riepilogo mensile automatico, anche via RSS; pagine delle stagioni di merluzza, gambero e calamaro; un restyling
+    con foto delle specie a licenza libera, calendari di stagione e ricerca globale, verificato per l''accessibilità (nessuna
+    violazione axe-core); schede per porto, specie e flotta e previsioni a 12 mesi valutate con origine mobile rispetto al
+    modello ingenuo stagionale, pubblicate anche quando il modello non vince.'
   stack:
   - Python
   - pandas

@@ -81,11 +81,14 @@
     oficial ponía como titular); estimación satelital del mes de calamar y langostino con las horas de pesca AIS, un control
     cruzado evaluado mes a mes contra el dato oficial (59 meses, 2022-2026; error 43-57 % menor que repetir el año anterior;
     en merluza no mejora y no se publica); exportaciones de pescados y mariscos por especie, precio y destino según el INDEC
-    (comercio exterior de bienes); resumen mensual automático; fichas por puerto, especie y flota (estacionalidad, dependencia
-    de una especie con HHI, flotas) y pronóstico a 12 meses de 26 series evaluado con origen móvil contra el ingenuo estacional,
-    publicado aunque el modelo no gane, con intervalo del 80 % calibrado por serie; catálogo común de especies (Alfa-3 FAO),
-    puertos y flotas. Pieza del Portal de datos pesqueros (propuesta en preparación). Versión 2.0-2.3 (12/2026-01/2027) de
-    un proyecto de 2024 cuyos modelos no predecían (R² ≈ 0).'
+    (comercio exterior de bienes); resumen mensual automático, también por RSS; temporadas de merluza (stock Sur del 41° frente
+    a la suma de las CITC como referencia, no como límite), langostino y calamar; rediseño visual con fotos de especies de
+    iNaturalist con su crédito, calendarios de temporada, siluetas ilustrativas de buques, menú por grupos y buscador global;
+    auditoría de accesibilidad de 20 páginas sin violaciones de axe-core; fichas por puerto, especie y flota (estacionalidad,
+    dependencia de una especie con HHI, flotas) y pronóstico a 12 meses de 26 series evaluado con origen móvil contra el ingenuo
+    estacional, publicado aunque el modelo no gane, con intervalo del 80 % calibrado por serie; catálogo común de especies
+    (Alfa-3 FAO), puertos y flotas. Pieza del Portal de datos pesqueros (propuesta en preparación). Versión 2.0-2.3 (12/2026-01/2027)
+    de un proyecto de 2024 cuyos modelos no predecían (R² ≈ 0).'
   stack:
   - Python
   - pandas
